@@ -9,7 +9,7 @@ export function TfTinSad(props: IconBaseProps) {
   <rect x="261.3" y="146.58" width="60" height="20" transform="translate(607.99 61.31) rotate(135)"/>
   <rect x="260.52" y="146.58" width="60" height="20" transform="translate(195.81 -159.57) rotate(45)"/>
   <rect x="124.48" y="146.58" width="60" height="20" transform="translate(155.96 -63.37) rotate(45)"/>
-  <rect x="71.78" y="72.61" width="301.58" height="301.58" rx="36.45" ry="36.45" style={{"fill":"none","stroke":"#000","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+  <rect x="71.78" y="72.61" width="301.58" height="301.58" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
   <rect x="414.5" y="123.87" width="29.66" height="20"/>
   <rect x="414.5" y="165.73" width="29.66" height="20"/>
   <rect x="414.5" y="209.58" width="29.66" height="20"/>

@@ -21,7 +21,9 @@ function styleStringToObject(styleString) {
     const [prop, value] = rule.split(':').map(s => s.trim());
     if (prop && value) {
       const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
-      styles[camelProp] = value;
+      if (camelProp !== 'fill' && camelProp !== 'stroke') {
+        styles[camelProp] = value;
+      }
     }
   });
   return JSON.stringify(styles);
@@ -29,7 +31,11 @@ function styleStringToObject(styleString) {
 
 function convertStyleAttributes(svgString) {
   return svgString.replace(/style="([^"]*)"/g, (match, styleString) => {
-    return `style={${styleStringToObject(styleString)}}`;
+    const styleObj = styleStringToObject(styleString);
+    if (styleObj === '{}') {
+      return '';
+    }
+    return `style={${styleObj}}`;
   });
 }
 
@@ -53,6 +59,8 @@ svgFiles.forEach(file => {
     .replace(/data-name="[^"]*"/g, '')
     .replace(/xmlns="[^"]*"/g, '')
     .replace(/viewBox="[^"]*"/g, '')
+    .replace(/\s+fill="[^"]*"/g, '')
+    .replace(/\s+stroke="[^"]*"/g, '')
     .trim();
 
   pathsAndShapes = convertStyleAttributes(pathsAndShapes);

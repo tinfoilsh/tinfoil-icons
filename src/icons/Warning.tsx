@@ -5,7 +5,7 @@ import { IconBaseProps } from '../types';
 export function TfWarning(props: IconBaseProps) {
   return (
     <IconBase viewBox="0 0 445 445" {...props}>
-      <path d="M213.56,17.8L11.86,419.47c-3.34,6.65,1.5,14.49,8.94,14.49h403.4c7.44,0,12.28-7.84,8.94-14.49L231.44,17.8c-3.69-7.35-14.19-7.35-17.88,0Z" style={{"fill":"none","stroke":"#000","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+      <path d="M213.56,17.8L11.86,419.47c-3.34,6.65,1.5,14.49,8.94,14.49h403.4c7.44,0,12.28-7.84,8.94-14.49L231.44,17.8c-3.69-7.35-14.19-7.35-17.88,0Z" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
   <rect x="144.67" y="220.44" width="155.66" height="20" transform="translate(452.94 7.94) rotate(90)"/>
   <rect x="212.5" y="333.31" width="20" height="20"/>
     </IconBase>

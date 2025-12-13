@@ -6,7 +6,7 @@ export function TfMonitor(props: IconBaseProps) {
   return (
     <IconBase viewBox="0 0 445 445" {...props}>
       <rect x="194.44" y="355.73" width="56.13" height="20.29" transform="translate(588.37 143.37) rotate(90)"/>
-  <rect x="11.96" y="48.23" width="421.09" height="281.6" rx="36.45" ry="36.45" style={{"fill":"none","stroke":"#000","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+  <rect x="11.96" y="48.23" width="421.09" height="281.6" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
   <rect x="139.74" y="393.94" width="165.52" height="20.29" transform="translate(445 808.17) rotate(180)"/>
   <rect x="172.04" y="254.74" width="105" height="20.29"/>
   <rect x="277.04" y="234.44" width="20.29" height="20.29"/>
