@@ -1,0 +1,91 @@
+const fs = require('fs');
+const path = require('path');
+
+const svgDir = path.join(__dirname, '../svg');
+const iconsDir = path.join(__dirname, '../src/icons');
+
+if (!fs.existsSync(iconsDir)) {
+  fs.mkdirSync(iconsDir, { recursive: true });
+}
+
+function toPascalCase(str) {
+  return str
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('');
+}
+
+function styleStringToObject(styleString) {
+  const styles = {};
+  styleString.split(';').forEach(rule => {
+    const [prop, value] = rule.split(':').map(s => s.trim());
+    if (prop && value) {
+      const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
+      styles[camelProp] = value;
+    }
+  });
+  return JSON.stringify(styles);
+}
+
+function convertStyleAttributes(svgString) {
+  return svgString.replace(/style="([^"]*)"/g, (match, styleString) => {
+    return `style={${styleStringToObject(styleString)}}`;
+  });
+}
+
+const svgFiles = fs.readdirSync(svgDir).filter(file => file.endsWith('.svg'));
+
+svgFiles.forEach(file => {
+  const name = path.basename(file, '.svg');
+  const componentName = toPascalCase(name);
+
+  const svgContent = fs.readFileSync(path.join(svgDir, file), 'utf8');
+
+  const viewBoxMatch = svgContent.match(/viewBox="([^"]+)"/);
+  const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 445 445';
+
+  let pathsAndShapes = svgContent
+    .replace(/<\?xml[^>]*\?>/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<svg[^>]*>/g, '')
+    .replace(/<\/svg>/g, '')
+    .replace(/id="[^"]*"/g, '')
+    .replace(/data-name="[^"]*"/g, '')
+    .replace(/xmlns="[^"]*"/g, '')
+    .replace(/viewBox="[^"]*"/g, '')
+    .trim();
+
+  pathsAndShapes = convertStyleAttributes(pathsAndShapes);
+
+  const componentContent = `import React from 'react';
+import { IconBase } from '../IconBase';
+import { IconBaseProps } from '../types';
+
+export function Tf${componentName}(props: IconBaseProps) {
+  return (
+    <IconBase viewBox="${viewBox}" {...props}>
+      ${pathsAndShapes}
+    </IconBase>
+  );
+}
+`;
+
+  const outputPath = path.join(iconsDir, `${componentName}.tsx`);
+  fs.writeFileSync(outputPath, componentContent);
+  console.log(`Generated ${componentName}.tsx`);
+});
+
+const indexContent = svgFiles
+  .map(file => {
+    const name = path.basename(file, '.svg');
+    const componentName = toPascalCase(name);
+    return `export { Tf${componentName} } from './icons/${componentName}';`;
+  })
+  .join('\n');
+
+fs.writeFileSync(
+  path.join(__dirname, '../src/index.ts'),
+  `export type { IconBaseProps, IconType } from './types';\n\n${indexContent}\n`
+);
+
+console.log('Generated index.ts');

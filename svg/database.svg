@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 445 445">
+  <defs>
+    <clipPath id="clippath">
+      <rect x="-64.75" y="178.18" width="539.12" height="89.86" transform="translate(409.62 446.21) rotate(180)" style="fill: none;"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect x="-63.75" y="362.11" width="539.12" height="89.86" transform="translate(411.62 814.08) rotate(180)" style="fill: none;"/>
+    </clipPath>
+    <clipPath id="clippath-2">
+      <rect x="-63.75" y="279.31" width="539.12" height="89.86" transform="translate(411.62 648.48) rotate(180)" style="fill: none;"/>
+    </clipPath>
+  </defs>
+  <rect x="424.85" y="80.24" width="20.29" height="282.8"/>
+  <ellipse cx="222.49" cy="82.24" rx="212.51" ry="70.9" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
+  <g style="clip-path: url(#clippath);">
+    <ellipse cx="222.02" cy="179.11" rx="212.51" ry="70.9" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
+  </g>
+  <g style="clip-path: url(#clippath-1);">
+    <ellipse cx="223.02" cy="363.04" rx="212.51" ry="70.9" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
+  </g>
+  <rect x="-.16" y="80.24" width="20.29" height="282.8"/>
+  <g style="clip-path: url(#clippath-2);">
+    <ellipse cx="223.02" cy="280.24" rx="212.51" ry="70.9" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
+  </g>
+</svg>
