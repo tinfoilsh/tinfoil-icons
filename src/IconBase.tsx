@@ -6,16 +6,17 @@ export function IconBase({
   color = 'currentColor',
   title,
   children,
+  viewBox,
   ...props
-}: IconBaseProps & { children: React.ReactNode }) {
+}: IconBaseProps & { children: React.ReactNode; viewBox?: string }) {
   return (
     <svg
       stroke={color}
       fill={color}
-      strokeWidth="0"
       {...props}
       height={size}
       width={size}
+      viewBox={viewBox}
       xmlns="http://www.w3.org/2000/svg"
     >
       {title && <title>{title}</title>}

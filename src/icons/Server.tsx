@@ -9,9 +9,9 @@ export function TfServer(props: IconBaseProps) {
   <rect x="376.11" y="55.31" width="20.29" height="20.29"/>
   <rect x="96.4" y="55.31" width="20.29" height="20.29"/>
   <rect x="55.81" y="55.31" width="20.29" height="20.29"/>
-  <rect x="12.3" y="11" width="421.09" height="115.02" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
-  <rect x="11.61" y="164.56" width="421.09" height="115.02" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
-  <rect x="12.3" y="318.98" width="421.09" height="115.02" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+  <rect x="12.3" y="11" width="421.09" height="115.02" rx="36.45" ry="36.45" style={{"fill":"none","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+  <rect x="11.61" y="164.56" width="421.09" height="115.02" rx="36.45" ry="36.45" style={{"fill":"none","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+  <rect x="12.3" y="318.98" width="421.09" height="115.02" rx="36.45" ry="36.45" style={{"fill":"none","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
   <rect x="262.54" y="211.92" width="113.57" height="20.29"/>
   <rect x="376.11" y="211.92" width="20.29" height="20.29"/>
   <rect x="96.4" y="211.92" width="20.29" height="20.29"/>

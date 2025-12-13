@@ -7,7 +7,7 @@ export function TfCpuCheck(props: IconBaseProps) {
     <IconBase viewBox="0 0 445 445" {...props}>
       <rect x="125.5" y="260.33" width="71.76" height="20.29" transform="translate(238.52 -34.89) rotate(45)"/>
   <rect x="158.32" y="208.55" width="182.87" height="20.29" transform="translate(-81.49 240.66) rotate(-45)"/>
-  <rect x="71.44" y="71.81" width="301.58" height="301.58" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+  <rect x="71.44" y="71.81" width="301.58" height="301.58" rx="36.45" ry="36.45" style={{"fill":"none","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
   <rect x="414.16" y="123.07" width="29.66" height="20"/>
   <rect x="414.16" y="164.93" width="29.66" height="20"/>
   <rect x="414.16" y="208.78" width="29.66" height="20"/>

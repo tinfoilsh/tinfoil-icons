@@ -5,7 +5,7 @@ import { IconBaseProps } from '../types';
 export function TfTin(props: IconBaseProps) {
   return (
     <IconBase viewBox="0 0 445 445" {...props}>
-      <rect x="71.79" y="72" width="301.58" height="301.58" rx="36.45" ry="36.45" style={{"strokeMiterlimit":"10","strokeWidth":"20px"}}/>
+      <rect x="71.79" y="72" width="301.58" height="301.58" rx="36.45" ry="36.45" style={{"fill":"none","strokeMiterlimit":"10","strokeWidth":"20px"}}/>
   <rect x="414.51" y="123.26" width="29.66" height="20"/>
   <rect x="414.51" y="165.12" width="29.66" height="20"/>
   <rect x="414.51" y="208.97" width="29.66" height="20"/>

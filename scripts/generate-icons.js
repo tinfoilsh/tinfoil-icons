@@ -21,7 +21,9 @@ function styleStringToObject(styleString) {
     const [prop, value] = rule.split(':').map(s => s.trim());
     if (prop && value) {
       const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
-      if (camelProp !== 'fill' && camelProp !== 'stroke') {
+      if (camelProp === 'fill' && value === 'none') {
+        styles[camelProp] = value;
+      } else if (camelProp !== 'fill' && camelProp !== 'stroke') {
         styles[camelProp] = value;
       }
     }
