@@ -5,7 +5,6 @@ export { TfCert } from './icons/Cert';
 export { TfCloud } from './icons/Cloud';
 export { TfCpuCheck } from './icons/CpuCheck';
 export { TfDatabase } from './icons/Database';
-export { TfGithub } from './icons/Github';
 export { TfGpuFan } from './icons/GpuFan';
 export { TfGpuNoFan } from './icons/GpuNoFan';
 export { TfGpu } from './icons/Gpu';
