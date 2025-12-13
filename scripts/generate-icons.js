@@ -68,7 +68,7 @@ svgFiles.forEach(file => {
 
   if (shouldStripColors) {
     pathsAndShapes = pathsAndShapes
-      .replace(/\s+fill="[^"]*"/g, '')
+      .replace(/\s+fill="(?!none)[^"]*"/g, '')
       .replace(/\s+stroke="[^"]*"/g, '');
     pathsAndShapes = convertStyleAttributes(pathsAndShapes);
   } else {
