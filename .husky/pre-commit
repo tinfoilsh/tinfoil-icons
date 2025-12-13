@@ -1,2 +1,2 @@
 npm run sync
-git add dist/ src/
+git add src/
