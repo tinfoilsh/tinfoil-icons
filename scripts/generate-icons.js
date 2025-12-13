@@ -43,7 +43,7 @@ function convertStyleAttributes(svgString) {
 
 const svgFiles = fs.readdirSync(svgDir).filter(file => file.endsWith('.svg'));
 
-const noColorizeIcons = ['github', 'sigstore'];
+const noColorizeIcons = ['github', 'sigstore', 'gpu', 'gpu-fan', 'gpu-no-fan'];
 
 svgFiles.forEach(file => {
   const name = path.basename(file, '.svg');
@@ -70,9 +70,12 @@ svgFiles.forEach(file => {
     pathsAndShapes = pathsAndShapes
       .replace(/\s+fill="[^"]*"/g, '')
       .replace(/\s+stroke="[^"]*"/g, '');
+    pathsAndShapes = convertStyleAttributes(pathsAndShapes);
+  } else {
+    pathsAndShapes = pathsAndShapes
+      .replace(/<rect[^>]*fill="none"[^>]*\/>/g, '')
+      .replace(/<rect[^>]*fill="none"[^>]*><\/rect>/g, '');
   }
-
-  pathsAndShapes = shouldStripColors ? convertStyleAttributes(pathsAndShapes) : pathsAndShapes;
 
   const componentContent = `import React from 'react';
 import { IconBase } from '../IconBase';
