@@ -77,10 +77,14 @@ The pre-commit hook automatically syncs (regenerates `.tsx` from `.svg`) and reb
 
 ### Publishing
 
+Publishing is automated via GitHub Actions with npm trusted publishing:
+
 ```bash
 npm version patch  # or minor/major
-npm publish
+git push origin main --tags
 ```
+
+The workflow will automatically publish to npm when the version tag is pushed.
 
 ### Icon Generation
 
