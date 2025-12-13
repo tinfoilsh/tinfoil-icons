@@ -4,7 +4,7 @@ import { IconBaseProps } from '../types';
 
 export function TfGithub(props: IconBaseProps) {
   return (
-    <IconBase viewBox="0 0 48 48" stroke="none" {...props}>
+    <IconBase viewBox="0 0 48 48" stroke="none" fill="#000" {...props}>
       <title>github</title>
   <g  >
     <g  >

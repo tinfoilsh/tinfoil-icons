@@ -78,6 +78,7 @@ svgFiles.forEach(file => {
   }
 
   const strokeProp = shouldStripColors ? '' : ' stroke="none"';
+  const fillProp = shouldStripColors ? '' : ' fill="#000"';
 
   const componentContent = `import React from 'react';
 import { IconBase } from '../IconBase';
@@ -85,7 +86,7 @@ import { IconBaseProps } from '../types';
 
 export function Tf${componentName}(props: IconBaseProps) {
   return (
-    <IconBase viewBox="${viewBox}"${strokeProp} {...props}>
+    <IconBase viewBox="${viewBox}"${strokeProp}${fillProp} {...props}>
       ${pathsAndShapes}
     </IconBase>
   );
