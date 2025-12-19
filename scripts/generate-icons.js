@@ -41,6 +41,48 @@ function convertStyleAttributes(svgString) {
   });
 }
 
+function parseCssClasses(svgContent) {
+  const styleMatch = svgContent.match(/<style[^>]*>([\s\S]*?)<\/style>/);
+  if (!styleMatch) return {};
+
+  const cssText = styleMatch[1];
+  const classes = {};
+  const classRegex = /\.(\w+)\s*\{([^}]+)\}/g;
+  let match;
+
+  while ((match = classRegex.exec(cssText)) !== null) {
+    const className = match[1];
+    const rules = match[2];
+    const styles = {};
+
+    rules.split(';').forEach(rule => {
+      const [prop, value] = rule.split(':').map(s => s.trim());
+      if (prop && value) {
+        const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
+        if (camelProp === 'fill' && value === 'none') {
+          styles[camelProp] = value;
+        } else if (camelProp !== 'fill' && camelProp !== 'stroke') {
+          styles[camelProp] = value;
+        }
+      }
+    });
+
+    classes[className] = styles;
+  }
+
+  return classes;
+}
+
+function applyClassStyles(svgString, cssClasses) {
+  return svgString.replace(/class="([^"]+)"/g, (match, className) => {
+    const styles = cssClasses[className];
+    if (styles && Object.keys(styles).length > 0) {
+      return `style={${JSON.stringify(styles)}}`;
+    }
+    return '';
+  });
+}
+
 const svgFiles = fs.readdirSync(svgDir).filter(file => file.endsWith('.svg'));
 
 const noColorizeIcons = ['sigstore', 'gpu', 'gpu-fan', 'gpu-no-fan'];
@@ -55,18 +97,21 @@ svgFiles.forEach(file => {
   const viewBoxMatch = svgContent.match(/viewBox="([^"]+)"/);
   const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 445 445';
 
+  const cssClasses = parseCssClasses(svgContent);
+
   let pathsAndShapes = svgContent
     .replace(/<\?xml[^>]*\?>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<svg[^>]*>/g, '')
     .replace(/<\/svg>/g, '')
     .replace(/<defs>[\s\S]*?<\/defs>/g, '')
-    .replace(/\s+class="[^"]*"/g, '')
     .replace(/id="[^"]*"/g, '')
     .replace(/data-name="[^"]*"/g, '')
     .replace(/xmlns="[^"]*"/g, '')
     .replace(/viewBox="[^"]*"/g, '')
     .trim();
+
+  pathsAndShapes = applyClassStyles(pathsAndShapes, cssClasses);
 
   if (shouldStripColors) {
     pathsAndShapes = pathsAndShapes
