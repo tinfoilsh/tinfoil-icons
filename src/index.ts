@@ -1,8 +1,10 @@
 export type { IconBaseProps, IconType } from './types';
 
+export { TfBrainCircuit } from './icons/BrainCircuit';
 export { TfBrain } from './icons/Brain';
 export { TfCert } from './icons/Cert';
 export { TfCloud } from './icons/Cloud';
+export { TfCopy } from './icons/Copy';
 export { TfCpuCheck } from './icons/CpuCheck';
 export { TfDatabase } from './icons/Database';
 export { TfGpuFan } from './icons/GpuFan';
