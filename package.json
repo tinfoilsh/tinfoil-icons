@@ -1,6 +1,6 @@
 {
   "name": "@tinfoilsh/tinfoil-icons",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Tinfoil custom icon library compatible with react-icons",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
