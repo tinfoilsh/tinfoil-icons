@@ -5,18 +5,7 @@ import { IconBaseProps } from '../types';
 export function TfRobot(props: IconBaseProps) {
   return (
     <IconBase viewBox="0 0 445 445" {...props}>
-      <defs>
-    <filter  x="197.86" y="1" width="49.29" height="49.29" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feFlood flood-color="#fff" result="bg"/>
-      <feBlend in="SourceGraphic" in2="bg"/>
-    </filter>
-    <mask  x="197.86" y="1" width="49.29" height="49.29" maskUnits="userSpaceOnUse">
-      <g style={{"filter":"url(#luminosity-noclip)"}}>
-        <rect x="212.35" y="15.5" width="20.29" height="20.29" transform="translate(445 51.29) rotate(180)"/>
-      </g>
-    </mask>
-  </defs>
-  <rect x="-2.77" y="216.26" width="108.61" height="20" transform="translate(277.79 174.72) rotate(90)"/>
+      <rect x="-2.77" y="216.26" width="108.61" height="20" transform="translate(277.79 174.72) rotate(90)"/>
   <rect x="135.74" y="154.12" width="30" height="20" transform="translate(314.86 13.39) rotate(90)"/>
   <rect x="21.24" y="205.65" width="20.29" height="20.29"/>
   <rect x="231.54" y="225.94" width="20.29" height="20.29"/>

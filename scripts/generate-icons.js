@@ -60,6 +60,8 @@ svgFiles.forEach(file => {
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<svg[^>]*>/g, '')
     .replace(/<\/svg>/g, '')
+    .replace(/<defs>[\s\S]*?<\/defs>/g, '')
+    .replace(/\s+class="[^"]*"/g, '')
     .replace(/id="[^"]*"/g, '')
     .replace(/data-name="[^"]*"/g, '')
     .replace(/xmlns="[^"]*"/g, '')
