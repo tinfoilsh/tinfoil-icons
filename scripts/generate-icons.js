@@ -15,33 +15,52 @@ function toPascalCase(str) {
     .join('');
 }
 
-function styleStringToObject(styleString) {
+function parseCssValue(value) {
+  value = value.trim();
+  if (value.endsWith('px')) {
+    const num = parseFloat(value);
+    return isNaN(num) ? value : num;
+  }
+  return value;
+}
+
+function styleStringToObject(styleString, stripColors) {
   const styles = {};
   styleString.split(';').forEach(rule => {
-    const [prop, value] = rule.split(':').map(s => s.trim());
-    if (prop && value) {
-      const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
+    const colonIndex = rule.indexOf(':');
+    if (colonIndex === -1) return;
+
+    const prop = rule.slice(0, colonIndex).trim();
+    const value = rule.slice(colonIndex + 1).trim();
+
+    if (!prop || !value) return;
+
+    const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
+
+    if (stripColors) {
       if (camelProp === 'fill' && value === 'none') {
         styles[camelProp] = value;
       } else if (camelProp !== 'fill' && camelProp !== 'stroke') {
-        styles[camelProp] = value;
+        styles[camelProp] = parseCssValue(value);
       }
+    } else {
+      styles[camelProp] = parseCssValue(value);
     }
   });
-  return JSON.stringify(styles);
+  return styles;
 }
 
-function convertStyleAttributes(svgString) {
+function convertStyleAttributes(svgString, stripColors) {
   return svgString.replace(/style="([^"]*)"/g, (match, styleString) => {
-    const styleObj = styleStringToObject(styleString);
-    if (styleObj === '{}') {
+    const styleObj = styleStringToObject(styleString, stripColors);
+    if (Object.keys(styleObj).length === 0) {
       return '';
     }
-    return `style={${styleObj}}`;
+    return `style={${JSON.stringify(styleObj)}}`;
   });
 }
 
-function parseCssClasses(svgContent) {
+function parseCssClasses(svgContent, stripColors) {
   const styleMatch = svgContent.match(/<style[^>]*>([\s\S]*?)<\/style>/);
   if (!styleMatch) return {};
 
@@ -53,20 +72,7 @@ function parseCssClasses(svgContent) {
   while ((match = classRegex.exec(cssText)) !== null) {
     const className = match[1];
     const rules = match[2];
-    const styles = {};
-
-    rules.split(';').forEach(rule => {
-      const [prop, value] = rule.split(':').map(s => s.trim());
-      if (prop && value) {
-        const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
-        if (camelProp === 'fill' && value === 'none') {
-          styles[camelProp] = value;
-        } else if (camelProp !== 'fill' && camelProp !== 'stroke') {
-          styles[camelProp] = value;
-        }
-      }
-    });
-
+    const styles = styleStringToObject(rules, stripColors);
     classes[className] = styles;
   }
 
@@ -83,6 +89,15 @@ function applyClassStyles(svgString, cssClasses) {
   });
 }
 
+function formatJsx(jsx) {
+  return jsx
+    .split('\n')
+    .map(line => line.trim())
+    .filter(line => line.length > 0)
+    .map(line => `      ${line}`)
+    .join('\n');
+}
+
 const svgFiles = fs.readdirSync(svgDir).filter(file => file.endsWith('.svg'));
 
 const noColorizeIcons = ['sigstore', 'gpu', 'gpu-fan', 'gpu-no-fan'];
@@ -97,7 +112,7 @@ svgFiles.forEach(file => {
   const viewBoxMatch = svgContent.match(/viewBox="([^"]+)"/);
   const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 445 445';
 
-  const cssClasses = parseCssClasses(svgContent);
+  const cssClasses = parseCssClasses(svgContent, shouldStripColors);
 
   let pathsAndShapes = svgContent
     .replace(/<\?xml[^>]*\?>/g, '')
@@ -108,6 +123,8 @@ svgFiles.forEach(file => {
     .replace(/id="[^"]*"/g, '')
     .replace(/data-name="[^"]*"/g, '')
     .replace(/xmlns="[^"]*"/g, '')
+    .replace(/xmlns:xlink="[^"]*"/g, '')
+    .replace(/version="[^"]*"/g, '')
     .replace(/viewBox="[^"]*"/g, '')
     .trim();
 
@@ -117,12 +134,23 @@ svgFiles.forEach(file => {
     pathsAndShapes = pathsAndShapes
       .replace(/\s+fill="(?!none)[^"]*"/g, '')
       .replace(/\s+stroke="[^"]*"/g, '');
-    pathsAndShapes = convertStyleAttributes(pathsAndShapes);
+    pathsAndShapes = convertStyleAttributes(pathsAndShapes, true);
   } else {
     pathsAndShapes = pathsAndShapes
       .replace(/<rect[^>]*fill="none"[^>]*\/>/g, '')
       .replace(/<rect[^>]*fill="none"[^>]*><\/rect>/g, '');
+    pathsAndShapes = convertStyleAttributes(pathsAndShapes, false);
   }
+
+  pathsAndShapes = pathsAndShapes
+    .replace(/<g\s*>\s*<\/g>/g, '')
+    .replace(/<g\s*\/>/g, '')
+    .replace(/<title>[^<]*<\/title>/g, '')
+    .replace(/\s+>/g, '>')
+    .replace(/>\s+</g, '><')
+    .trim();
+
+  const formattedPaths = formatJsx(pathsAndShapes);
 
   const strokeProp = shouldStripColors ? '' : ' stroke="none"';
   const fillProp = shouldStripColors ? '' : ' fill="#000"';
@@ -134,7 +162,7 @@ import { IconBaseProps } from '../types';
 export function Tf${componentName}(props: IconBaseProps) {
   return (
     <IconBase viewBox="${viewBox}"${strokeProp}${fillProp} {...props}>
-      ${pathsAndShapes}
+${formattedPaths}
     </IconBase>
   );
 }
