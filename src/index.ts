@@ -18,6 +18,7 @@ export { TfServer } from './icons/Server';
 export { TfShieldCheck } from './icons/ShieldCheck';
 export { TfShieldX } from './icons/ShieldX';
 export { TfSigstore } from './icons/Sigstore';
+export { TfSpinner } from './icons/Spinner';
 export { TfStars } from './icons/Stars';
 export { TfTerminal } from './icons/Terminal';
 export { TfTinSad } from './icons/TinSad';

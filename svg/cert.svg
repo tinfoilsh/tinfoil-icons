@@ -12,5 +12,12 @@
   <rect x="145.77" y="403.01" width="20.29" height="20.29"/>
   <rect x="267.99" y="403.01" width="20.29" height="20.29"/>
   <rect x="288.29" y="423.72" width="20.29" height="20.29"/>
-  <circle cx="216.5" cy="141.57" r="53.74" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
+  <rect x="165.77" y="127.58" width="20.29" height="20.29"/>
+  <rect x="186.06" y="147.87" width="20.29" height="20.29"/>
+  <rect x="206.35" y="169.63" width="20.29" height="20.29"/>
+  <rect x="226.65" y="147.87" width="20.29" height="20.29"/>
+  <rect x="246.94" y="127.58" width="20.29" height="20.29"/>
+  <rect x="226.65" y="107.28" width="20.29" height="20.29"/>
+  <rect x="186.06" y="107.28" width="20.29" height="20.29"/>
+  <rect x="206.35" y="86.99" width="20.29" height="20.29"/>
 </svg>

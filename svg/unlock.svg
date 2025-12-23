@@ -3,9 +3,31 @@
   <rect x="281" y="21.04" width="20.29" height="20.29"/>
   <rect x="301.29" y=".75" width="102.08" height="20.29"/>
   <rect x="403.37" y="21.04" width="20.29" height="20.29"/>
-  <path d="M63.83,179.71h252.74c20.12,0,36.45,16.33,36.45,36.45v181.28c0,20.12-16.33,36.45-36.45,36.45H63.83c-20.12,0-36.45-16.33-36.45-36.45v-181.28c0-20.12,16.33-36.45,36.45-36.45Z" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
   <rect x="205.97" y="96.22" width="130.06" height="20.29" transform="translate(164.63 377.36) rotate(-90)"/>
   <rect x="368.63" y="96.22" width="130.06" height="20.29" transform="translate(327.29 540.03) rotate(-90)"/>
   <rect x="156.28" y="343.52" width="65" height="20.29" transform="translate(-164.89 542.45) rotate(-90)"/>
-  <circle cx="188.78" cy="290.86" r="33.72" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
+  <rect x="32.24" y="211.98" width="20.29" height="20.29"/>
+  <rect x="52.54" y="171.4" width="20.29" height="20.29"/>
+  <rect x="42.39" y="191.69" width="20.29" height="20.29"/>
+  <rect x="72.83" y="171.4" width="240.76" height="20.29"/>
+  <rect x="333.88" y="211.73" width="20.29" height="20.29" transform="translate(688.06 443.76) rotate(-180)"/>
+  <rect x="313.59" y="171.65" width="20.29" height="20.29" transform="translate(647.47 363.59) rotate(-180)"/>
+  <rect x="323.74" y="191.44" width="20.29" height="20.29" transform="translate(667.77 403.17) rotate(-180)"/>
+  <rect x="330.88" y="382.13" width="20.29" height="20.29" transform="translate(682.04 784.55) rotate(180)"/>
+  <rect x="310.58" y="422.71" width="20.29" height="20.29" transform="translate(641.46 865.72) rotate(180)"/>
+  <rect x="320.73" y="402.42" width="20.29" height="20.29" transform="translate(661.75 825.14) rotate(180)"/>
+  <rect x="69.82" y="422.71" width="240.76" height="20.29" transform="translate(380.41 865.72) rotate(-180)"/>
+  <rect x="29.24" y="382.38" width="20.29" height="20.29"/>
+  <rect x="49.53" y="422.46" width="20.29" height="20.29"/>
+  <rect x="39.38" y="402.67" width="20.29" height="20.29"/>
+  <rect x="279.12" y="297.18" width="150.1" height="20.29" transform="translate(661.5 -46.85) rotate(90)"/>
+  <rect x="-45.81" y="297.18" width="150.1" height="20.29" transform="translate(336.56 278.09) rotate(90)"/>
+  <rect x="138.05" y="272.86" width="20.29" height="20.29"/>
+  <rect x="158.34" y="293.15" width="20.29" height="20.29"/>
+  <rect x="178.63" y="314.92" width="20.29" height="20.29"/>
+  <rect x="198.93" y="293.15" width="20.29" height="20.29"/>
+  <rect x="219.22" y="272.86" width="20.29" height="20.29"/>
+  <rect x="198.93" y="252.57" width="20.29" height="20.29"/>
+  <rect x="158.34" y="252.57" width="20.29" height="20.29"/>
+  <rect x="178.63" y="232.28" width="20.29" height="20.29"/>
 </svg>

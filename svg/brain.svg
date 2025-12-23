@@ -1,31 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 445 445">
-  <!-- Generator: Adobe Illustrator 29.6.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 9)  -->
-  <defs>
-    <style>
-      .st0 {
-        fill: none;
-        stroke: #000;
-        stroke-linecap: round;
-        stroke-miterlimit: 10;
-        stroke-width: 20px;
-      }
-    </style>
-  </defs>
-  <rect x="211.5" y="116.9" width="17.7" height="200"/>
-  <path class="st0" d="M220.4,116.9c3.9-40.4-13.1-78.7-42.2-95.7-24-14.1-61.6-16.8-84.8,11.5-23.8,29.2-15.5,70.6-14.7,74.1"/>
-  <path class="st0" d="M72.6,85.6c-27.4,1.7-50.1,24.2-54.9,53.6-4.2,25.5,5.9,52.2,25.6,67.2"/>
-  <path class="st0" d="M60.9,198.9c-6.9,2.3-19.5,7.7-30.5,20.8-16.1,19.1-25.3,50.3-16.2,80.9,8.3,28.1,29.7,48.6,55.4,52.9"/>
-  <path class="st0" d="M44.7,346.2c11.6,48.7,46.3,82.7,82.4,84.3,48.1,2.1,97.1-53.4,92.6-126.3"/>
-  <path class="st0" d="M219.7,304.2c.4-8.4.5-32.1-12.9-55.2-19.1-32.8-50.3-38.5-55.5-39.4"/>
-  <path class="st0" d="M105,159.8c26.6,15.6,56.7,1.9,65.2-22.5,6.4-18.2.4-41.9-15.3-57.2"/>
-  <path class="st0" d="M126.1,373.1c23.5-19,28.2-56.1,12.7-80.2-16.5-25.5-51.6-29.8-73.9-5.9"/>
-  <rect x="215.1" y="118.7" width="17.7" height="200" transform="translate(447.9 437.4) rotate(-180)"/>
-  <path class="st0" d="M364.7,108.6c.7-3.5,9.1-44.9-14.7-74.1-23.2-28.4-60.8-25.6-84.8-11.5-29.1,17.1-46.1,55.3-42.2,95.7"/>
-  <path class="st0" d="M400.1,208.1c19.7-15,29.7-41.7,25.6-67.2-4.8-29.3-27.5-51.9-54.9-53.6"/>
-  <path class="st0" d="M373.9,355.3c25.6-4.3,47.1-24.8,55.4-52.9,9-30.7,0-61.8-16.2-80.9-11-13.1-23.6-18.5-30.5-20.8"/>
-  <path class="st0" d="M223.6,306c-4.5,72.9,44.5,128.4,92.6,126.3,36.1-1.6,70.8-35.6,82.4-84.3"/>
-  <path class="st0" d="M292,211.4c-5.2.8-36.4,6.6-55.5,39.4-13.5,23.1-13.3,46.8-12.9,55.2"/>
-  <path class="st0" d="M288.4,81.9c-15.7,15.3-21.7,38.9-15.3,57.2,8.5,24.4,38.6,38.1,65.2,22.5"/>
-  <path class="st0" d="M378.4,288.8c-22.3-23.9-57.4-19.6-73.9,5.9-15.5,24-10.8,61.1,12.7,80.2"/>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 445">
+  <rect x="350.51" y="52.73" width="20.29" height="20.29" transform="translate(721.31 125.75) rotate(-180)"/>
+  <rect x="330.21" y="12.64" width="20.29" height="20.29" transform="translate(680.72 45.58) rotate(-180)"/>
+  <rect x="340.36" y="32.43" width="20.29" height="20.29" transform="translate(701.01 85.16) rotate(-180)"/>
+  <rect x="380.95" y="83.17" width="20.29" height="20.29" transform="translate(782.19 186.63) rotate(-180)"/>
+  <rect x="360.65" y="73.02" width="20.29" height="20.29" transform="translate(741.6 166.33) rotate(-180)"/>
+  <rect x="350.51" y="92.81" width="20.29" height="20.29" transform="translate(721.31 205.91) rotate(-180)"/>
+  <rect x="401.24" y="93.31" width="20.29" height="20.29" transform="translate(822.77 206.92) rotate(-180)"/>
+  <rect x="411.39" y="113.12" width="20.29" height="20.29" transform="translate(843.06 246.53) rotate(-180)"/>
+  <rect x="421.53" y="133.41" width="20.29" height="20.29" transform="translate(863.36 287.12) rotate(-180)"/>
+  <rect x="411.39" y="153.71" width="20.29" height="20.29" transform="translate(843.06 327.71) rotate(-180)"/>
+  <rect x="411.39" y="174" width="20.29" height="20.29" transform="translate(843.06 368.29) rotate(-180)"/>
+  <rect x="401.24" y="194.29" width="20.29" height="20.29" transform="translate(822.77 408.88) rotate(-180)"/>
+  <rect x="380.95" y="194.29" width="20.29" height="20.29" transform="translate(782.19 408.88) rotate(-180)"/>
+  <rect x="360.65" y="185.72" width="20.29" height="20.29" transform="translate(741.6 391.73) rotate(-180)"/>
+  <rect x="401.24" y="214.59" width="20.29" height="20.29" transform="translate(822.77 449.46) rotate(-180)"/>
+  <rect x="412.57" y="234.88" width="20.29" height="20.29" transform="translate(845.44 490.05) rotate(-180)"/>
+  <rect x="421.53" y="255.17" width="20.29" height="20.29" transform="translate(863.36 530.64) rotate(-180)"/>
+  <rect x="421.53" y="275.46" width="20.29" height="20.29" transform="translate(863.36 571.22) rotate(-180)"/>
+  <rect x="421.53" y="295.76" width="20.29" height="20.29" transform="translate(863.36 611.81) rotate(-180)"/>
+  <rect x="411.39" y="316.05" width="20.29" height="20.29" transform="translate(843.06 652.39) rotate(-180)"/>
+  <rect x="391.09" y="326.2" width="20.29" height="20.29" transform="translate(802.48 672.69) rotate(-180)"/>
+  <rect x="371.04" y="335.73" width="20.29" height="20.29" transform="translate(762.38 691.74) rotate(-180)"/>
+  <rect x="350.51" y="345.87" width="20.29" height="20.29" transform="translate(721.31 712.04) rotate(-180)"/>
+  <rect x="391.09" y="345.87" width="20.29" height="20.29" transform="translate(802.48 712.04) rotate(-180)"/>
+  <rect x="381.19" y="366.16" width="20.29" height="20.29" transform="translate(782.67 752.62) rotate(-180)"/>
+  <rect x="371.04" y="386.46" width="20.29" height="20.29" transform="translate(762.38 793.21) rotate(-180)"/>
+  <rect x="350.51" y="396.6" width="20.29" height="20.29" transform="translate(721.31 813.5) rotate(-180)"/>
+  <rect x="340.36" y="416.9" width="20.29" height="20.29" transform="translate(701.01 854.09) rotate(-180)"/>
+  <rect x="320.07" y="416.96" width="20.29" height="20.29" transform="translate(660.43 854.21) rotate(-180)"/>
+  <rect x="300.81" y="416.9" width="20.29" height="20.29" transform="translate(621.91 854.09) rotate(-180)"/>
+  <rect x="280.52" y="416.9" width="20.29" height="20.29" transform="translate(581.33 854.09) rotate(-180)"/>
+  <rect x="261.06" y="406.75" width="20.29" height="20.29" transform="translate(542.4 833.79) rotate(-180)"/>
+  <rect x="250.91" y="386.46" width="20.29" height="20.29" transform="translate(522.11 793.21) rotate(-180)"/>
+  <rect x="230.62" y="376.31" width="20.29" height="20.29" transform="translate(481.53 772.92) rotate(-180)"/>
+  <rect x="230.62" y="356.02" width="20.29" height="20.29" transform="translate(481.53 732.33) rotate(-180)"/>
+  <rect x="220.47" y="335.73" width="20.29" height="20.29" transform="translate(461.23 691.74) rotate(-180)"/>
+  <rect x="211.5" y="97.08" width="20.29" height="238.64" transform="translate(443.3 432.81) rotate(-180)"/>
+  <rect x="220.95" y="76.79" width="20.29" height="20.29" transform="translate(462.2 173.87) rotate(-180)"/>
+  <rect x="363.75" y="276.99" width="20.29" height="20.29" transform="translate(747.8 574.26) rotate(-180)"/>
+  <rect x="231.1" y="57.65" width="20.29" height="20.29" transform="translate(482.49 135.6) rotate(-180)"/>
+  <rect x="231.1" y="37.36" width="20.29" height="20.29" transform="translate(482.49 95.01) rotate(-180)"/>
+  <rect x="241.25" y="17.07" width="20.29" height="20.29" transform="translate(502.79 54.43) rotate(-180)"/>
+  <rect x="261.54" y="17.07" width="20.29" height="20.29" transform="translate(543.37 54.43) rotate(-180)"/>
+  <rect x="281.83" y="6.92" width="20.29" height="20.29" transform="translate(583.96 34.13) rotate(-180)"/>
+  <rect x="312.27" y="0" width="20.29" height="20.29" transform="translate(644.83 20.29) rotate(-180)"/>
+  <rect x="295.88" y="6.92" width="20.29" height="20.29" transform="translate(612.05 34.13) rotate(-180)"/>
+  <rect x="343.46" y="266.84" width="20.29" height="20.29" transform="translate(707.21 553.97) rotate(-180)"/>
+  <rect x="323.17" y="258.7" width="20.29" height="20.29" transform="translate(666.63 537.69) rotate(-180)"/>
+  <rect x="302.87" y="268.85" width="20.29" height="20.29" transform="translate(626.04 557.99) rotate(-180)"/>
+  <rect x="292.73" y="289.14" width="20.29" height="20.29" transform="translate(605.75 598.57) rotate(-180)"/>
+  <rect x="282.58" y="309.43" width="20.29" height="20.29" transform="translate(585.46 639.16) rotate(-180)"/>
+  <rect x="292.73" y="329.73" width="20.29" height="20.29" transform="translate(605.75 679.74) rotate(-180)"/>
+  <rect x="302.87" y="350.02" width="20.29" height="20.29" transform="translate(626.03 720.33) rotate(-180)"/>
+  <rect x="313.02" y="370.31" width="20.29" height="20.29" transform="translate(646.32 760.92) rotate(-180)"/>
+  <rect x="231.8" y="252.74" width="20.29" height="20.29" transform="translate(483.89 525.76) rotate(-180)"/>
+  <rect x="241.94" y="232.44" width="20.29" height="20.29" transform="translate(504.18 485.18) rotate(-180)"/>
+  <rect x="252.09" y="212.15" width="20.29" height="20.29" transform="translate(524.47 444.59) rotate(-180)"/>
+  <rect x="272.38" y="201.25" width="20.29" height="20.29" transform="translate(565.06 422.8) rotate(-180)"/>
+  <rect x="292.73" y="201.25" width="20.29" height="20.29" transform="translate(605.75 422.8) rotate(-180)"/>
+  <rect x="331.09" y="149.64" width="20.29" height="20.29" transform="translate(682.46 319.57) rotate(-180)"/>
+  <rect x="311.95" y="159.78" width="20.29" height="20.29" transform="translate(644.19 339.86) rotate(-180)"/>
+  <rect x="291.37" y="149.64" width="20.29" height="20.29" transform="translate(603.03 319.57) rotate(-180)"/>
+  <rect x="271.69" y="139.49" width="20.29" height="20.29" transform="translate(563.66 299.27) rotate(-180)"/>
+  <rect x="261.54" y="118.95" width="20.29" height="20.29" transform="translate(543.37 258.19) rotate(-180)"/>
+  <rect x="261.54" y="99.41" width="20.29" height="20.29" transform="translate(543.37 219.11) rotate(-180)"/>
+  <rect x="271.33" y="79.46" width="20.29" height="20.29" transform="translate(562.95 179.22) rotate(-180)"/>
+  <rect x="281.22" y="59.74" width="20.29" height="20.29" transform="translate(582.74 139.77) rotate(-180)"/>
+  <rect x="70.67" y="52.79" width="20.29" height="20.29"/>
+  <rect x="90.96" y="12.71" width="20.29" height="20.29"/>
+  <rect x="80.82" y="32.5" width="20.29" height="20.29"/>
+  <rect x="40.23" y="83.23" width="20.29" height="20.29"/>
+  <rect x="60.53" y="73.08" width="20.29" height="20.29"/>
+  <rect x="70.67" y="92.87" width="20.29" height="20.29"/>
+  <rect x="19.94" y="93.38" width="20.29" height="20.29"/>
+  <rect x="9.79" y="113.18" width="20.29" height="20.29"/>
+  <rect x="-.35" y="133.48" width="20.29" height="20.29"/>
+  <rect x="9.79" y="153.77" width="20.29" height="20.29"/>
+  <rect x="9.79" y="174.06" width="20.29" height="20.29"/>
+  <rect x="19.94" y="194.36" width="20.29" height="20.29"/>
+  <rect x="40.23" y="194.36" width="20.29" height="20.29"/>
+  <rect x="60.53" y="185.78" width="20.29" height="20.29"/>
+  <rect x="19.94" y="214.65" width="20.29" height="20.29"/>
+  <rect x="8.61" y="234.94" width="20.29" height="20.29"/>
+  <rect x="-.35" y="255.24" width="20.29" height="20.29"/>
+  <rect x="-.35" y="275.53" width="20.29" height="20.29"/>
+  <rect x="-.35" y="295.82" width="20.29" height="20.29"/>
+  <rect x="9.79" y="316.11" width="20.29" height="20.29"/>
+  <rect x="30.09" y="326.26" width="20.29" height="20.29"/>
+  <rect x="50.14" y="335.79" width="20.29" height="20.29"/>
+  <rect x="70.67" y="345.94" width="20.29" height="20.29"/>
+  <rect x="30.09" y="345.94" width="20.29" height="20.29"/>
+  <rect x="39.99" y="366.23" width="20.29" height="20.29"/>
+  <rect x="50.14" y="386.52" width="20.29" height="20.29"/>
+  <rect x="70.67" y="396.67" width="20.29" height="20.29"/>
+  <rect x="80.82" y="416.96" width="20.29" height="20.29"/>
+  <rect x="101.11" y="416.96" width="20.29" height="20.29"/>
+  <rect x="120.37" y="416.96" width="20.29" height="20.29"/>
+  <rect x="140.66" y="416.96" width="20.29" height="20.29"/>
+  <rect x="160.12" y="406.81" width="20.29" height="20.29"/>
+  <rect x="170.27" y="386.52" width="20.29" height="20.29"/>
+  <rect x="190.56" y="376.37" width="20.29" height="20.29"/>
+  <rect x="190.56" y="356.08" width="20.29" height="20.29"/>
+  <rect x="200.71" y="335.79" width="20.29" height="20.29"/>
+  <rect x="209.68" y="97.15" width="20.29" height="238.64"/>
+  <rect x="200.23" y="76.85" width="20.29" height="20.29"/>
+  <rect x="57.43" y="277.05" width="20.29" height="20.29"/>
+  <rect x="190.08" y="57.72" width="20.29" height="20.29"/>
+  <rect x="190.08" y="37.42" width="20.29" height="20.29"/>
+  <rect x="179.93" y="17.13" width="20.29" height="20.29"/>
+  <rect x="159.64" y="17.13" width="20.29" height="20.29"/>
+  <rect x="139.35" y="6.98" width="20.29" height="20.29"/>
+  <rect x="108.91" y=".06" width="20.29" height="20.29"/>
+  <rect x="125.3" y="6.98" width="20.29" height="20.29"/>
+  <rect x="77.72" y="266.9" width="20.29" height="20.29"/>
+  <rect x="98.01" y="258.76" width="20.29" height="20.29"/>
+  <rect x="118.3" y="268.91" width="20.29" height="20.29"/>
+  <rect x="128.45" y="289.2" width="20.29" height="20.29"/>
+  <rect x="138.6" y="309.5" width="20.29" height="20.29"/>
+  <rect x="128.45" y="329.79" width="20.29" height="20.29"/>
+  <rect x="118.31" y="350.08" width="20.29" height="20.29"/>
+  <rect x="108.16" y="370.37" width="20.29" height="20.29"/>
+  <rect x="189.38" y="252.8" width="20.29" height="20.29"/>
+  <rect x="179.24" y="232.51" width="20.29" height="20.29"/>
+  <rect x="169.09" y="212.21" width="20.29" height="20.29"/>
+  <rect x="148.8" y="201.32" width="20.29" height="20.29"/>
+  <rect x="128.45" y="201.32" width="20.29" height="20.29"/>
+  <rect x="90.09" y="149.7" width="20.29" height="20.29"/>
+  <rect x="109.23" y="159.85" width="20.29" height="20.29"/>
+  <rect x="129.81" y="149.7" width="20.29" height="20.29"/>
+  <rect x="149.49" y="139.55" width="20.29" height="20.29"/>
+  <rect x="159.64" y="119.01" width="20.29" height="20.29"/>
+  <rect x="159.64" y="99.47" width="20.29" height="20.29"/>
+  <rect x="149.85" y="79.53" width="20.29" height="20.29"/>
+  <rect x="139.96" y="59.8" width="20.29" height="20.29"/>
 </svg>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 445">
   <rect x="194.44" y="355.73" width="56.13" height="20.29" transform="translate(588.37 143.37) rotate(90)"/>
-  <rect x="11.96" y="48.23" width="421.09" height="281.6" rx="36.45" ry="36.45" style="fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 20px;"/>
   <rect x="139.74" y="393.94" width="165.52" height="20.29" transform="translate(445 808.17) rotate(180)"/>
   <rect x="172.04" y="254.74" width="105" height="20.29"/>
   <rect x="277.04" y="234.44" width="20.29" height="20.29"/>
@@ -10,4 +9,20 @@
   <rect x="163.83" y="153.59" width="121.42" height="20.29" transform="translate(388.27 -60.8) rotate(90)"/>
   <rect x="275.93" y="107.62" width="29.19" height="20" transform="translate(408.15 -172.9) rotate(90)"/>
   <rect x="139.88" y="107.62" width="29.19" height="20" transform="translate(272.1 -36.85) rotate(90)"/>
+  <rect x="18.85" y="79.86" width="20.29" height="20.29"/>
+  <rect x="39.14" y="39.28" width="20.29" height="20.29"/>
+  <rect x="29" y="59.57" width="20.29" height="20.29"/>
+  <rect x="59.43" y="39.28" width="327.38" height="20.29"/>
+  <rect x="407.11" y="79.36" width="20.29" height="20.29" transform="translate(834.51 179.01) rotate(-180)"/>
+  <rect x="386.81" y="39.28" width="20.29" height="20.29" transform="translate(793.92 98.84) rotate(-180)"/>
+  <rect x="396.96" y="59.07" width="20.29" height="20.29" transform="translate(814.21 138.43) rotate(-180)"/>
+  <rect x="405.86" y="276.93" width="20.29" height="20.29" transform="translate(832.01 574.15) rotate(180)"/>
+  <rect x="385.57" y="317.52" width="20.29" height="20.29" transform="translate(791.42 655.33) rotate(180)"/>
+  <rect x="395.71" y="297.22" width="20.29" height="20.29" transform="translate(811.72 614.74) rotate(180)"/>
+  <rect x="59.43" y="317.27" width="326.13" height="20.29" transform="translate(445 654.82) rotate(-180)"/>
+  <rect x="18.85" y="276.93" width="20.29" height="20.29"/>
+  <rect x="39.14" y="317.01" width="20.29" height="20.29"/>
+  <rect x="29" y="297.22" width="20.29" height="20.29"/>
+  <rect x="337.51" y="178.15" width="177.28" height="20.29" transform="translate(237.86 614.44) rotate(-90)"/>
+  <rect x="-69.79" y="178.15" width="177.28" height="20.29" transform="translate(-169.44 207.14) rotate(-90)"/>
 </svg>
