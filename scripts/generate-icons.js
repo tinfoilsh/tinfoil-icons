@@ -50,6 +50,16 @@ function styleStringToObject(styleString, stripColors) {
   return styles;
 }
 
+function convertAttributeNames(svgString) {
+  return svgString.replace(/(\s)([a-z]+(?:-[a-z]+)+)=/g, (match, space, attr) => {
+    if (attr.startsWith('data-') || attr.startsWith('aria-')) {
+      return match;
+    }
+    const camelAttr = attr.replace(/-([a-z])/g, g => g[1].toUpperCase());
+    return `${space}${camelAttr}=`;
+  });
+}
+
 function convertStyleAttributes(svgString, stripColors) {
   return svgString.replace(/style="([^"]*)"/g, (match, styleString) => {
     const styleObj = styleStringToObject(styleString, stripColors);
@@ -141,6 +151,8 @@ svgFiles.forEach(file => {
       .replace(/<rect[^>]*fill="none"[^>]*><\/rect>/g, '');
     pathsAndShapes = convertStyleAttributes(pathsAndShapes, false);
   }
+
+  pathsAndShapes = convertAttributeNames(pathsAndShapes);
 
   pathsAndShapes = pathsAndShapes
     .replace(/<g\s*>\s*<\/g>/g, '')
