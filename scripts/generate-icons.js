@@ -4,6 +4,33 @@ const path = require('path');
 const svgDir = path.join(__dirname, '../svg');
 const iconsDir = path.join(__dirname, '../src/icons');
 
+const graphicsElementNames = new Set(['circle', 'ellipse', 'line', 'path', 'polygon', 'polyline', 'rect', 'text', 'use']);
+const inheritedPresentationAttributes = [
+  'clip-rule',
+  'color',
+  'fill',
+  'fill-opacity',
+  'fill-rule',
+  'stroke',
+  'stroke-dasharray',
+  'stroke-dashoffset',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'stroke-miterlimit',
+  'stroke-opacity',
+  'stroke-width',
+  'text-anchor',
+];
+const strokeDetailAttributes = [
+  'stroke-dasharray',
+  'stroke-dashoffset',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'stroke-miterlimit',
+  'stroke-opacity',
+  'stroke-width',
+];
+
 if (!fs.existsSync(iconsDir)) {
   fs.mkdirSync(iconsDir, { recursive: true });
 }
@@ -24,7 +51,15 @@ function parseCssValue(value) {
   return value;
 }
 
-function styleStringToObject(styleString, stripColors) {
+function toCamelCase(str) {
+  return str.replace(/-([a-z])/g, g => g[1].toUpperCase());
+}
+
+function toKebabCase(str) {
+  return str.replace(/[A-Z]/g, match => `-${match.toLowerCase()}`);
+}
+
+function parseStyleDeclarations(styleString) {
   const styles = {};
   styleString.split(';').forEach(rule => {
     const colonIndex = rule.indexOf(':');
@@ -35,10 +70,148 @@ function styleStringToObject(styleString, stripColors) {
 
     if (!prop || !value) return;
 
-    const camelProp = prop.replace(/-([a-z])/g, g => g[1].toUpperCase());
+    styles[prop] = value;
+  });
+  return styles;
+}
+
+function parseAttributes(attributeString) {
+  const attrs = {};
+  const attrRegex = /([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let match;
+
+  while ((match = attrRegex.exec(attributeString)) !== null) {
+    attrs[match[1]] = match[2] ?? match[3];
+  }
+
+  return attrs;
+}
+
+function getClassNames(className) {
+  return className ? className.split(/\s+/).filter(Boolean) : [];
+}
+
+function getPresentationAttributes(attributeString, cssClasses) {
+  const attrs = parseAttributes(attributeString);
+  const presentationAttributes = {};
+
+  inheritedPresentationAttributes.forEach(attr => {
+    if (attrs[attr] !== undefined) {
+      presentationAttributes[attr] = attrs[attr];
+    }
+  });
+
+  getClassNames(attrs.class).forEach(className => {
+    const styles = cssClasses[className];
+    if (!styles) return;
+
+    Object.entries(styles).forEach(([prop, value]) => {
+      const attr = toKebabCase(prop);
+      if (inheritedPresentationAttributes.includes(attr)) {
+        presentationAttributes[attr] = value;
+      }
+    });
+  });
+
+  if (attrs.style) {
+    const styles = parseStyleDeclarations(attrs.style);
+    inheritedPresentationAttributes.forEach(attr => {
+      if (styles[attr] !== undefined) {
+        presentationAttributes[attr] = styles[attr];
+      }
+    });
+  }
+
+  return presentationAttributes;
+}
+
+function hasPresentationAttribute(attributeString, cssClasses, attr) {
+  return getPresentationAttributes(attributeString, cssClasses)[attr] !== undefined;
+}
+
+function getRootPresentationAttributes(svgContent, cssClasses) {
+  const svgTagMatch = svgContent.match(/<svg\b[^>]*>/);
+  if (!svgTagMatch) return {};
+
+  return getPresentationAttributes(svgTagMatch[0], cssClasses);
+}
+
+function appendAttribute(tag, attr, value) {
+  const end = tag.endsWith('/>') ? '/>' : '>';
+  const tagStart = tag.slice(0, -end.length).trimEnd();
+  const escapedValue = String(value).replace(/"/g, '&quot;');
+  return `${tagStart} ${attr}="${escapedValue}"${end}`;
+}
+
+function materializeInheritedPresentationAttributes(svgString, rootAttributes, cssClasses) {
+  const tagRegex = /<\/?([A-Za-z][\w:-]*)([^<>]*)>/g;
+  const stack = [rootAttributes];
+  let result = '';
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tagRegex.exec(svgString)) !== null) {
+    const tag = match[0];
+    const tagName = match[1].toLowerCase();
+    const attributeString = match[2] || '';
+    const isClosingTag = tag.startsWith('</');
+    const isSelfClosing = /\/\s*>$/.test(tag);
+
+    result += svgString.slice(lastIndex, match.index);
+
+    if (isClosingTag) {
+      if (stack.length > 1) {
+        stack.pop();
+      }
+      result += tag;
+      lastIndex = tagRegex.lastIndex;
+      continue;
+    }
+
+    const parentAttributes = stack[stack.length - 1] || {};
+    const ownAttributes = getPresentationAttributes(attributeString, cssClasses);
+    const effectiveAttributes = { ...parentAttributes, ...ownAttributes };
+    let nextTag = tag;
+
+    if (graphicsElementNames.has(tagName)) {
+      if (effectiveAttributes.fill === 'none' && !hasPresentationAttribute(attributeString, cssClasses, 'fill')) {
+        nextTag = appendAttribute(nextTag, 'fill', 'none');
+      }
+
+      if (effectiveAttributes.stroke === 'none' && !hasPresentationAttribute(attributeString, cssClasses, 'stroke')) {
+        nextTag = appendAttribute(nextTag, 'stroke', 'none');
+      }
+
+      if (effectiveAttributes.stroke && effectiveAttributes.stroke !== 'none') {
+        strokeDetailAttributes.forEach(attr => {
+          if (effectiveAttributes[attr] !== undefined && !hasPresentationAttribute(attributeString, cssClasses, attr)) {
+            nextTag = appendAttribute(nextTag, attr, effectiveAttributes[attr]);
+          }
+        });
+      }
+    }
+
+    result += nextTag;
+
+    if (!isSelfClosing) {
+      stack.push(effectiveAttributes);
+    }
+
+    lastIndex = tagRegex.lastIndex;
+  }
+
+  return result + svgString.slice(lastIndex);
+}
+
+function styleStringToObject(styleString, stripColors) {
+  const styles = {};
+  const declarations = parseStyleDeclarations(styleString);
+
+  Object.entries(declarations).forEach(([prop, value]) => {
+    const camelProp = toCamelCase(prop);
 
     if (stripColors) {
-      if (camelProp === 'fill' && value === 'none') {
+      if ((camelProp === 'fill' || camelProp === 'stroke') && value === 'none') {
         styles[camelProp] = value;
       } else if (camelProp !== 'fill' && camelProp !== 'stroke') {
         styles[camelProp] = parseCssValue(value);
@@ -55,7 +228,7 @@ function convertAttributeNames(svgString) {
     if (attr.startsWith('data-') || attr.startsWith('aria-')) {
       return match;
     }
-    const camelAttr = attr.replace(/-([a-z])/g, g => g[1].toUpperCase());
+    const camelAttr = toCamelCase(attr);
     return `${space}${camelAttr}=`;
   });
 }
@@ -76,7 +249,7 @@ function parseCssClasses(svgContent, stripColors) {
 
   const cssText = styleMatch[1];
   const classes = {};
-  const classRegex = /\.(\w+)\s*\{([^}]+)\}/g;
+  const classRegex = /\.([A-Za-z_][\w-]*)\s*\{([^}]+)\}/g;
   let match;
 
   while ((match = classRegex.exec(cssText)) !== null) {
@@ -91,8 +264,12 @@ function parseCssClasses(svgContent, stripColors) {
 
 function applyClassStyles(svgString, cssClasses) {
   return svgString.replace(/class="([^"]+)"/g, (match, className) => {
-    const styles = cssClasses[className];
-    if (styles && Object.keys(styles).length > 0) {
+    const styles = getClassNames(className).reduce((mergedStyles, currentClassName) => {
+      const currentStyles = cssClasses[currentClassName];
+      return currentStyles ? { ...mergedStyles, ...currentStyles } : mergedStyles;
+    }, {});
+
+    if (Object.keys(styles).length > 0) {
       return `style={${JSON.stringify(styles)}}`;
     }
     return '';
@@ -122,7 +299,9 @@ svgFiles.forEach(file => {
   const viewBoxMatch = svgContent.match(/viewBox="([^"]+)"/);
   const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 445 445';
 
+  const rawCssClasses = parseCssClasses(svgContent, false);
   const cssClasses = parseCssClasses(svgContent, shouldStripColors);
+  const rootPresentationAttributes = getRootPresentationAttributes(svgContent, rawCssClasses);
 
   let pathsAndShapes = svgContent
     .replace(/<\?xml[^>]*\?>/g, '')
@@ -138,12 +317,13 @@ svgFiles.forEach(file => {
     .replace(/viewBox="[^"]*"/g, '')
     .trim();
 
+  pathsAndShapes = materializeInheritedPresentationAttributes(pathsAndShapes, rootPresentationAttributes, rawCssClasses);
   pathsAndShapes = applyClassStyles(pathsAndShapes, cssClasses);
 
   if (shouldStripColors) {
     pathsAndShapes = pathsAndShapes
       .replace(/\s+fill="(?!none)[^"]*"/g, '')
-      .replace(/\s+stroke="[^"]*"/g, '');
+      .replace(/\s+stroke="(?!none)[^"]*"/g, '');
     pathsAndShapes = convertStyleAttributes(pathsAndShapes, true);
   } else {
     pathsAndShapes = pathsAndShapes
