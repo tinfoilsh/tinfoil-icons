@@ -1,71 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 445">
-  <rect x="75.45" y="142.05" width="20.29" height="20.29"/>
-  <rect x="75.45" y="162.34" width="20.29" height="20.29"/>
-  <rect x="95.74" y="184.11" width="20.29" height="20.29"/>
-  <rect x="116.03" y="162.34" width="20.29" height="20.29"/>
-  <rect x="116.03" y="142.05" width="20.29" height="20.29"/>
-  <rect x="156.62" y="121.76" width="20.29" height="20.29"/>
-  <rect x="156.73" y="81.17" width="20.29" height="20.29"/>
-  <rect x="177.02" y="101.46" width="20.29" height="20.29"/>
-  <rect x="264.11" y="40.59" width="20.29" height="20.29"/>
-  <rect x="284.41" y="60.88" width="20.29" height="20.29"/>
-  <rect x="304.7" y="82.64" width="20.29" height="20.29"/>
-  <rect x="324.99" y="60.88" width="20.29" height="20.29"/>
-  <rect x="345.28" y="40.59" width="20.29" height="20.29"/>
-  <rect x="324.99" y="20.29" width="20.29" height="20.29"/>
-  <rect x="284.41" y="20.29" width="20.29" height="20.29"/>
-  <rect x="304.7" y="0" width="20.29" height="20.29"/>
-  <rect x="14.57" y="101.46" width="20.29" height="20.29"/>
-  <rect x="34.86" y="121.76" width="20.29" height="20.29"/>
-  <rect x="34.86" y="81.17" width="20.29" height="20.29"/>
-  <rect x="55.16" y="81.17" width="20.29" height="20.29"/>
-  <rect x="75.45" y="40.59" width="20.29" height="20.29"/>
-  <rect x="95.74" y="20.29" width="20.29" height="20.29"/>
-  <rect x="115.93" y="81.17" width="20.29" height="20.29"/>
-  <rect x="116.03" y="40.59" width="20.29" height="20.29"/>
-  <rect x="136.43" y="121.76" width="20.29" height="20.29"/>
-  <rect x="55.16" y="121.76" width="20.29" height="20.29"/>
-  <rect x="116.03" y="60.88" width="20.29" height="20.29"/>
-  <rect x="75.45" y="121.76" width="20.29" height="20.29"/>
-  <rect x="136.43" y="81.17" width="20.29" height="20.29"/>
-  <rect x="217.8" y="382.36" width="20.29" height="20.29"/>
-  <rect x="217.9" y="402.66" width="20.29" height="20.29"/>
-  <rect x="238.19" y="424.42" width="20.29" height="20.29"/>
-  <rect x="258.48" y="402.66" width="20.29" height="20.29"/>
-  <rect x="258.57" y="382.36" width="20.29" height="20.29"/>
-  <rect x="299.07" y="321.48" width="20.29" height="20.29"/>
-  <rect x="217.8" y="199.91" width="20.29" height="20.29"/>
-  <rect x="238.19" y="179.62" width="20.29" height="20.29"/>
-  <rect x="157.02" y="321.48" width="20.29" height="20.29"/>
-  <rect x="177.11" y="321.48" width="20.29" height="20.29"/>
-  <rect x="136.53" y="321.48" width="20.29" height="20.29"/>
-  <rect x="116.03" y="301.19" width="20.29" height="20.29"/>
-  <rect x="136.53" y="280.9" width="20.29" height="20.29"/>
-  <rect x="177.11" y="280.9" width="20.29" height="20.29"/>
-  <rect x="217.9" y="220.2" width="20.29" height="20.29"/>
-  <rect x="177.31" y="260.6" width="20.29" height="20.29"/>
-  <rect x="217.9" y="240.5" width="20.29" height="20.29"/>
-  <rect x="116.03" y="121.76" width="20.29" height="20.29"/>
-  <rect x="75.13" y="81.17" width="20.29" height="20.29"/>
-  <rect x="157.02" y="280.9" width="20.29" height="20.29"/>
-  <rect x="197.6" y="240.5" width="20.29" height="20.29"/>
-  <rect x="258.57" y="199.91" width="20.29" height="20.29"/>
-  <rect x="258.48" y="220.2" width="20.29" height="20.29"/>
-  <rect x="258.57" y="240.5" width="20.29" height="20.29"/>
-  <rect x="278.77" y="240.5" width="20.29" height="20.29"/>
-  <rect x="339.65" y="280.9" width="20.29" height="20.29"/>
-  <rect x="339.65" y="321.48" width="20.29" height="20.29"/>
-  <rect x="359.95" y="301.19" width="20.29" height="20.29"/>
-  <rect x="319.36" y="321.48" width="20.29" height="20.29"/>
-  <rect x="75.34" y="60.88" width="20.29" height="20.29"/>
-  <rect x="258.57" y="362.07" width="20.29" height="20.29"/>
-  <rect x="278.77" y="362.07" width="20.29" height="20.29"/>
-  <rect x="298.57" y="341.78" width="20.29" height="20.29"/>
-  <rect x="319.36" y="280.9" width="20.29" height="20.29"/>
-  <rect x="299.07" y="280.9" width="20.29" height="20.29"/>
-  <rect x="299.07" y="260.6" width="20.29" height="20.29"/>
-  <rect x="177.31" y="341.78" width="20.29" height="20.29"/>
-  <rect x="217.94" y="362.07" width="20.29" height="20.29"/>
-  <rect x="197.65" y="362.07" width="20.29" height="20.29"/>
+<svg width="96" height="101" viewBox="0 0 96 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.2775 22.4375C39.2775 43.9116 22.4457 61.715 0 61.715" stroke="black" stroke-width="8.83302" stroke-linejoin="bevel"/>
+<path d="M39.2773 22.4375C39.2773 43.9116 56.1092 61.715 78.5549 61.715" stroke="black" stroke-width="8.83302" stroke-linejoin="bevel"/>
+<path d="M39.2775 100.983C39.2775 79.509 22.4457 61.7056 0 61.7056" stroke="black" stroke-width="8.83302" stroke-linejoin="bevel"/>
+<path d="M39.2773 100.983C39.2773 79.509 56.1092 61.7056 78.5549 61.7056" stroke="black" stroke-width="8.83302" stroke-linejoin="bevel"/>
+<path d="M78.5473 0C78.5473 9.2027 71.3337 16.8318 61.7188 16.8318" stroke="black" stroke-width="7.52443" stroke-linejoin="bevel"/>
+<path d="M78.5469 0C78.5469 9.2027 85.7605 16.8318 95.3754 16.8318" stroke="black" stroke-width="7.52443" stroke-linejoin="bevel"/>
+<path d="M78.5473 33.6555C78.5473 24.4528 71.3337 16.8237 61.7188 16.8237" stroke="black" stroke-width="7.52443" stroke-linejoin="bevel"/>
+<path d="M78.5469 33.6555C78.5469 24.4528 85.7605 16.8237 95.3754 16.8237" stroke="black" stroke-width="7.52443" stroke-linejoin="bevel"/>
 </svg>
