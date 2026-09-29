@@ -287,7 +287,7 @@ function formatJsx(jsx) {
 
 const svgFiles = fs.readdirSync(svgDir).filter(file => file.endsWith('.svg'));
 
-const noColorizeIcons = ['sigstore', 'gpu', 'gpu-fan', 'gpu-no-fan'];
+const noColorizeIcons = ['sigstore', 'gpu-fan', 'gpu-no-fan'];
 
 svgFiles.forEach(file => {
   const name = path.basename(file, '.svg');

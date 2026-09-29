@@ -36,31 +36,12 @@ All icons accept the same props as react-icons:
 - `style?: CSSProperties` - Inline styles
 - All other SVG attributes
 
-## Available Icons
+## Icon Catalog and Migration
 
-- `TfBrain`
-- `TfCert`
-- `TfCloud`
-- `TfCpuCheck`
-- `TfDatabase`
-- `TfGithub`
-- `TfGpuFan`
-- `TfGpuNoFan`
-- `TfGpu`
-- `TfKey`
-- `TfLock`
-- `TfMonitor`
-- `TfRobot`
-- `TfServer`
-- `TfShieldCheck`
-- `TfShieldX`
-- `TfSigstore`
-- `TfStars`
-- `TfTerminal`
-- `TfTinSad`
-- `TfTin`
-- `TfUnlock`
-- `TfWarning`
+- [Visual catalog of all 138 exports](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/CATALOG.md)
+- [Migrating from v2.2.1 to v2.3.0](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md)
+
+**v2.3.0 removes `TfMenu` and `TfServerBays`.** See the migration guide for replacements. All other v2.2.1 icon imports remain available with the redesigned artwork; Sigstore is unchanged.
 
 ## Development
 
@@ -71,9 +52,10 @@ All icons accept the same props as react-icons:
    ```bash
    npm run sync     # Regenerates .tsx files from .svg files
    npm run build    # Build the package
+   npm run catalog  # Refresh the visual catalog
    ```
 
-The pre-commit hook automatically syncs (regenerates `.tsx` from `.svg`) and rebuilds before every commit.
+The pre-commit hook automatically syncs (regenerates `.tsx` from `.svg`) before every commit. Run the build and refresh the catalog before publishing.
 
 ### Publishing
 

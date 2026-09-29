@@ -1,6 +1,6 @@
 {
   "name": "@tinfoilsh/tinfoil-icons",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Tinfoil custom icon library compatible with react-icons",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
@@ -11,6 +11,7 @@
   "scripts": {
     "sync": "node scripts/sync-svgs.js",
     "generate": "node scripts/generate-icons.js",
+    "catalog": "node scripts/generate-catalog.js",
     "build": "npm run generate && rollup -c",
     "prepublishOnly": "npm run build",
     "prepare": "husky"
