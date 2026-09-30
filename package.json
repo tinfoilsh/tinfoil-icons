@@ -13,6 +13,7 @@
     "generate": "node scripts/generate-icons.js",
     "catalog": "node scripts/generate-catalog.js",
     "build": "npm run generate && rollup -c",
+    "test": "npm run build && node --test tests/*.test.cjs",
     "prepublishOnly": "npm run build",
     "prepare": "husky"
   },
@@ -29,6 +30,7 @@
     "@rollup/plugin-typescript": "^11.1.6",
     "@types/react": "^18.2.0",
     "husky": "^9.1.7",
+    "react-dom": "^18.3.1",
     "rollup": "^4.9.6",
     "rollup-plugin-peer-deps-external": "^2.2.4",
     "tslib": "^2.6.2",

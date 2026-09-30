@@ -11,7 +11,7 @@ export function IconBase({
   ...props
 }: IconBaseProps & { children: React.ReactNode; viewBox?: string }) {
   const computedStyle = {
-    color: color || 'currentColor',
+    color,
     ...style,
   };
 
