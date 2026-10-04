@@ -38,7 +38,7 @@ All icons accept the same props as react-icons:
 
 ## Icon Catalog and Migration
 
-- [Visual catalog of all 138 exports](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/CATALOG.md)
+- [Visual catalog of all 161 exports](https://github.com/tinfoilsh/tinfoil-icons/blob/main/CATALOG.md)
 - [Migrating from v2.2.1 to v2.3.0](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md)
 
 **v2.3.0 removes `TfMenu` and `TfServerBays`.** See the migration guide for replacements. All other v2.2.1 icon imports remain available with the redesigned artwork; Sigstore is unchanged.
