@@ -3,6 +3,8 @@ import { IconBaseProps } from './types';
 
 export function IconBase({
   size = '1em',
+  width = size,
+  height = size,
   color,
   title,
   children,
@@ -22,7 +24,8 @@ export function IconBase({
       strokeWidth={0}
       {...props}
       style={computedStyle}
-      height={size}
+      width={width}
+      height={height}
       viewBox={viewBox}
       xmlns="http://www.w3.org/2000/svg"
     >
