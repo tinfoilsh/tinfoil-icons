@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { getIconViewBox } = require('./icon-metrics');
 
 const svgDir = path.join(__dirname, '../svg');
 const iconsDir = path.join(__dirname, '../src/icons');
@@ -297,7 +298,7 @@ svgFiles.forEach(file => {
   const svgContent = fs.readFileSync(path.join(svgDir, file), 'utf8');
 
   const viewBoxMatch = svgContent.match(/viewBox="([^"]+)"/);
-  const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 445 445';
+  const viewBox = getIconViewBox(name, viewBoxMatch ? viewBoxMatch[1] : '0 0 445 445');
 
   const rawCssClasses = parseCssClasses(svgContent, false);
   const cssClasses = parseCssClasses(svgContent, shouldStripColors);

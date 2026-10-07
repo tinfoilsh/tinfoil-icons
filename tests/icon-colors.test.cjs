@@ -77,7 +77,7 @@ test('color changes preserve dimensions, accessibility, and artwork', () => {
   );
   assert.match(markup, /height="32"/);
   assert.match(markup, /width="32"/);
-  assert.match(markup, /viewBox="0 0 20 20"/);
+  assert.match(markup, /viewBox="-2 -2 24 24"/);
   assert.match(markup, /aria-hidden="true"/);
   assert.match(markup, /focusable="false"/);
   assert.match(markup, /<title>Document &amp; attachment<\/title>/);

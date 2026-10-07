@@ -80,7 +80,7 @@ test('new icons render artwork with inherited colors and accessible titles', () 
   for (const name of NEW_ICON_NAMES) {
     assert.equal(typeof icons[name], 'function', name);
     const markup = renderToStaticMarkup(createElement(icons[name], { title: name }));
-    assert.match(markup, /viewBox="0 0 20 20"/, name);
+    assert.match(markup, name === 'TfStop' ? /viewBox="-6 -6 32 32"/ : /viewBox="-2 -2 24 24"/, name);
     assert.match(markup, /fill="currentColor"/, name);
     assert.ok(markup.includes(`<title>${name}</title>`), name);
     assert.ok(pathData(markup).length > 0, name);
@@ -88,15 +88,16 @@ test('new icons render artwork with inherited colors and accessible titles', () 
   }
 });
 
-test('every SVG exports a component with matching viewBox and path geometry', () => {
+test('every SVG retains its path geometry and supports its original viewBox', () => {
   const sourceNames = [];
   for (const file of fs.readdirSync(SVG_DIR).filter(file => file.endsWith('.svg'))) {
     const name = `Tf${path.basename(file, '.svg').split('-').map(word => word[0].toUpperCase() + word.slice(1)).join('')}`;
     sourceNames.push(name);
     assert.equal(typeof icons[name], 'function', name);
     const source = fs.readFileSync(path.join(SVG_DIR, file), 'utf8');
-    const markup = renderToStaticMarkup(createElement(icons[name]));
-    assert.equal(markup.match(/viewBox="([^"]+)"/)[1], source.match(/viewBox="([^"]+)"/)[1], name);
+    const sourceViewBox = source.match(/viewBox="([^"]+)"/)[1];
+    const markup = renderToStaticMarkup(createElement(icons[name], { viewBox: sourceViewBox }));
+    assert.equal(markup.match(/viewBox="([^"]+)"/)[1], sourceViewBox, name);
     assert.ok(pathData(source).length > 0, file);
     assert.deepEqual(pathData(markup), pathData(source), name);
   }

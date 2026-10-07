@@ -1,6 +1,5 @@
 export type { IconBaseProps, IconType } from './types';
 
-export { TfContainer } from './icons/Container';
 export { TfAdjustmentToggle } from './icons/AdjustmentToggle';
 export { TfArrowDown } from './icons/ArrowDown';
 export { TfArrowLeft } from './icons/ArrowLeft';
@@ -39,6 +38,7 @@ export { TfComputerSmile } from './icons/ComputerSmile';
 export { TfComputer } from './icons/Computer';
 export { TfContainer1 } from './icons/Container1';
 export { TfContainer2 } from './icons/Container2';
+export { TfContainer } from './icons/Container';
 export { TfCopy } from './icons/Copy';
 export { TfCpuCheck } from './icons/CpuCheck';
 export { TfCpuCheckmark } from './icons/CpuCheckmark';

@@ -36,6 +36,12 @@ All icons accept the same props as react-icons:
 - `style?: CSSProperties` - Inline styles
 - All other SVG attributes
 
+### Sizing
+
+`size` sets both the width and height of the SVG layout box. Explicit `width`, `height`, CSS classes, and inline styles can override those dimensions.
+
+UI artwork includes internal padding for a visual size closer to Heroicons at the same CSS dimensions: a 20-unit drawing sits in a 24-unit viewBox. Stop uses a smaller optical keyline, and Sigstore retains its native viewBox. Artwork paths and aspect ratios are unchanged; icon styles and visual weight still differ between families. An explicit `viewBox` overrides this padding, and the raw SVG assets retain their original viewBoxes.
+
 ## Icon Catalog and Migration
 
 - [Visual catalog of all 161 exports](https://github.com/tinfoilsh/tinfoil-icons/blob/main/CATALOG.md)
