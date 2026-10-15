@@ -49,7 +49,6 @@ const COMPATIBILITY_NAMES = {
   TfServer: 'TfServer2',
   TfServerChip: 'TfServer1',
   TfServerRack: 'TfServer3',
-  TfShieldCheck: 'TfShield',
   TfShieldX: 'TfShieldWithX',
   TfSparkle: 'TfStar',
   TfStars: 'TfStar',

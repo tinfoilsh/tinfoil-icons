@@ -44,10 +44,12 @@ UI artwork includes internal padding for a visual size closer to Heroicons at th
 
 ## Icon Catalog and Migration
 
-- [Visual catalog of all 161 exports](https://github.com/tinfoilsh/tinfoil-icons/blob/main/CATALOG.md)
+- [Visual catalog of all 194 exports](https://github.com/tinfoilsh/tinfoil-icons/blob/main/CATALOG.md)
 - [Migrating from v2.2.1 to v2.3.0](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md)
 
 **v2.3.0 removes `TfMenu` and `TfServerBays`.** See the migration guide for replacements. All other v2.2.1 icon imports remain available with the redesigned artwork; Sigstore is unchanged.
+
+In v2.3.4, `TfShield` uses a plain shield outline. Use `TfShieldCheck` for the checked shield artwork.
 
 ## Development
 
