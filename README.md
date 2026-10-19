@@ -21,7 +21,7 @@ Icons accept the react-icons props: `size` (default `1em`), `color` (default `cu
 
 See the [visual catalog](https://github.com/tinfoilsh/tinfoil-icons/blob/main/CATALOG.md) for every export.
 
-v2.3.0 removed `TfMenu` and `TfServerBays`; see the [v2.3.0 migration guide](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md). In v2.3.4, `TfShield` is a plain shield outline; use `TfShieldCheck` for the checked shield.
+v2.3.0 removed `TfMenu` and `TfServerBays`; see the [v2.3.0 migration guide](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md). In v2.3.4, `TfShield` is a plain shield outline; use `TfShieldCheck` for the checked shield. In v2.3.5, `TfCloud` uses the redesigned smiling cloud (also exported as `TfCloudFace`); use `TfCloudPlain` for a cloud without a face.
 
 ## Development
 

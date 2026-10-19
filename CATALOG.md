@@ -1,6 +1,6 @@
-# Icon catalog — v2.3.4
+# Icon catalog — v2.3.5
 
-194 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+197 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -52,6 +52,8 @@ Regenerate this catalog after updating icons or the package version with `npm ru
 | <img src="svg/chevron-up.svg" width="32" height="32" alt="TfChevronUp"> | `TfChevronUp` | [`chevron-up.svg`](svg/chevron-up.svg) |
 | <img src="svg/clock.svg" width="32" height="32" alt="TfClock"> | `TfClock` | [`clock.svg`](svg/clock.svg) |
 | <img src="svg/cloud.svg" width="32" height="32" alt="TfCloud"> | `TfCloud` | [`cloud.svg`](svg/cloud.svg) |
+| <img src="svg/cloud-face.svg" width="32" height="32" alt="TfCloudFace"> | `TfCloudFace` | [`cloud-face.svg`](svg/cloud-face.svg) |
+| <img src="svg/cloud-plain.svg" width="32" height="32" alt="TfCloudPlain"> | `TfCloudPlain` | [`cloud-plain.svg`](svg/cloud-plain.svg) |
 | <img src="svg/cloud-sync.svg" width="32" height="32" alt="TfCloudSync"> | `TfCloudSync` | [`cloud-sync.svg`](svg/cloud-sync.svg) |
 | <img src="svg/code.svg" width="32" height="32" alt="TfCode"> | `TfCode` | [`code.svg`](svg/code.svg) |
 | <img src="svg/code-2.svg" width="32" height="32" alt="TfCode2"> | `TfCode2` | [`code-2.svg`](svg/code-2.svg) |
@@ -151,6 +153,7 @@ Regenerate this catalog after updating icons or the package version with `npm ru
 | <img src="svg/refresh.svg" width="32" height="32" alt="TfRefresh"> | `TfRefresh` | [`refresh.svg`](svg/refresh.svg) |
 | <img src="svg/refresh-1.svg" width="32" height="32" alt="TfRefresh1"> | `TfRefresh1` | [`refresh-1.svg`](svg/refresh-1.svg) |
 | <img src="svg/refresh-2.svg" width="32" height="32" alt="TfRefresh2"> | `TfRefresh2` | [`refresh-2.svg`](svg/refresh-2.svg) |
+| <img src="svg/refresh-two-arrows.svg" width="32" height="32" alt="TfRefreshTwoArrows"> | `TfRefreshTwoArrows` | [`refresh-two-arrows.svg`](svg/refresh-two-arrows.svg) |
 | <img src="svg/robot.svg" width="32" height="32" alt="TfRobot"> | `TfRobot` | [`robot.svg`](svg/robot.svg) |
 | <img src="svg/rocket.svg" width="32" height="32" alt="TfRocket"> | `TfRocket` | [`rocket.svg`](svg/rocket.svg) |
 | <img src="svg/scholar.svg" width="32" height="32" alt="TfScholar"> | `TfScholar` | [`scholar.svg`](svg/scholar.svg) |
