@@ -6,7 +6,7 @@ All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attribu
 
 Previews use the original SVG artwork and are best viewed in a light theme. React components inherit the current text color, except for the unchanged Sigstore artwork.
 
-Some names share artwork for compatibility. See the [migration guide](MIGRATION.md) for preferred names, removed exports, and upgrade instructions.
+Some names share artwork for compatibility. See the [v2.3.0 migration guide](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md) for preferred names, removed exports, and upgrade instructions.
 
 Regenerate this catalog after updating icons or the package version with `npm run generate && npm run catalog`.
 
