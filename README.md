@@ -25,11 +25,10 @@ v2.3.0 removed `TfMenu` and `TfServerBays`; see the [v2.3.0 migration guide](htt
 
 ## Development
 
-Add or update SVG files in `svg/`, then:
+Add or update SVG files in `svg/`; the React components are generated from them at build time. Then:
 
 ```bash
-npm run sync     # regenerate components from the SVGs (also runs as a pre-commit hook)
-npm test         # build and run the tests
+npm test         # generate the components, build, and run the tests
 npm run catalog  # refresh CATALOG.md
 ```
 
