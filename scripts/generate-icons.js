@@ -32,9 +32,8 @@ const strokeDetailAttributes = [
   'stroke-width',
 ];
 
-if (!fs.existsSync(iconsDir)) {
-  fs.mkdirSync(iconsDir, { recursive: true });
-}
+fs.rmSync(iconsDir, { recursive: true, force: true });
+fs.mkdirSync(iconsDir, { recursive: true });
 
 function toPascalCase(str) {
   return str
