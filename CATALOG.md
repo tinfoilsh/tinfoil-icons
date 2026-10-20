@@ -1,4 +1,4 @@
-# Icon catalog — v2.3.5
+# Icon catalog
 
 197 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
@@ -8,7 +8,7 @@ Previews use the original SVG artwork and are best viewed in a light theme. Reac
 
 Some names share artwork for compatibility. See the [v2.3.0 migration guide](https://github.com/tinfoilsh/tinfoil-icons/blob/v2.3.0/MIGRATION.md) for preferred names, removed exports, and upgrade instructions.
 
-Regenerate this catalog after updating icons or the package version with `npm run generate && npm run catalog`.
+Regenerate this catalog after updating icons with `npm run catalog`.
 
 | Preview | React export | SVG source |
 | :---: | --- | --- |
