@@ -32,9 +32,8 @@ const strokeDetailAttributes = [
   'stroke-width',
 ];
 
-if (!fs.existsSync(iconsDir)) {
-  fs.mkdirSync(iconsDir, { recursive: true });
-}
+fs.rmSync(iconsDir, { recursive: true, force: true });
+fs.mkdirSync(iconsDir, { recursive: true });
 
 function toPascalCase(str) {
   return str
@@ -288,7 +287,7 @@ function formatJsx(jsx) {
 
 const svgFiles = fs.readdirSync(svgDir).filter(file => file.endsWith('.svg'));
 
-const noColorizeIcons = ['sigstore', 'gpu-fan', 'gpu-no-fan'];
+const noColorizeIcons = ['sigstore'];
 
 svgFiles.forEach(file => {
   const name = path.basename(file, '.svg');

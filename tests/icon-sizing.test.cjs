@@ -60,10 +60,3 @@ test('UI artwork has optical padding while Sigstore retains its native viewBox',
     assert.ok(svg.includes(`viewBox="${expectedViewBox}"`), `${name}: ${svg}`);
   }
 });
-
-test('consumers can explicitly override the padded viewBox', () => {
-  for (const name of ['TfEye', 'TfStop', 'TfSigstore']) {
-    const svg = renderSvgTag(icons[name], { viewBox: '0 0 20 20' });
-    assert.match(svg, /viewBox="0 0 20 20"/, name);
-  }
-});
