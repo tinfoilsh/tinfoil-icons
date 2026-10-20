@@ -1,4 +1,4 @@
-import { SVGAttributes } from 'react';
+import { JSX, SVGAttributes } from 'react';
 
 export interface IconBaseProps extends SVGAttributes<SVGElement> {
   size?: string | number;
