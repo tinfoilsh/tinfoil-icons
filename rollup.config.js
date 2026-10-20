@@ -1,5 +1,4 @@
 import typescript from '@rollup/plugin-typescript';
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 
 export default {
   input: 'src/index.ts',
@@ -16,7 +15,6 @@ export default {
     },
   ],
   plugins: [
-    peerDepsExternal(),
     typescript({
       tsconfig: './tsconfig.json',
       declaration: true,
