@@ -1,0 +1,5 @@
+{
+  "main": "../dist/animated.js",
+  "module": "../dist/animated.esm.js",
+  "types": "../dist/animated/index.d.ts"
+}
