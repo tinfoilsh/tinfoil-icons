@@ -2,5 +2,7 @@ node_modules
 dist
 src/icons/
 src/index.ts
+src/animated/icons/
+src/animated/index.ts
 *.log
 .DS_Store

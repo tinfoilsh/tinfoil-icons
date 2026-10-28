@@ -6,10 +6,11 @@
   "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "animated"
   ],
   "scripts": {
-    "generate": "node scripts/generate-icons.js",
+    "generate": "node scripts/generate-icons.js && node scripts/generate-animated-icons.js",
     "catalog": "node scripts/generate-catalog.js",
     "build": "npm run generate && rollup -c",
     "test": "npm run build && node --test tests/*.test.cjs",
