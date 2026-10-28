@@ -2,9 +2,9 @@ import { IconBaseProps } from '../types';
 
 /**
  * When an animated icon plays:
- * - `hover`: once, when a mouse or pen enters the icon's closest interactive
- *   ancestor (a link, button, or focusable element), or when that ancestor
- *   receives keyboard focus.
+ * - `hover`: opens while a mouse or pen is over the icon's closest interactive
+ *   ancestor (a link, button, or focusable element), or while that ancestor
+ *   has keyboard focus, then plays in reverse back to the static artwork.
  * - `loop`: continuously while the icon is on screen.
  * - `none`: never; the icon renders as its static artwork.
  */
@@ -29,8 +29,21 @@ export interface MotionContext {
   animate(
     element: SVGElement | null,
     keyframes: MotionKeyframe[],
-    timing?: { duration?: number },
+    timing?: { duration?: number; iterations?: number },
   ): void;
+}
+
+/**
+ * How an icon opens on hover. Every animation spans `duration` and ends on the
+ * open pose, so closing plays the same timeline in reverse.
+ */
+export interface OpenMotion {
+  duration: number;
+  /** Easing for keyframes that do not set their own. */
+  easing?: string;
+  build(context: MotionContext): void;
+  /** Repeating motion while the icon stays open, removed when it closes. */
+  whileOpen?(context: MotionContext): void;
 }
 
 export interface IconMotion {
@@ -42,5 +55,7 @@ export interface IconMotion {
   easing?: string;
   /** Rest between cycles when looping, in milliseconds. */
   loopDelay?: number;
+  /** One full cycle, repeated by `loop`. */
   build(context: MotionContext): void;
+  open: OpenMotion;
 }
