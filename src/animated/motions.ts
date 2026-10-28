@@ -46,6 +46,29 @@ const SPRING = {
   samples: 60,
 };
 
+// Opening plays the start of each motion up to its peak and holds there, so
+// its duration is the time the full cycle takes to reach that peak.
+const OPEN_DURATION = {
+  directional: DURATION.directional * 0.12,
+  chat: DURATION.chat * 0.245,
+  blink: DURATION.default * 0.14,
+  codeExpand: DURATION.codeExpand * (0.82 / (CODE_PULL_COUNT * 2)),
+  checkPop: DURATION.default * 0.18,
+  smile: DURATION.default * 0.24,
+  ghost: DURATION.default * 0.26,
+  lift: DURATION.default * 0.22,
+  spring: 700,
+  sidebarOpen: DURATION.sidebarOpen * 0.245,
+  sidebarClose: DURATION.sidebarClose * 0.245,
+  stop: DURATION.spring * 0.18,
+  thumbtack: DURATION.default * 0.2,
+  tools: 640,
+  writing: DURATION.writing * 0.56,
+};
+const CURSOR_BLINK_PERIOD = DURATION.default * 0.28;
+const HEM_FLUTTER_PERIOD = (DURATION.default / (HEM_FRAME_COUNT - 1)) * 2;
+const PLUS_OPEN_SCALE = 1.15;
+
 const LENGTH_PATTERN = /(-?[\d.]+)px/g;
 
 function scaleLengths(transform: string, factor: number) {
@@ -174,7 +197,11 @@ function stepFrames(
   context: MotionContext,
   frames: SVGElement[],
   order: number[],
-  { duration, span }: { duration: number; span: number },
+  {
+    duration,
+    span,
+    iterations,
+  }: { duration: number; span: number; iterations?: number },
 ) {
   const last = order[order.length - 1];
   frames.forEach((frame, frameIndex) => {
@@ -184,7 +211,7 @@ function stepFrames(
       easing: EASING.step,
     }));
     keyframes.push({ opacity: last === frameIndex ? 1 : 0, offset: 1, easing: EASING.step });
-    context.animate(frame, keyframes, { duration });
+    context.animate(frame, keyframes, { duration, iterations });
   });
 }
 
@@ -192,7 +219,67 @@ function range(count: number) {
   return Array.from({ length: count }, (_, index) => index);
 }
 
+// Moves to `pose` and stays there, optionally starting after a fraction of
+// the open duration.
+function openTo(
+  context: MotionContext,
+  element: SVGElement | null,
+  pose: string,
+  { start = 0, easing }: { start?: number; easing?: string } = {},
+) {
+  const keyframes: MotionKeyframe[] = [{ transform: 'none', offset: 0 }];
+  if (start > 0) keyframes.push({ transform: 'none', offset: start });
+  keyframes[keyframes.length - 1].easing = easing;
+  keyframes.push({ transform: pose, offset: 1 });
+  context.animate(element, keyframes);
+}
+
+// One blink spanning the open duration; it plays again when the icon closes.
+function openBlink(context: MotionContext, element: SVGElement | null, start: number, end: number) {
+  context.animate(element, [
+    { transform: 'scaleY(1)', offset: 0 },
+    { transform: 'scaleY(1)', offset: start },
+    { transform: 'scaleY(0.08)', offset: (start + end) / 2 },
+    { transform: 'scaleY(1)', offset: end },
+    { transform: 'scaleY(1)', offset: 1 },
+  ]);
+}
+
+// Settles on `target` the way the plus icon's spring does, overshooting first.
+function springTo(context: MotionContext, element: SVGElement | null, target: number) {
+  const { mass, stiffness, damping, samples } = SPRING;
+  const natural = Math.sqrt(stiffness / mass);
+  const ratio = damping / (2 * Math.sqrt(stiffness * mass));
+  const damped = natural * Math.sqrt(1 - ratio * ratio);
+  const keyframes: MotionKeyframe[] = [];
+  for (let index = 0; index <= samples; index++) {
+    const time = (index / samples) * (OPEN_DURATION.spring / 1000);
+    const progress =
+      index === samples
+        ? 1
+        : 1 -
+          Math.exp(-ratio * natural * time) *
+            (Math.cos(damped * time) + ((ratio * natural) / damped) * Math.sin(damped * time));
+    keyframes.push({
+      transform: `scale(${1 + (target - 1) * progress})`,
+      offset: index / samples,
+      easing: 'linear',
+    });
+  }
+  context.animate(element, keyframes);
+}
+
+// Steps through `order` once, spending the demo's time on each frame.
+function openFrames(context: MotionContext, frames: SVGElement[], order: number[]) {
+  const frameTime = (DURATION.lock * FRAME_SPAN) / frames.length;
+  stepFrames(context, frames, order, {
+    duration: frameTime * (order.length - 1),
+    span: 1,
+  });
+}
+
 // Plays each frame once, ending on the last, which is the static artwork.
+// Opening steps back from the static artwork to the first frame.
 function frameSequence(): IconMotion {
   return {
     parts: ['frame'],
@@ -203,6 +290,13 @@ function frameSequence(): IconMotion {
         duration: DURATION.lock,
         span: ((order.length - 1) / order.length) * FRAME_SPAN,
       });
+    },
+    open: {
+      duration: DURATION.lock,
+      build(context) {
+        const frames = context.parts('frame');
+        openFrames(context, frames, range(frames.length).reverse());
+      },
     },
   };
 }
@@ -217,6 +311,13 @@ function directional(x: number, y: number): IconMotion {
     loopDelay: LOOP_REST,
     build(context) {
       nudge(context, context.icon, `translate(${x * 0.9}px, ${y * 0.9}px)`);
+    },
+    open: {
+      duration: OPEN_DURATION.directional,
+      easing: EASING.directional,
+      build(context) {
+        openTo(context, context.icon, `translate(${x * 0.9}px, ${y * 0.9}px)`);
+      },
     },
   };
 }
@@ -253,6 +354,18 @@ export const chat2: IconMotion = {
       { transform: 'none', offset: 1 },
     ]);
   },
+  open: {
+    duration: OPEN_DURATION.chat,
+    build(context) {
+      const front = { easing: EASING.response };
+      openTo(context, context.part('front'), 'translate(-0.85px, -0.85px)', front);
+      openTo(context, context.part('cutout'), 'translate(-0.85px, -0.85px)', front);
+      openTo(context, context.part('back'), 'translate(0.85px, 0.85px)', {
+        start: 0.025 / 0.245,
+        easing: EASING.response,
+      });
+    },
+  },
 };
 
 export const cloudFace: IconMotion = {
@@ -261,12 +374,34 @@ export const cloudFace: IconMotion = {
     blink(context, context.part('left-eye'), 'double');
     blink(context, context.part('right-eye'), 'double');
   },
+  open: {
+    duration: OPEN_DURATION.blink,
+    build(context) {
+      openBlink(context, context.part('left-eye'), 0.03 / 0.14, 1);
+      openBlink(context, context.part('right-eye'), 0.03 / 0.14, 1);
+    },
+  },
 };
 
 export const code: IconMotion = {
   parts: ['cursor'],
   build(context) {
     cursorBlink(context, context.part('cursor'));
+  },
+  open: {
+    duration: 0,
+    build() {},
+    whileOpen(context) {
+      context.animate(
+        context.part('cursor'),
+        [
+          { opacity: 1, offset: 0, easing: EASING.step },
+          { opacity: 0, offset: 0.5, easing: EASING.step },
+          { opacity: 0, offset: 1 },
+        ],
+        { duration: CURSOR_BLINK_PERIOD, iterations: Infinity },
+      );
+    },
   },
 };
 
@@ -275,6 +410,14 @@ export const code2: IconMotion = {
   build(context) {
     oscillate(context, context.part('right-bracket'), 'translateX(0.8px)', CODE_PULL_COUNT, DURATION.codeExpand);
     oscillate(context, context.part('left-bracket'), 'translateX(-0.8px)', CODE_PULL_COUNT, DURATION.codeExpand);
+  },
+  open: {
+    duration: OPEN_DURATION.codeExpand,
+    easing: EASING.oscillation,
+    build(context) {
+      openTo(context, context.part('right-bracket'), 'translateX(0.8px)');
+      openTo(context, context.part('left-bracket'), 'translateX(-0.8px)');
+    },
   },
 };
 
@@ -297,6 +440,21 @@ export const cpuCheckmark: IconMotion = {
       { transform: 'scale(1)', offset: 1 },
     ]);
   },
+  open: {
+    duration: OPEN_DURATION.checkPop,
+    build(context) {
+      context.animate(context.part('check'), [
+        { transform: 'scale(1)', offset: 0 },
+        { transform: 'scale(0.9)', offset: 0.06 / 0.18, easing: EASING.response },
+        { transform: 'scale(1.06)', offset: 1 },
+      ]);
+      context.animate(context.icon, [
+        { transform: 'scale(1)', offset: 0, easing: EASING.response },
+        { transform: 'scale(1.09)', offset: 0.135 / 0.18 },
+        { transform: 'scale(1.09)', offset: 1 },
+      ]);
+    },
+  },
 };
 
 export const cpuSmile: IconMotion = {
@@ -311,6 +469,17 @@ export const cpuSmile: IconMotion = {
       { transform: 'none', offset: 0.48 },
       { transform: 'none', offset: 1 },
     ]);
+  },
+  open: {
+    duration: OPEN_DURATION.smile,
+    build(context) {
+      openBlink(context, context.part('left-eye'), 0.03 / 0.24, 0.14 / 0.24);
+      openBlink(context, context.part('right-eye'), 0.03 / 0.24, 0.14 / 0.24);
+      openTo(context, context.part('mouth'), 'translateY(-0.25px)', {
+        start: 0.5,
+        easing: EASING.response,
+      });
+    },
   },
 };
 
@@ -342,6 +511,23 @@ export const ghost2: IconMotion = {
       { transform: 'translateY(0)', offset: 1 },
     ]);
   },
+  // Rises and looks aside, its hem fluttering for as long as it stays open.
+  open: {
+    duration: OPEN_DURATION.ghost,
+    build(context) {
+      openTo(context, context.icon, 'translateY(-0.42px)');
+      for (const side of ['left', 'right']) {
+        openTo(context, context.part(`${side}-look`), 'translateX(-0.7px)', { start: 0.16 / 0.26 });
+      }
+    },
+    whileOpen(context) {
+      stepFrames(context, context.parts('hem'), [0, 1], {
+        duration: HEM_FLUTTER_PERIOD,
+        span: 0.5,
+        iterations: Infinity,
+      });
+    },
+  },
 };
 
 export const lockLocked = frameSequence();
@@ -365,12 +551,25 @@ export const lockOpening: IconMotion = {
       span: ((order.length - 1) / order.length) * FRAME_SPAN,
     });
   },
+  open: {
+    duration: DURATION.lock,
+    build(context) {
+      const frames = context.parts('frame');
+      openFrames(context, frames, range(frames.length));
+    },
+  },
 };
 
 export const person: IconMotion = {
   parts: ['head'],
   build(context) {
     lift(context, context.part('head'), 'translateY(-1px)');
+  },
+  open: {
+    duration: OPEN_DURATION.lift,
+    build(context) {
+      openTo(context, context.part('head'), 'translateY(-1px)', { easing: EASING.response });
+    },
   },
 };
 
@@ -379,6 +578,12 @@ export const plus: IconMotion = {
   build(context) {
     spring(context, context.icon, 0.22);
   },
+  open: {
+    duration: OPEN_DURATION.spring,
+    build(context) {
+      springTo(context, context.icon, PLUS_OPEN_SCALE);
+    },
+  },
 };
 
 export const scholar: IconMotion = {
@@ -386,10 +591,16 @@ export const scholar: IconMotion = {
   build(context) {
     lift(context, context.part('head'), 'translateY(-1.4px)');
   },
+  open: {
+    duration: OPEN_DURATION.lift,
+    build(context) {
+      openTo(context, context.part('head'), 'translateY(-1.4px)', { easing: EASING.response });
+    },
+  },
 };
 
 // The divider leads and the chevron follows a little behind it.
-function sidebar(travel: number, duration: number): IconMotion {
+function sidebar(travel: number, duration: number, openDuration: number): IconMotion {
   return {
     parts: ['divider', 'chevron'],
     build(context) {
@@ -410,11 +621,23 @@ function sidebar(travel: number, duration: number): IconMotion {
         );
       });
     },
+    open: {
+      duration: openDuration,
+      build(context) {
+        openTo(context, context.part('divider'), `translateX(${travel}px)`, {
+          easing: EASING.response,
+        });
+        openTo(context, context.part('chevron'), `translateX(${travel * 0.65}px)`, {
+          start: 0.025 / 0.245,
+          easing: EASING.response,
+        });
+      },
+    },
   };
 }
 
-export const sidebarClose = sidebar(1.5, DURATION.sidebarClose);
-export const sidebarOpen = sidebar(-2, DURATION.sidebarOpen);
+export const sidebarClose = sidebar(1.5, DURATION.sidebarClose, OPEN_DURATION.sidebarClose);
+export const sidebarOpen = sidebar(-2, DURATION.sidebarOpen, OPEN_DURATION.sidebarOpen);
 
 export const stop: IconMotion = {
   parts: [],
@@ -427,6 +650,12 @@ export const stop: IconMotion = {
       { transform: 'scale(1)', offset: 0.58 },
       { transform: 'scale(1)', offset: 1 },
     ]);
+  },
+  open: {
+    duration: OPEN_DURATION.stop,
+    build(context) {
+      openTo(context, context.icon, 'scale(1.09)', { easing: EASING.response });
+    },
   },
 };
 
@@ -441,6 +670,17 @@ export const thumbtack: IconMotion = {
       { transform: 'none', offset: 0.48 },
       { transform: 'none', offset: 1 },
     ]);
+  },
+  // Pressed in, then popped up and held.
+  open: {
+    duration: OPEN_DURATION.thumbtack,
+    build(context) {
+      context.animate(context.icon, [
+        { transform: 'none', offset: 0 },
+        { transform: 'scale(0.94)', offset: 0.08 / 0.2, easing: EASING.response },
+        { transform: 'translateY(-0.24px) scale(1.035)', offset: 1 },
+      ]);
+    },
   },
 };
 
@@ -459,6 +699,22 @@ export const tools: IconMotion = {
       ]);
     });
   },
+  // The tiles ripple on opening and again, in reverse, on closing.
+  open: {
+    duration: OPEN_DURATION.tools,
+    build(context) {
+      ['top-left', 'top-right', 'bottom-left', 'bottom-right'].forEach((name, index) => {
+        const start = (index * 80) / OPEN_DURATION.tools;
+        context.animate(context.part(name), [
+          { transform: 'scale(1)', offset: 0 },
+          { transform: 'scale(1)', offset: start, easing: EASING.response },
+          { transform: 'scale(1.1)', offset: start + 160 / OPEN_DURATION.tools },
+          { transform: 'scale(1)', offset: start + 400 / OPEN_DURATION.tools },
+          { transform: 'scale(1)', offset: 1 },
+        ]);
+      });
+    },
+  },
 };
 
 export const writing: IconMotion = {
@@ -475,5 +731,18 @@ export const writing: IconMotion = {
       { transform: 'none', offset: 0.88 },
       { transform: 'none', offset: 1 },
     ]);
+  },
+  // Scribbles, then lifts the pen and holds it up.
+  open: {
+    duration: OPEN_DURATION.writing,
+    build(context) {
+      context.animate(context.part('pen'), [
+        { transform: 'none', offset: 0 },
+        { transform: 'translate(-0.45px, 0.45px)', offset: 0.14 / 0.56 },
+        { transform: 'translate(0.2px, -0.2px)', offset: 0.27 / 0.56 },
+        { transform: 'translate(-0.25px, 0.25px)', offset: 0.39 / 0.56, easing: EASING.response },
+        { transform: 'translate(1px, -1px)', offset: 1 },
+      ]);
+    },
   },
 };
