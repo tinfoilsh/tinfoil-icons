@@ -10,8 +10,9 @@ const motionsPath = path.join(outputDir, 'motions.ts');
 
 // Animated artwork is hand-prepared, so anything outside this subset is a
 // mistake rather than something to convert.
-const ALLOWED_ELEMENTS = new Set(['defs', 'mask', 'g', 'path', 'rect']);
+const ALLOWED_ELEMENTS = new Set(['clipPath', 'defs', 'mask', 'g', 'path', 'rect']);
 const ALLOWED_ATTRIBUTES = new Set([
+  'clip-path',
   'd',
   'data-part',
   'fill',
@@ -74,11 +75,12 @@ function convertAttributes(file, element, attributeText, insideMask) {
     if (name === 'id') {
       usesId = true;
       attributes.push(`id={\`\${id}-${value}\`}`);
-    } else if (name === 'mask') {
+    } else if (name === 'mask' || name === 'clip-path') {
       const reference = value.match(/^url\(#([\w-]+)\)$/);
-      if (!reference) throw new Error(`${file}: mask must be url(#id)`);
+      if (!reference) throw new Error(`${file}: ${name} must be url(#id)`);
       usesId = true;
-      attributes.push(`mask={\`url(#\${id}-${reference[1]})\`}`);
+      const prop = name === 'mask' ? 'mask' : 'clipPath';
+      attributes.push(`${prop}={\`url(#\${id}-${reference[1]})\`}`);
     } else {
       attributes.push(`${name}="${value}"`);
     }

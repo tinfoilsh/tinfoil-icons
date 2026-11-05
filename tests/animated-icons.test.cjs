@@ -63,7 +63,7 @@ test('animation="none" and explicit sizes render the same artwork', () => {
   assert.match(sized, /style="color:red"/);
 });
 
-test('each instance gets its own mask ids', () => {
+test('each instance gets its own mask and clip path ids', () => {
   const markup = renderToStaticMarkup(
     createElement(Fragment, null, createElement(animated.TfChat2Animated), createElement(animated.TfChat2Animated)),
   );
@@ -72,14 +72,40 @@ test('each instance gets its own mask ids', () => {
   assert.equal(ids.length, 2);
   assert.notEqual(ids[0], ids[1]);
   assert.deepEqual(references, ids);
+
+  const sliders = renderToStaticMarkup(
+    createElement(
+      Fragment,
+      null,
+      createElement(animated.TfAdjustmentToggleAnimated),
+      createElement(animated.TfAdjustmentToggleAnimated),
+    ),
+  );
+  const clipIds = [...sliders.matchAll(/<clipPath id="([^"]+)"/g)].map(match => match[1]);
+  const clipReferences = [...sliders.matchAll(/clip-path="url\(#([^)]+)\)"/g)].map(match => match[1]);
+  assert.equal(clipIds.length, 6);
+  assert.equal(new Set(clipIds).size, clipIds.length);
+  assert.deepEqual(clipReferences, clipIds);
 });
 
 test('frame animations show exactly one frame at rest', () => {
-  for (const name of names.filter(name => name.startsWith('TfLock'))) {
+  const framed = { TfMicrophoneAnimated: 'stand', TfGhost2Animated: 'hem' };
+  for (const name of names.filter(name => name.startsWith('TfLock'))) framed[name] = 'frame';
+  for (const [name, part] of Object.entries(framed)) {
     const markup = renderToStaticMarkup(createElement(animated[name]));
-    const frames = [...markup.matchAll(/<path data-part="frame"( opacity="0")?/g)];
+    const frames = [...markup.matchAll(new RegExp(`<path data-part="${part}"( opacity="0")?`, 'g'))];
     assert.ok(frames.length > 1, name);
     assert.equal(frames.filter(frame => !frame[1]).length, 1, name);
+  }
+});
+
+test('layers that only appear while animating are hidden at rest', () => {
+  const hidden = { TfFolderAnimated: 'layer', TfLightbulbAnimated: 'lit' };
+  for (const [name, part] of Object.entries(hidden)) {
+    const markup = renderToStaticMarkup(createElement(animated[name]));
+    const layers = [...markup.matchAll(new RegExp(`<path data-part="${part}"( opacity="0")?`, 'g'))];
+    assert.ok(layers.length > 0, name);
+    assert.ok(layers.every(layer => layer[1]), name);
   }
 });
 

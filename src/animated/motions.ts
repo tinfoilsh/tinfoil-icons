@@ -6,6 +6,10 @@ const DURATION = {
   hold: 1800,
   directional: 1000,
   frames: 600,
+  short: 1200,
+  draw: 800,
+  quick: 650,
+  folder: 150,
 };
 
 const EASING = {
@@ -13,6 +17,7 @@ const EASING = {
   movement: 'cubic-bezier(0.77, 0, 0.175, 1)',
   directional: 'cubic-bezier(0.65, 0, 0.35, 1)',
   step: 'steps(1, end)',
+  linear: 'linear',
 };
 
 export const MOTION_DEFAULTS = {
@@ -42,6 +47,10 @@ const WHOLE_ICON_UNITS = 24 / 80;
 // Arrows move to the edge of the padded viewBox; the narrower chevrons go further.
 const ARROW_TRAVEL = 2;
 const CHEVRON_TRAVEL = 3;
+const SLIDER_TRAVEL = [-9, 7, -3];
+const WAVE_STAGGER = 0.14;
+const LEG_SWING = 13;
+const LEG_SETTLE = 10;
 
 function units(previewPixels: number) {
   return Number((previewPixels * WHOLE_ICON_UNITS).toFixed(4));
@@ -156,6 +165,22 @@ function markPop(context: MotionContext, mark: SVGElement | null) {
   ]);
 }
 
+// Hides the stroke, then reveals it again from the left.
+function draw(context: MotionContext, element: SVGElement | null) {
+  context.animate(
+    element,
+    [
+      { opacity: 1, clipPath: 'inset(0 0% 0 0)', offset: 0 },
+      { opacity: 0, clipPath: 'inset(0 0% 0 0)', offset: 0.07 },
+      { opacity: 0, clipPath: 'inset(0 100% 0 0)', offset: 0.075 },
+      { opacity: 1, clipPath: 'inset(0 100% 0 0)', offset: 0.09, easing: EASING.response },
+      { opacity: 1, clipPath: 'inset(0 0% 0 0)', offset: 0.55 },
+      { opacity: 1, clipPath: 'inset(0 0% 0 0)', offset: 1 },
+    ],
+    { duration: DURATION.draw },
+  );
+}
+
 // Moves to the edge of the icon while hovered. Played once, it darts out and back.
 function directional(x: number, y: number, travel: number): IconMotion {
   const pose = `translate(${x * travel}px, ${y * travel}px)`;
@@ -186,6 +211,66 @@ export const chevronDown = directional(0, 1, CHEVRON_TRAVEL);
 export const chevronLeft = directional(-1, 0, CHEVRON_TRAVEL);
 export const chevronRight = directional(1, 0, CHEVRON_TRAVEL);
 export const chevronUp = directional(0, -1, CHEVRON_TRAVEL);
+
+// Each knob slides along its rail, taking the gap it leaves in the rail with it.
+export const adjustmentToggle: IconMotion = {
+  parts: ['knob-0', 'slot-0', 'knob-1', 'slot-1', 'knob-2', 'slot-2'],
+  ...hold(
+    SLIDER_TRAVEL.reduce<HoldPose[]>((poses, travel, index) => {
+      const transform = `translateY(${travel}px)`;
+      return poses.concat({ part: `knob-${index}`, transform }, { part: `slot-${index}`, transform });
+    }, []),
+  ),
+};
+
+// Each wave dims and returns, the outer one after the inner.
+export const audio: IconMotion = {
+  parts: ['inner-wave', 'outer-wave'],
+  duration: DURATION.short,
+  build(context) {
+    ['inner-wave', 'outer-wave'].forEach((name, index) => {
+      const delay = index * WAVE_STAGGER;
+      context.animate(context.part(name), [
+        { opacity: 1, offset: 0 },
+        { opacity: 0.25, offset: 0.12 + delay },
+        { opacity: 1, offset: 0.32 + delay },
+        { opacity: 1, offset: 1 },
+      ]);
+    });
+  },
+};
+
+// Each leg turns where it meets the body, in two alternating tripods.
+const BUG_LEGS = [
+  { part: 'lower-left-leg', origin: '100% 20%', direction: 1 },
+  { part: 'lower-right-leg', origin: '0% 20%', direction: -1 },
+  { part: 'upper-left-leg', origin: '100% 80%', direction: -1 },
+  { part: 'upper-right-leg', origin: '0% 80%', direction: 1 },
+  { part: 'middle-left-leg', origin: '100% 50%', direction: 1 },
+  { part: 'middle-right-leg', origin: '0% 50%', direction: -1 },
+];
+
+export const bug: IconMotion = {
+  parts: ['lower-left-leg', 'lower-right-leg', 'upper-left-leg', 'upper-right-leg', 'middle-left-leg', 'middle-right-leg'],
+  duration: DURATION.short,
+  build(context) {
+    for (const { part, origin, direction } of BUG_LEGS) {
+      const swing = direction * LEG_SWING;
+      context.animate(
+        context.part(part),
+        [
+          { transform: 'rotate(0deg)', offset: 0 },
+          { transform: `rotate(${swing}deg)`, offset: 0.14 },
+          { transform: `rotate(${-swing}deg)`, offset: 0.3 },
+          { transform: `rotate(${direction * LEG_SETTLE}deg)`, offset: 0.46 },
+          { transform: 'rotate(0deg)', offset: 0.65 },
+          { transform: 'rotate(0deg)', offset: 1 },
+        ],
+        { origin },
+      );
+    }
+  },
+};
 
 // The front bubble and the cutout it leaves in the back bubble move together.
 export const chat2: IconMotion = {
@@ -231,6 +316,14 @@ export const code2: IconMotion = {
   ]),
 };
 
+export const copy: IconMotion = {
+  parts: ['back', 'front'],
+  ...hold([
+    { part: 'back', transform: 'translate(0.7px, -0.7px)' },
+    { part: 'front', transform: 'translate(-0.7px, 0.7px)' },
+  ]),
+};
+
 export const cpuCheckmark: IconMotion = {
   parts: ['check'],
   build(context) {
@@ -243,6 +336,35 @@ export const cpuSmile: IconMotion = {
   build(context) {
     blink(context, context.part('left-eye'), 'single');
     blink(context, context.part('right-eye'), 'single');
+  },
+};
+
+export const externalLink: IconMotion = {
+  parts: ['arrow'],
+  ...hold([{ part: 'arrow', transform: 'translate(1px, -1px)' }]),
+};
+
+// The lid opens in three frames while hovered.
+const FOLDER_STEPS: FrameStep[] = [
+  { frame: null, at: 0 },
+  { frame: 0, at: 0.12 * DURATION.folder },
+  { frame: 1, at: 0.4 * DURATION.folder },
+  { frame: 2, at: 0.68 * DURATION.folder },
+];
+
+export const folder: IconMotion = {
+  parts: ['layer'],
+  frames: true,
+  build(context) {
+    stepFrames(
+      context,
+      context.parts('layer'),
+      roundTrip(FOLDER_STEPS, DURATION.folder),
+      roundTripDuration(DURATION.folder),
+    );
+  },
+  holdFrames(context) {
+    stepFrames(context, context.parts('layer'), FOLDER_STEPS, DURATION.folder);
   },
 };
 
@@ -277,6 +399,26 @@ export const ghost2: IconMotion = {
   },
 };
 
+// Flickers, lights up, and fades out again.
+const LIGHT_LEVELS: Array<[offset: number, level: number]> = [
+  [0, 0],
+  [0.06, 0.2],
+  [0.1, 0],
+  [0.16, 1],
+  [0.5, 1],
+  [0.8, 0],
+  [1, 0],
+];
+
+export const lightbulb: IconMotion = {
+  parts: ['unlit', 'lit'],
+  duration: DURATION.short,
+  build(context) {
+    context.animate(context.part('lit'), LIGHT_LEVELS.map(([offset, level]) => ({ offset, opacity: level })));
+    context.animate(context.part('unlit'), LIGHT_LEVELS.map(([offset, level]) => ({ offset, opacity: 1 - level })));
+  },
+};
+
 export const lockLocked = frameSequence();
 export const lockOpened = frameSequence();
 export const lockUnlocked = frameSequence();
@@ -296,6 +438,16 @@ export const lockOpening: IconMotion = {
   },
 };
 
+// The stand folds in under the capsule and back out.
+export const microphone: IconMotion = {
+  parts: ['stand'],
+  frames: true,
+  build(context) {
+    const frames = context.parts('stand');
+    stepFrames(context, frames, evenSteps(range(frames.length).concat(0), DURATION.frames), DURATION.frames);
+  },
+};
+
 export const person: IconMotion = {
   parts: ['head'],
   ...hold([{ part: 'head', transform: 'translateY(-1px)' }]),
@@ -306,9 +458,38 @@ export const plus: IconMotion = {
   ...hold([{ transform: 'scale(1.16)' }]),
 };
 
+// A half turn looks the same as where it started.
+export const refreshTwoArrows: IconMotion = {
+  parts: [],
+  build(context) {
+    context.animate(
+      context.icon,
+      [
+        { transform: 'rotate(0deg)', offset: 0, easing: EASING.linear },
+        { transform: 'rotate(180deg)', offset: 1 },
+      ],
+      { duration: DURATION.quick },
+    );
+  },
+};
+
 export const scholar: IconMotion = {
   parts: ['head'],
   ...hold([{ part: 'head', transform: 'translate(-0.3px, -1px) rotate(-10deg)' }]),
+};
+
+export const shieldCheck: IconMotion = {
+  parts: ['mark'],
+  build(context) {
+    markPop(context, context.part('mark'));
+  },
+};
+
+export const shieldWithExclamation: IconMotion = {
+  parts: ['mark'],
+  build(context) {
+    markPop(context, context.part('mark'));
+  },
 };
 
 // The divider and chevron slide together.
@@ -324,6 +505,25 @@ function sidebar(travel: number): IconMotion {
 
 export const sidebarClose = sidebar(3);
 export const sidebarOpen = sidebar(-3);
+
+export const stack: IconMotion = {
+  parts: [],
+  build(context) {
+    context.animate(
+      context.icon,
+      [
+        { transform: 'none', offset: 0 },
+        { transform: `translateX(${units(-1.5)}px) rotate(-5deg)`, offset: 0.12 },
+        { transform: `translateX(${units(1.5)}px) rotate(5deg)`, offset: 0.28 },
+        { transform: `translateX(${units(-1)}px) rotate(-3deg)`, offset: 0.44 },
+        { transform: `translateX(${units(0.6)}px) rotate(2deg)`, offset: 0.6 },
+        { transform: 'none', offset: 0.78 },
+        { transform: 'none', offset: 1 },
+      ],
+      { duration: DURATION.quick },
+    );
+  },
+};
 
 export const stop: IconMotion = {
   parts: [],
@@ -353,4 +553,11 @@ export const tools: IconMotion = {
 export const writing: IconMotion = {
   parts: ['pen'],
   ...hold([{ part: 'pen', transform: 'translate(1px, -1px)' }]),
+};
+
+export const writing2: IconMotion = {
+  parts: ['line'],
+  build(context) {
+    draw(context, context.part('line'));
+  },
 };
