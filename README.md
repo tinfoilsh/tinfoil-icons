@@ -35,17 +35,17 @@ import { TfChat2Animated } from '@tinfoilsh/tinfoil-icons/animated';
 </a>
 ```
 
-- `hover` (default) opens the icon while a mouse or pen is over its closest link, button, or focusable element, or while that element has keyboard focus, and plays the same motion in reverse back to the static artwork when the hover or focus ends.
-- `loop` repeats the full motion while the icon is on screen.
+- `hover` (default) responds to the icon's closest link, button, or focusable element. Icons with a hover pose, such as arrows and chevrons, move to it when a mouse or pen enters or the element gains focus, hold it, and return when the pointer leaves or focus moves away. The others play their motion once on hover, focus, or click; hovering back in or clicking while it plays restarts it from the current pose. On touch screens a tap plays the motion once.
+- `loop` repeats the motion while the icon is on screen.
 - `none` renders the static artwork.
 
-At rest each animated icon matches its static icon; `TfLockOpeningAnimated` rests as `TfLockLocked`. When the user prefers reduced motion, icons only dim briefly on hover and do not loop. The entry is marked `'use client'`, so static icons stay usable in React Server Components.
+At rest each animated icon matches its static icon; `TfLockOpeningAnimated` rests as `TfLockLocked`. When the user prefers reduced motion, icons only dim briefly instead of moving and do not loop. The entry is marked `'use client'`, so static icons stay usable in React Server Components.
 
 ## Development
 
 Add or update SVG files in `svg/`; the React components are generated from them at build time.
 
-Animated artwork in `svg/animated/` is the static drawing split into paths and groups named with `data-part`, in the same 20-unit viewBox and without fills; frames that are hidden at rest have `opacity="0"`. Its motion is the matching export in `src/animated/motions.ts`: `build` is the full cycle that `loop` repeats, and `open` moves from the static artwork to the pose held on hover. The build checks that every part a motion moves exists. Then:
+Animated artwork in `svg/animated/` is the static drawing split into paths and groups named with `data-part`, in the same 20-unit viewBox and without fills; frames that are hidden at rest have `opacity="0"`. Its motion is the matching export in `src/animated/motions.ts`: `build` is the motion played once, which `loop` repeats, and `hold` or `holdFrames`, when present, is the pose or frames held on hover. The build checks that every part a motion moves exists. Then:
 
 ```bash
 npm test         # generate the components, build, and run the tests

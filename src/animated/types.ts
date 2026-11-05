@@ -2,9 +2,11 @@ import { IconBaseProps } from '../types';
 
 /**
  * When an animated icon plays:
- * - `hover`: opens while a mouse or pen is over the icon's closest interactive
- *   ancestor (a link, button, or focusable element), or while that ancestor
- *   has keyboard focus, then plays in reverse back to the static artwork.
+ * - `hover`: when a mouse or pen enters the icon's closest interactive
+ *   ancestor (a link, button, or focusable element), when that ancestor gains
+ *   focus, and when it is clicked or tapped. Icons with a hover pose move to it
+ *   and hold it until the pointer leaves or focus moves away; the others play
+ *   their motion once.
  * - `loop`: continuously while the icon is on screen.
  * - `none`: never; the icon renders as its static artwork.
  */
@@ -17,33 +19,30 @@ export interface AnimatedIconProps extends IconBaseProps {
 export type MotionKeyframe = {
   transform?: string;
   opacity?: number;
+  clipPath?: string;
   offset: number;
   easing?: string;
 };
 
+export interface MotionTiming {
+  duration?: number;
+  /** Point a part turns and scales around, relative to its own bounds; its center by default. */
+  origin?: string;
+}
+
 export interface MotionContext {
-  /** The group wrapping the whole artwork. */
+  /** The group wrapping the whole artwork; it turns and scales around the middle of the icon. */
   icon: SVGGElement;
   part(name: string): SVGElement | null;
   parts(name: string): SVGElement[];
-  animate(
-    element: SVGElement | null,
-    keyframes: MotionKeyframe[],
-    timing?: { duration?: number; iterations?: number },
-  ): void;
+  animate(element: SVGElement | null, keyframes: MotionKeyframe[], timing?: MotionTiming): void;
 }
 
-/**
- * How an icon opens on hover. Every animation spans `duration` and ends on the
- * open pose, so closing plays the same timeline in reverse.
- */
-export interface OpenMotion {
-  duration: number;
-  /** Easing for keyframes that do not set their own. */
-  easing?: string;
-  build(context: MotionContext): void;
-  /** Repeating motion while the icon stays open, removed when it closes. */
-  whileOpen?(context: MotionContext): void;
+/** Where a part sits while the icon is hovered or focused. */
+export interface HoldPose {
+  /** The `data-part` that moves; the whole icon when omitted. */
+  part?: string;
+  transform: string;
 }
 
 export interface IconMotion {
@@ -53,9 +52,21 @@ export interface IconMotion {
   duration?: number;
   /** Easing for keyframes that do not set their own. */
   easing?: string;
+  /**
+   * The motion played once, starting and ending on the static artwork. Hover,
+   * focus, and clicks play it when the icon has no hover pose, taps always
+   * play it, and `loop` repeats it.
+   */
+  build(context: MotionContext): void;
+  /** Poses moved to while hovered or focused, and released when that ends. */
+  hold?: { poses: readonly HoldPose[]; duration: number };
+  /** Frames stepped forward while hovered or focused, and back when that ends. */
+  holdFrames?(context: MotionContext): void;
+  /**
+   * The motion switches between drawn frames: playing again starts from the
+   * first frame rather than the current pose, and `loop` alternates direction.
+   */
+  frames?: boolean;
   /** Rest between cycles when looping, in milliseconds. */
   loopDelay?: number;
-  /** One full cycle, repeated by `loop`. */
-  build(context: MotionContext): void;
-  open: OpenMotion;
 }
