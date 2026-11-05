@@ -1,221 +1,401 @@
 import { MOTION_DEFAULTS } from './motions';
 import { IconAnimation, IconMotion, MotionContext } from './types';
 
-// Hovering or focusing the control an icon sits in plays the icon, not just
-// hovering its few pixels.
+// Hovering, focusing, or clicking the control an icon sits in plays the icon,
+// not just its few pixels.
 const INTERACTIVE_ANCESTOR =
   'a[href], button, summary, label, [role="button"], [role="link"], [role="menuitem"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"])';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-const CAN_HOVER = '(hover: hover)';
+const FINE_HOVER = '(hover: hover) and (pointer: fine)';
+// How much of an icon must be on screen for it to count as visible.
+const VISIBLE_THRESHOLD = 0.05;
+// A click this soon after the hover or focus that started a play is part of
+// the same gesture, not a request to play again.
+const PAIRED_CLICK_WINDOW = 160;
+const FEEDBACK_KEYFRAMES = [{ opacity: 1 }, { opacity: 0.75 }, { opacity: 1 }];
 
-type Defaults = { duration: number; easing?: string };
+type Trigger = 'enter' | 'focus' | 'click';
+type Track = { element: SVGElement; keyframes: Keyframe[]; duration: number };
 
-function prepareTransform(element: SVGElement) {
-  // Parts scale and turn around their own center.
-  element.style.setProperty('transform-box', 'fill-box');
-  element.style.setProperty('transform-origin', 'center');
-}
+const visibilityListeners = new Map<Element, (entry: IntersectionObserverEntry) => void>();
+let visibilityObserver: IntersectionObserver | undefined;
 
-function buildAnimations(
-  icon: SVGGElement,
-  build: (context: MotionContext) => void,
-  defaults: Defaults,
-) {
-  const animations: Animation[] = [];
-  const context: MotionContext = {
-    icon,
-    part: (name) => icon.querySelector<SVGElement>(`[data-part="${name}"]`),
-    parts: (name) => Array.from(icon.querySelectorAll<SVGElement>(`[data-part="${name}"]`)),
-    animate(element, keyframes, timing = {}) {
-      if (!element) return;
-      if (keyframes.some((keyframe) => keyframe.transform !== undefined)) prepareTransform(element);
-      const animation = element.animate(
-        keyframes.map((keyframe) => ({
-          ...keyframe,
-          easing: keyframe.easing ?? defaults.easing ?? MOTION_DEFAULTS.easing,
-        })),
-        {
-          duration: timing.duration ?? defaults.duration,
-          iterations: timing.iterations ?? 1,
-          fill: 'both',
-          easing: 'linear',
-        },
-      );
-      animations.push(animation);
-    },
+// One observer serves every icon on the page.
+function observeVisibility(element: Element, listener: (entry: IntersectionObserverEntry) => void) {
+  visibilityObserver ??= new IntersectionObserver(
+    (entries) => entries.forEach((entry) => visibilityListeners.get(entry.target)?.(entry)),
+    { threshold: VISIBLE_THRESHOLD },
+  );
+  visibilityListeners.set(element, listener);
+  visibilityObserver.observe(element);
+  return () => {
+    visibilityListeners.delete(element);
+    visibilityObserver?.unobserve(element);
   };
-  build(context);
-  return animations;
 }
 
-// The animation that ends last, in either direction.
-function longest(animations: Animation[]) {
-  const endTime = (animation: Animation) =>
-    Number(animation.effect?.getComputedTiming().endTime ?? 0);
-  return animations.reduce((longest, animation) =>
-    endTime(animation) > endTime(longest) ? animation : longest,
+function isOnScreen(element: Element) {
+  const rect = element.getBoundingClientRect();
+  return (
+    rect.width > 0 &&
+    rect.height > 0 &&
+    rect.bottom > 0 &&
+    rect.right > 0 &&
+    rect.top < window.innerHeight &&
+    rect.left < window.innerWidth
   );
 }
 
+function cancelAll(animations: Animation[]) {
+  animations.forEach((animation) => animation.cancel());
+}
+
+function startAll(tracks: Track[], keyframes: Keyframe[][], timing: KeyframeAnimationOptions = {}) {
+  return tracks.map((track, index) =>
+    track.element.animate(keyframes[index], {
+      duration: track.duration,
+      fill: 'both',
+      easing: 'linear',
+      ...timing,
+    }),
+  );
+}
+
+// The current value of every property a track starts from, so playing again
+// continues from wherever the icon is.
+function fromCurrentPose({ element, keyframes }: Track) {
+  const style = getComputedStyle(element);
+  const [first, ...rest] = keyframes;
+  const pose: Keyframe = { ...first };
+  if ('transform' in first) pose.transform = style.transform;
+  if ('opacity' in first) pose.opacity = style.opacity;
+  if ('clipPath' in first) pose.clipPath = style.clipPath;
+  return [pose, ...rest];
+}
+
 /** Plays `motion` on `icon` as `animation` asks; returns a cleanup function. */
-export function attachMotion(
-  icon: SVGGElement,
-  motion: IconMotion,
-  animation: Exclude<IconAnimation, 'none'>,
-) {
+export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: Exclude<IconAnimation, 'none'>) {
   const svg = icon.ownerSVGElement;
   if (!svg || typeof icon.animate !== 'function') return () => {};
+  const target = svg.closest(INTERACTIVE_ANCESTOR) ?? svg;
   const reducedMotion = window.matchMedia(REDUCED_MOTION);
+  const fineHover = window.matchMedia(FINE_HOVER);
+  const looping = animation === 'loop';
+  const canHold = Boolean(motion.hold || motion.holdFrames);
 
-  if (animation === 'hover') {
-    const target = svg.closest(INTERACTIVE_ANCESTOR) ?? svg;
-    const openDefaults = { duration: motion.open.duration, easing: motion.open.easing ?? motion.easing };
-    // The open timeline plays forward to open the icon, holds its last
-    // keyframe while open, and plays backward to close it.
-    let opening: Animation[] = [];
-    let holding: Animation[] = [];
-    let feedback: Animation | null = null;
-    let open = false;
-    let hovered = false;
-    let focused = false;
-
-    const stopHolding = () => {
-      holding.forEach((item) => item.cancel());
-      holding = [];
-    };
-    const onTimelineEnd = (leader: Animation) => () => {
-      // A direction change after the timeline ended plays it again.
-      if (leader.playState !== 'finished') return;
-      if (open) {
-        if (!holding.length && motion.open.whileOpen) {
-          holding = buildAnimations(icon, motion.open.whileOpen, openDefaults);
-        }
-        return;
-      }
-      opening.forEach((item) => item.cancel());
-      opening = [];
-    };
-    const update = () => {
-      const next = hovered || focused;
-      if (next === open) return;
-      open = next;
-      // With reduced motion, a brief dim replaces opening; an icon that was
-      // already open still closes.
-      if (reducedMotion.matches && !opening.length && !holding.length) {
-        if (open && !feedback) {
-          feedback = svg.animate([{ opacity: 1 }, { opacity: 0.75 }, { opacity: 1 }], {
-            duration: MOTION_DEFAULTS.feedbackDuration,
-          });
-          feedback.onfinish = () => {
-            feedback = null;
-          };
-        }
-        return;
-      }
-      if (!open) stopHolding();
-      if (!opening.length) {
-        if (!open) return;
-        opening = buildAnimations(icon, motion.open.build, openDefaults);
-        if (!opening.length) {
-          if (motion.open.whileOpen) holding = buildAnimations(icon, motion.open.whileOpen, openDefaults);
-          return;
-        }
-        const leader = longest(opening);
-        leader.onfinish = onTimelineEnd(leader);
-      }
-      // Reversing midway closes from wherever the icon has got to.
-      opening.forEach((item) => {
-        item.playbackRate = open ? 1 : -1;
-        item.play();
-      });
-    };
-
-    const onPointerEnter = (event: Event) => {
-      if ('pointerType' in event && event.pointerType === 'touch') return;
-      hovered = true;
-      update();
-    };
-    const onPointerLeave = () => {
-      hovered = false;
-      update();
-    };
-    const onFocusIn = (event: Event) => {
-      if (event.target instanceof Element && event.target.matches(':focus-visible')) {
-        focused = true;
-        update();
-      }
-    };
-    const onFocusOut = (event: Event) => {
-      const next = 'relatedTarget' in event ? event.relatedTarget : null;
-      if (next instanceof Node && target.contains(next)) return;
-      focused = false;
-      update();
-    };
-    target.addEventListener('pointerenter', onPointerEnter);
-    target.addEventListener('pointerleave', onPointerLeave);
-    target.addEventListener('focusin', onFocusIn);
-    target.addEventListener('focusout', onFocusOut);
-    // An icon that appears under the pointer, such as a toggled chevron,
-    // opens without waiting for the pointer to leave and come back.
-    if (window.matchMedia(CAN_HOVER).matches && target.matches(':hover')) {
-      hovered = true;
-      update();
+  // The whole icon turns and scales around the middle of the viewBox, and
+  // each part around its own center unless the motion says otherwise.
+  const prepareTransform = (element: SVGElement, origin?: string) => {
+    const viewBox = svg.viewBox.baseVal;
+    if (element === icon && viewBox && viewBox.width > 0) {
+      element.style.setProperty('transform-box', 'view-box');
+      element.style.setProperty(
+        'transform-origin',
+        `${viewBox.x + viewBox.width / 2}px ${viewBox.y + viewBox.height / 2}px`,
+      );
+      return;
     }
-    return () => {
-      target.removeEventListener('pointerenter', onPointerEnter);
-      target.removeEventListener('pointerleave', onPointerLeave);
-      target.removeEventListener('focusin', onFocusIn);
-      target.removeEventListener('focusout', onFocusOut);
-      stopHolding();
-      opening.forEach((item) => item.cancel());
-      feedback?.cancel();
-    };
-  }
+    element.style.setProperty('transform-box', 'fill-box');
+    element.style.setProperty('transform-origin', origin ?? 'center');
+  };
 
-  // Loops only while the icon is on screen in a visible tab, and never when
-  // the user asks for reduced motion.
-  const cycleDefaults = { duration: motion.duration ?? MOTION_DEFAULTS.duration, easing: motion.easing };
-  let running: Animation[] = [];
+  const collect = (build: (context: MotionContext) => void) => {
+    const tracks: Track[] = [];
+    build({
+      icon,
+      part: (name) => icon.querySelector<SVGElement>(`[data-part="${name}"]`),
+      parts: (name) => Array.from(icon.querySelectorAll<SVGElement>(`[data-part="${name}"]`)),
+      animate(element, keyframes, timing = {}) {
+        if (!element) return;
+        if (keyframes.some((keyframe) => keyframe.transform !== undefined)) prepareTransform(element, timing.origin);
+        tracks.push({
+          element,
+          keyframes: keyframes.map((keyframe) => ({
+            ...keyframe,
+            easing: keyframe.easing ?? motion.easing ?? MOTION_DEFAULTS.easing,
+          })),
+          duration: timing.duration ?? motion.duration ?? MOTION_DEFAULTS.duration,
+        });
+      },
+    });
+    return tracks;
+  };
+
+  const holds = (motion.hold?.poses ?? [])
+    .map(({ part, transform }) => ({
+      element: part ? icon.querySelector<SVGElement>(`[data-part="${part}"]`) : icon,
+      transform,
+    }))
+    .filter((pose): pose is { element: SVGElement; transform: string } => pose.element !== null);
+
+  // The motion played once or looped, the hover frames, and the moves to and
+  // from the hover pose.
+  let tracks: Animation[] = [];
+  let frameTracks: Animation[] = [];
+  let holdTracks: Animation[] = [];
+  let feedback: Animation | null = null;
+  let held = false;
+  let kind: 'play' | 'loop' | null = null;
+  // Changes whenever the icon returns to rest, so stale callbacks can tell.
+  let generation = 0;
   let loopTimer: ReturnType<typeof setTimeout> | undefined;
-  let onScreen = false;
-  const stop = () => {
+  let loopDeadline: number | null = null;
+  let visible = false;
+  let visibilityConfirmedAt = -Infinity;
+  let lastTrigger: Trigger | null = null;
+  let lastTriggerAt = -Infinity;
+  let suspended: { generation: number; running: Animation[]; delay: number | null } | null = null;
+
+  const reset = () => {
+    cancelAll(holdTracks);
+    holdTracks = [];
+    held = false;
     clearTimeout(loopTimer);
     loopTimer = undefined;
-    const current = running;
-    running = [];
-    current.forEach((item) => item.cancel());
+    loopDeadline = null;
+    generation++;
+    kind = null;
+    suspended = null;
+    lastTrigger = null;
+    lastTriggerAt = -Infinity;
+    feedback?.cancel();
+    feedback = null;
+    cancelAll(tracks);
+    tracks = [];
+    cancelAll(frameTracks);
+    frameTracks = [];
   };
-  const cycle = () => {
-    if (!onScreen || document.visibilityState === 'hidden' || reducedMotion.matches) return;
-    const animations = buildAnimations(icon, motion.build, cycleDefaults);
-    running = animations;
-    Promise.all(animations.map((item) => item.finished)).then(
-      () => {
-        if (running !== animations) return;
-        running = [];
-        animations.forEach((item) => item.cancel());
-        loopTimer = setTimeout(cycle, motion.loopDelay ?? 0);
-      },
-      () => {},
+
+  const canPlay = () =>
+    document.visibilityState !== 'hidden' &&
+    visible &&
+    (kind === 'loop' ? looping && !reducedMotion.matches : kind === 'play');
+
+  const finishPlay = (played: number) => {
+    if (played !== generation || kind !== 'play') return;
+    kind = null;
+    feedback = null;
+    // Every motion ends on the static artwork, so dropping it changes nothing on screen.
+    cancelAll(tracks);
+    tracks = [];
+  };
+
+  // Plays the motion once. Hovering back in or clicking while it plays starts
+  // it again from the current pose; focus arriving mid-play does not.
+  const playOnce = (retrigger: boolean) => {
+    if (document.visibilityState === 'hidden' || !visible) return;
+    const restart = retrigger && kind === 'play';
+    if (kind === 'play' && !restart) return;
+    const build = collect(motion.build);
+    if (!build.length) return;
+    const keyframes =
+      restart && !motion.frames && !reducedMotion.matches
+        ? build.map(fromCurrentPose)
+        : build.map((track) => track.keyframes);
+    reset();
+    kind = 'play';
+    const played = generation;
+    // With reduced motion, a brief dim replaces the motion.
+    if (reducedMotion.matches) {
+      feedback = svg.animate(FEEDBACK_KEYFRAMES, {
+        duration: MOTION_DEFAULTS.feedbackDuration,
+        easing: 'linear',
+      });
+      feedback.finished.then(() => finishPlay(played), () => {});
+      return;
+    }
+    tracks = startAll(build, keyframes);
+    Promise.all(tracks.map((track) => track.finished)).then(() => finishPlay(played), () => {});
+  };
+
+  const releaseWhenDone = (releasing: Animation[], done: () => void) => {
+    Promise.all(releasing.map((track) => track.finished)).then(done, () => {});
+  };
+
+  // Moves to the hover pose, or back to rest, from wherever the icon is.
+  const setHoverPose = (active: boolean) => {
+    if (!active && !held) return false;
+    if (looping || reducedMotion.matches || !canHold) return false;
+    visible = true;
+    held = active;
+    kind = 'play';
+    if (motion.holdFrames) {
+      if (!frameTracks.length) {
+        cancelAll(tracks);
+        tracks = [];
+        const frames = collect(motion.holdFrames);
+        frameTracks = startAll(frames, frames.map((track) => track.keyframes));
+      }
+      const rate = active ? 1 : -1;
+      frameTracks.forEach((track) => {
+        // Playing a finished animation again would rewind it.
+        if (track.playbackRate === rate && track.playState === 'finished') return;
+        track.playbackRate = rate;
+        track.play();
+      });
+      if (!active) {
+        const releasing = frameTracks;
+        releaseWhenDone(releasing, () => {
+          if (frameTracks !== releasing || held) return;
+          cancelAll(releasing);
+          frameTracks = [];
+        });
+      }
+      return true;
+    }
+    const poses = holds.map(({ element }) => getComputedStyle(element).transform);
+    cancelAll(holdTracks);
+    cancelAll(tracks);
+    tracks = [];
+    holdTracks = holds.map(({ element, transform }, index) => {
+      prepareTransform(element);
+      return element.animate([{ transform: poses[index] }, { transform: active ? transform : 'none' }], {
+        duration: motion.hold?.duration,
+        fill: 'both',
+        easing: MOTION_DEFAULTS.holdEasing,
+      });
+    });
+    if (!active) {
+      const releasing = holdTracks;
+      releaseWhenDone(releasing, () => {
+        if (holdTracks !== releasing) return;
+        cancelAll(releasing);
+        holdTracks = [];
+      });
+    }
+    return true;
+  };
+
+  const requestPlay = (trigger: Trigger) => {
+    // Focus or a click can scroll the icon into view before the observer reports it.
+    if (!isOnScreen(svg)) return;
+    visible = true;
+    visibilityConfirmedAt = performance.now();
+    if ((trigger !== 'click' || fineHover.matches) && setHoverPose(true)) return;
+    const now = performance.now();
+    const pairedClick =
+      trigger === 'click' &&
+      (lastTrigger === 'enter' || lastTrigger === 'focus') &&
+      now - lastTriggerAt < PAIRED_CLICK_WINDOW;
+    if (pairedClick) return;
+    const before = generation;
+    playOnce(trigger === 'enter' || trigger === 'click');
+    if (generation !== before) {
+      lastTrigger = trigger;
+      lastTriggerAt = now;
+    }
+  };
+
+  // Looping repeats the motion back to back, alternating direction for frame
+  // motions, or rests between cycles when the motion asks for it.
+  const scheduleCycle = (delay: number, looped: number) => {
+    loopDeadline = performance.now() + delay;
+    loopTimer = setTimeout(() => {
+      loopTimer = undefined;
+      loopDeadline = null;
+      if (looped === generation && canPlay()) playCycle(looped);
+    }, delay);
+  };
+  const playCycle = (looped: number) => {
+    cancelAll(tracks);
+    const build = collect(motion.build);
+    tracks = startAll(build, build.map((track) => track.keyframes));
+    const length = Math.max(...build.map((track) => track.duration));
+    scheduleCycle(length + (motion.loopDelay ?? 0), looped);
+  };
+  const startLoop = () => {
+    if (document.visibilityState === 'hidden' || !visible || reducedMotion.matches) return;
+    const build = collect(motion.build);
+    if (!build.length) return;
+    reset();
+    kind = 'loop';
+    if (motion.loopDelay !== undefined) {
+      playCycle(generation);
+      return;
+    }
+    tracks = startAll(
+      build,
+      build.map((track) => track.keyframes),
+      { iterations: Infinity, direction: motion.frames ? 'alternate' : 'normal' },
     );
   };
-  const restart = () => {
-    stop();
-    cycle();
+
+  const onVisibility = (entry: IntersectionObserverEntry) => {
+    // A hover or click may have confirmed the icon on screen after this entry was queued.
+    if (entry.time < visibilityConfirmedAt || entry.isIntersecting === visible) return;
+    visible = entry.isIntersecting;
+    if (!visible) reset();
+    else if (looping) startLoop();
   };
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries[entries.length - 1].isIntersecting;
-    if (visible === onScreen) return;
-    onScreen = visible;
-    restart();
-  });
-  observer.observe(svg);
-  document.addEventListener('visibilitychange', restart);
-  reducedMotion.addEventListener('change', restart);
+
+  // A hidden tab pauses whatever is playing and picks it up again on return.
+  const onDocumentVisibility = () => {
+    if (document.visibilityState === 'hidden') {
+      if (!kind || suspended) return;
+      const playing = feedback ? [feedback] : [...tracks, ...frameTracks, ...holdTracks];
+      const running = playing.filter((track) => track.playState === 'running');
+      const delay = loopDeadline === null ? null : Math.max(0, loopDeadline - performance.now());
+      suspended = { generation, running, delay };
+      running.forEach((track) => track.pause());
+      clearTimeout(loopTimer);
+      loopTimer = undefined;
+      loopDeadline = null;
+      return;
+    }
+    const paused = suspended;
+    suspended = null;
+    if (paused && paused.generation === generation && canPlay()) {
+      paused.running.forEach((track) => track.play());
+      if (paused.delay !== null) scheduleCycle(paused.delay, generation);
+    } else if (!kind && visible && looping) {
+      startLoop();
+    }
+  };
+
+  const onReducedMotion = () => {
+    reset();
+    if (looping && visible) startLoop();
+  };
+
+  const onPointerEnter = (event: PointerEvent) => {
+    if (fineHover.matches && event.pointerType !== 'touch') requestPlay('enter');
+  };
+  const onPointerLeave = () => {
+    setHoverPose(false);
+  };
+  const onFocusIn = () => requestPlay('focus');
+  const onFocusOut = (event: FocusEvent) => {
+    if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
+    setHoverPose(false);
+  };
+  const onClick = () => requestPlay('click');
+
+  const stopObserving = observeVisibility(svg, onVisibility);
+  document.addEventListener('visibilitychange', onDocumentVisibility);
+  reducedMotion.addEventListener('change', onReducedMotion);
+  if (!looping) {
+    target.addEventListener('pointerenter', onPointerEnter as EventListener);
+    target.addEventListener('pointerleave', onPointerLeave);
+    target.addEventListener('focusin', onFocusIn);
+    target.addEventListener('focusout', onFocusOut as EventListener);
+    target.addEventListener('click', onClick);
+    // An icon that appears under the pointer, such as a toggled chevron,
+    // takes its hover pose without waiting for the pointer to leave and return.
+    if (canHold && fineHover.matches && target.matches(':hover') && isOnScreen(svg)) {
+      visible = true;
+      visibilityConfirmedAt = performance.now();
+      setHoverPose(true);
+    }
+  }
   return () => {
-    observer.disconnect();
-    document.removeEventListener('visibilitychange', restart);
-    reducedMotion.removeEventListener('change', restart);
-    stop();
+    stopObserving();
+    document.removeEventListener('visibilitychange', onDocumentVisibility);
+    reducedMotion.removeEventListener('change', onReducedMotion);
+    target.removeEventListener('pointerenter', onPointerEnter as EventListener);
+    target.removeEventListener('pointerleave', onPointerLeave);
+    target.removeEventListener('focusin', onFocusIn);
+    target.removeEventListener('focusout', onFocusOut as EventListener);
+    target.removeEventListener('click', onClick);
+    reset();
   };
 }
