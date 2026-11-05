@@ -7,10 +7,11 @@ import { IconBaseProps } from '../types';
  *   focus, and when it is clicked or tapped. Icons with a hover pose move to it
  *   and hold it until the pointer leaves or focus moves away; the others play
  *   their motion once.
+ * - `appear`: once when the icon first comes on screen, then as `hover` does.
  * - `loop`: continuously while the icon is on screen.
  * - `none`: never; the icon renders as its static artwork.
  */
-export type IconAnimation = 'hover' | 'loop' | 'none';
+export type IconAnimation = 'hover' | 'appear' | 'loop' | 'none';
 
 export interface AnimatedIconProps extends IconBaseProps {
   animation?: IconAnimation;

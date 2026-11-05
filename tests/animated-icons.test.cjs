@@ -53,10 +53,12 @@ test('animated icons render like their static icons at rest', () => {
   }
 });
 
-test('animation="none" and explicit sizes render the same artwork', () => {
+test('animation="none", "appear", and explicit sizes render the same artwork', () => {
   const resting = renderToStaticMarkup(createElement(animated.TfPlusAnimated));
   const still = renderToStaticMarkup(createElement(animated.TfPlusAnimated, { animation: 'none' }));
   assert.equal(still, resting);
+  const appearing = renderToStaticMarkup(createElement(animated.TfPlusAnimated, { animation: 'appear' }));
+  assert.equal(appearing, resting);
   const sized = svgTag(renderToStaticMarkup(createElement(animated.TfStopAnimated, { size: 16, color: 'red' })));
   assert.match(sized, /\swidth="16"/);
   assert.match(sized, /\sheight="16"/);

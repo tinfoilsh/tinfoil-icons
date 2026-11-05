@@ -81,6 +81,7 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
   const reducedMotion = window.matchMedia(REDUCED_MOTION);
   const fineHover = window.matchMedia(FINE_HOVER);
   const looping = animation === 'loop';
+  const appearing = animation === 'appear';
   const canHold = Boolean(motion.hold || motion.holdFrames);
 
   // The whole icon turns and scales around the middle of the viewBox, and
@@ -145,6 +146,7 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
   let lastTrigger: Trigger | null = null;
   let lastTriggerAt = -Infinity;
   let suspended: { generation: number; running: Animation[]; delay: number | null } | null = null;
+  let appeared = false;
 
   const reset = () => {
     cancelAll(holdTracks);
@@ -206,6 +208,18 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
     }
     tracks = startAll(build, keyframes);
     Promise.all(tracks.map((track) => track.finished)).then(() => finishPlay(played), () => {});
+  };
+
+  // Plays the motion once, the first time the icon is on screen while the page
+  // is shown. With reduced motion it stays still rather than dimming.
+  const appear = () => {
+    if (appeared) return;
+    if (reducedMotion.matches) {
+      appeared = true;
+      return;
+    }
+    playOnce(false);
+    appeared = kind === 'play';
   };
 
   const releaseWhenDone = (releasing: Animation[], done: () => void) => {
@@ -326,6 +340,7 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
     visible = entry.isIntersecting;
     if (!visible) reset();
     else if (looping) startLoop();
+    else if (appearing) appear();
   };
 
   // A hidden tab pauses whatever is playing and picks it up again on return.
@@ -349,6 +364,8 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
       if (paused.delay !== null) scheduleCycle(paused.delay, generation);
     } else if (!kind && visible && looping) {
       startLoop();
+    } else if (!kind && visible && appearing) {
+      appear();
     }
   };
 
@@ -386,6 +403,13 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
       visibilityConfirmedAt = performance.now();
       setHoverPose(true);
     }
+  }
+  // An icon already on screen plays before it is first painted, so a motion
+  // that starts away from the static artwork does not flash it first.
+  if (appearing && isOnScreen(svg)) {
+    visible = true;
+    visibilityConfirmedAt = performance.now();
+    appear();
   }
   return () => {
     stopObserving();

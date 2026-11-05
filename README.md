@@ -36,10 +36,11 @@ import { TfChat2Animated } from '@tinfoilsh/tinfoil-icons/animated';
 ```
 
 - `hover` (default) responds to the icon's closest link, button, or focusable element. Icons with a hover pose, such as arrows and chevrons, move to it when a mouse or pen enters or the element gains focus, hold it, and return when the pointer leaves or focus moves away. The others play their motion once on hover, focus, or click; hovering back in or clicking while it plays restarts it from the current pose. On touch screens a tap plays the motion once.
+- `appear` plays the motion once when the icon first comes on screen, starting before it is painted, then responds like `hover`.
 - `loop` repeats the motion while the icon is on screen.
 - `none` renders the static artwork.
 
-At rest each animated icon matches its static icon; `TfLockOpeningAnimated` rests as `TfLockLocked`. When the user prefers reduced motion, icons only dim briefly instead of moving and do not loop. The entry is marked `'use client'`, so static icons stay usable in React Server Components.
+At rest each animated icon matches its static icon; `TfLockOpeningAnimated` rests as `TfLockLocked`. When the user prefers reduced motion, icons only dim briefly instead of moving, and do not loop or play as they appear. The entry is marked `'use client'`, so static icons stay usable in React Server Components.
 
 ## Development
 
