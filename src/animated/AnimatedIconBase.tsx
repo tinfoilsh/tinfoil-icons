@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { IconBase } from '../IconBase';
 import { attachMotion } from './engine';
 import { AnimatedIconProps, IconMotion } from './types';
@@ -10,6 +10,11 @@ function useFallbackId() {
   if (id.current === null) id.current = `animated-${++fallbackIdCount}`;
   return id.current;
 }
+
+// Attached before the browser paints, so an icon that plays as it appears is
+// never painted at rest first. Servers run neither effect; this one only
+// avoids React's warning there.
+const useBeforePaintEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // React 18 and later give ids that match between server and client renders.
 const useInstanceId: () => string =
@@ -29,7 +34,7 @@ export function AnimatedIconBase({
   // Masks reference ids, which must be unique on the page and valid in url().
   const id = `tf-${useInstanceId().replace(/[^\w-]/g, '')}`;
 
-  useEffect(() => {
+  useBeforePaintEffect(() => {
     if (!icon.current || animation === 'none') return;
     return attachMotion(icon.current, motion, animation);
   }, [motion, animation]);
