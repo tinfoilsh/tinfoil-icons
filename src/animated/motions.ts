@@ -17,7 +17,6 @@ const EASING = {
   movement: 'cubic-bezier(0.77, 0, 0.175, 1)',
   directional: 'cubic-bezier(0.65, 0, 0.35, 1)',
   step: 'steps(1, end)',
-  linear: 'linear',
 };
 
 export const MOTION_DEFAULTS = {
@@ -51,6 +50,7 @@ const SLIDER_TRAVEL = [-9, 7, -3];
 const WAVE_STAGGER = 0.14;
 const LEG_SWING = 13;
 const LEG_SETTLE = 10;
+const REFRESH_ROTATION = 10;
 
 function units(previewPixels: number) {
   return Number((previewPixels * WHOLE_ICON_UNITS).toFixed(4));
@@ -458,19 +458,9 @@ export const plus: IconMotion = {
   ...hold([{ transform: 'scale(1.16)' }]),
 };
 
-// A half turn looks the same as where it started.
 export const refreshTwoArrows: IconMotion = {
   parts: [],
-  build(context) {
-    context.animate(
-      context.icon,
-      [
-        { transform: 'rotate(0deg)', offset: 0, easing: EASING.linear },
-        { transform: 'rotate(180deg)', offset: 1 },
-      ],
-      { duration: DURATION.quick },
-    );
-  },
+  ...hold([{ transform: `rotate(${REFRESH_ROTATION}deg)` }]),
 };
 
 export const scholar: IconMotion = {
