@@ -6,9 +6,12 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case adjustmentToggle = "adjustment-toggle"
     case applicationWindow = "application-window"
     case arrowDown = "arrow-down"
+    case arrowDownCircle = "arrow-down-circle"
+    case arrowDownRight = "arrow-down-right"
     case arrowLeft = "arrow-left"
     case arrowRight = "arrow-right"
     case arrowUp = "arrow-up"
+    case arrowUpRight = "arrow-up-right"
     case attachment
     case audio
     case auditLogScroll = "audit-log-scroll"
@@ -40,8 +43,11 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case checkmarkCircle = "checkmark-circle"
     case chevronDown = "chevron-down"
     case chevronLeft = "chevron-left"
+    case chevronLeftCircle = "chevron-left-circle"
     case chevronRight = "chevron-right"
+    case chevronRightCircle = "chevron-right-circle"
     case chevronUp = "chevron-up"
+    case chevronUpDown = "chevron-up-down"
     case circle
     case circleDot = "circle-dot"
     case clock

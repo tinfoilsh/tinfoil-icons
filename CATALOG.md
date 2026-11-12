@@ -1,6 +1,6 @@
 # Icon catalog
 
-204 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+210 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -16,9 +16,12 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/adjustment-toggle.svg" width="32" height="32" alt="TfAdjustmentToggle"> | `TfAdjustmentToggle` | [`adjustment-toggle.svg`](svg/adjustment-toggle.svg) |
 | <img src="svg/application-window.svg" width="32" height="32" alt="TfApplicationWindow"> | `TfApplicationWindow` | [`application-window.svg`](svg/application-window.svg) |
 | <img src="svg/arrow-down.svg" width="32" height="32" alt="TfArrowDown"> | `TfArrowDown` | [`arrow-down.svg`](svg/arrow-down.svg) |
+| <img src="svg/arrow-down-circle.svg" width="32" height="32" alt="TfArrowDownCircle"> | `TfArrowDownCircle` | [`arrow-down-circle.svg`](svg/arrow-down-circle.svg) |
+| <img src="svg/arrow-down-right.svg" width="32" height="32" alt="TfArrowDownRight"> | `TfArrowDownRight` | [`arrow-down-right.svg`](svg/arrow-down-right.svg) |
 | <img src="svg/arrow-left.svg" width="32" height="32" alt="TfArrowLeft"> | `TfArrowLeft` | [`arrow-left.svg`](svg/arrow-left.svg) |
 | <img src="svg/arrow-right.svg" width="32" height="32" alt="TfArrowRight"> | `TfArrowRight` | [`arrow-right.svg`](svg/arrow-right.svg) |
 | <img src="svg/arrow-up.svg" width="32" height="32" alt="TfArrowUp"> | `TfArrowUp` | [`arrow-up.svg`](svg/arrow-up.svg) |
+| <img src="svg/arrow-up-right.svg" width="32" height="32" alt="TfArrowUpRight"> | `TfArrowUpRight` | [`arrow-up-right.svg`](svg/arrow-up-right.svg) |
 | <img src="svg/attachment.svg" width="32" height="32" alt="TfAttachment"> | `TfAttachment` | [`attachment.svg`](svg/attachment.svg) |
 | <img src="svg/audio.svg" width="32" height="32" alt="TfAudio"> | `TfAudio` | [`audio.svg`](svg/audio.svg) |
 | <img src="svg/audit-log-scroll.svg" width="32" height="32" alt="TfAuditLogScroll"> | `TfAuditLogScroll` | [`audit-log-scroll.svg`](svg/audit-log-scroll.svg) |
@@ -50,8 +53,11 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/checkmark-circle.svg" width="32" height="32" alt="TfCheckmarkCircle"> | `TfCheckmarkCircle` | [`checkmark-circle.svg`](svg/checkmark-circle.svg) |
 | <img src="svg/chevron-down.svg" width="32" height="32" alt="TfChevronDown"> | `TfChevronDown` | [`chevron-down.svg`](svg/chevron-down.svg) |
 | <img src="svg/chevron-left.svg" width="32" height="32" alt="TfChevronLeft"> | `TfChevronLeft` | [`chevron-left.svg`](svg/chevron-left.svg) |
+| <img src="svg/chevron-left-circle.svg" width="32" height="32" alt="TfChevronLeftCircle"> | `TfChevronLeftCircle` | [`chevron-left-circle.svg`](svg/chevron-left-circle.svg) |
 | <img src="svg/chevron-right.svg" width="32" height="32" alt="TfChevronRight"> | `TfChevronRight` | [`chevron-right.svg`](svg/chevron-right.svg) |
+| <img src="svg/chevron-right-circle.svg" width="32" height="32" alt="TfChevronRightCircle"> | `TfChevronRightCircle` | [`chevron-right-circle.svg`](svg/chevron-right-circle.svg) |
 | <img src="svg/chevron-up.svg" width="32" height="32" alt="TfChevronUp"> | `TfChevronUp` | [`chevron-up.svg`](svg/chevron-up.svg) |
+| <img src="svg/chevron-up-down.svg" width="32" height="32" alt="TfChevronUpDown"> | `TfChevronUpDown` | [`chevron-up-down.svg`](svg/chevron-up-down.svg) |
 | <img src="svg/circle.svg" width="32" height="32" alt="TfCircle"> | `TfCircle` | [`circle.svg`](svg/circle.svg) |
 | <img src="svg/circle-dot.svg" width="32" height="32" alt="TfCircleDot"> | `TfCircleDot` | [`circle-dot.svg`](svg/circle-dot.svg) |
 | <img src="svg/clock.svg" width="32" height="32" alt="TfClock"> | `TfClock` | [`clock.svg`](svg/clock.svg) |
