@@ -12,6 +12,7 @@
   "scripts": {
     "generate": "node scripts/generate-icons.js && node scripts/generate-animated-icons.js",
     "catalog": "node scripts/generate-catalog.js",
+    "swift": "node scripts/generate-swift.js",
     "build": "npm run generate && rollup -c",
     "test": "npm run build && node --test tests/*.test.cjs",
     "prepublishOnly": "npm run build"
@@ -31,6 +32,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rollup": "^4.9.6",
+    "svgpath": "^2.6.0",
     "tslib": "^2.6.2",
     "typescript": "^5.3.3"
   }
