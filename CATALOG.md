@@ -1,6 +1,6 @@
 # Icon catalog
 
-197 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+204 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -46,10 +46,14 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/chart.svg" width="32" height="32" alt="TfChart"> | `TfChart` | [`chart.svg`](svg/chart.svg) |
 | <img src="svg/chat.svg" width="32" height="32" alt="TfChat"> | `TfChat` | [`chat.svg`](svg/chat.svg) |
 | <img src="svg/chat-2.svg" width="32" height="32" alt="TfChat2"> | `TfChat2` | [`chat-2.svg`](svg/chat-2.svg) |
+| <img src="svg/checkmark.svg" width="32" height="32" alt="TfCheckmark"> | `TfCheckmark` | [`checkmark.svg`](svg/checkmark.svg) |
+| <img src="svg/checkmark-circle.svg" width="32" height="32" alt="TfCheckmarkCircle"> | `TfCheckmarkCircle` | [`checkmark-circle.svg`](svg/checkmark-circle.svg) |
 | <img src="svg/chevron-down.svg" width="32" height="32" alt="TfChevronDown"> | `TfChevronDown` | [`chevron-down.svg`](svg/chevron-down.svg) |
 | <img src="svg/chevron-left.svg" width="32" height="32" alt="TfChevronLeft"> | `TfChevronLeft` | [`chevron-left.svg`](svg/chevron-left.svg) |
 | <img src="svg/chevron-right.svg" width="32" height="32" alt="TfChevronRight"> | `TfChevronRight` | [`chevron-right.svg`](svg/chevron-right.svg) |
 | <img src="svg/chevron-up.svg" width="32" height="32" alt="TfChevronUp"> | `TfChevronUp` | [`chevron-up.svg`](svg/chevron-up.svg) |
+| <img src="svg/circle.svg" width="32" height="32" alt="TfCircle"> | `TfCircle` | [`circle.svg`](svg/circle.svg) |
+| <img src="svg/circle-dot.svg" width="32" height="32" alt="TfCircleDot"> | `TfCircleDot` | [`circle-dot.svg`](svg/circle-dot.svg) |
 | <img src="svg/clock.svg" width="32" height="32" alt="TfClock"> | `TfClock` | [`clock.svg`](svg/clock.svg) |
 | <img src="svg/cloud.svg" width="32" height="32" alt="TfCloud"> | `TfCloud` | [`cloud.svg`](svg/cloud.svg) |
 | <img src="svg/cloud-face.svg" width="32" height="32" alt="TfCloudFace"> | `TfCloudFace` | [`cloud-face.svg`](svg/cloud-face.svg) |
@@ -180,6 +184,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/sigstore.svg" width="32" height="32" alt="TfSigstore"> | `TfSigstore` | [`sigstore.svg`](svg/sigstore.svg) |
 | <img src="svg/six.svg" width="32" height="32" alt="TfSix"> | `TfSix` | [`six.svg`](svg/six.svg) |
 | <img src="svg/sparkle.svg" width="32" height="32" alt="TfSparkle"> | `TfSparkle` | [`sparkle.svg`](svg/sparkle.svg) |
+| <img src="svg/square.svg" width="32" height="32" alt="TfSquare"> | `TfSquare` | [`square.svg`](svg/square.svg) |
 | <img src="svg/stack.svg" width="32" height="32" alt="TfStack"> | `TfStack` | [`stack.svg`](svg/stack.svg) |
 | <img src="svg/star.svg" width="32" height="32" alt="TfStar"> | `TfStar` | [`star.svg`](svg/star.svg) |
 | <img src="svg/stars.svg" width="32" height="32" alt="TfStars"> | `TfStars` | [`stars.svg`](svg/stars.svg) |
@@ -209,3 +214,5 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/wrench.svg" width="32" height="32" alt="TfWrench"> | `TfWrench` | [`wrench.svg`](svg/wrench.svg) |
 | <img src="svg/writing.svg" width="32" height="32" alt="TfWriting"> | `TfWriting` | [`writing.svg`](svg/writing.svg) |
 | <img src="svg/writing-2.svg" width="32" height="32" alt="TfWriting2"> | `TfWriting2` | [`writing-2.svg`](svg/writing-2.svg) |
+| <img src="svg/xmark.svg" width="32" height="32" alt="TfXmark"> | `TfXmark` | [`xmark.svg`](svg/xmark.svg) |
+| <img src="svg/xmark-circle.svg" width="32" height="32" alt="TfXmarkCircle"> | `TfXmarkCircle` | [`xmark-circle.svg`](svg/xmark-circle.svg) |
