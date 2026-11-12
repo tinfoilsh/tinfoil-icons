@@ -1,6 +1,6 @@
 # Tinfoil Icons
 
-React icon library for Tinfoil projects, compatible with react-icons.
+Icon library for Tinfoil projects: React components compatible with react-icons, and a Swift package.
 
 ## Installation
 
@@ -42,18 +42,38 @@ import { TfChat2Animated } from '@tinfoilsh/tinfoil-icons/animated';
 
 At rest each animated icon matches its static icon; `TfLockOpeningAnimated` rests as `TfLockLocked`. When the user prefers reduced motion, icons only dim briefly instead of moving, and do not loop or play as they appear. The entry is marked `'use client'`, so static icons stay usable in React Server Components.
 
+### Swift
+
+Add `https://github.com/tinfoilsh/tinfoil-icons` as a Swift package dependency and use its `TinfoilIcons` library, for iOS 18 and macOS 15 or later.
+
+```swift
+import TinfoilIcons
+
+Image(tinfoil: .brainCircuit)
+    .font(.title2)
+    .foregroundStyle(.teal)
+
+Label("Delete", tinfoil: .trash)
+
+UIImage(tinfoil: .key, with: UIImage.SymbolConfiguration(pointSize: 17))
+```
+
+Every SVG in `svg/` is a case of `TinfoilIcon`, named in camel case: `brain-circuit.svg` is `.brainCircuit`. The icons are symbols, so they are used like SF Symbols: they take the foreground style, follow the font's size and the image scale, and work in labels, menus, and toolbars. Their artwork is drawn at 96% of the font's size. They have one color, including Sigstore, and one weight, and are not animated.
+
 ## Development
 
-Add or update SVG files in `svg/`; the React components are generated from them at build time.
+Add or update SVG files in `svg/`; the React components are generated from them at build time. The Swift package is generated too, but committed: refresh it with `npm run swift`. It takes artwork made of filled paths only.
 
 Animated artwork in `svg/animated/` is the static drawing split into paths and groups named with `data-part`, in the same 20-unit viewBox and without fills; frames that are hidden at rest have `opacity="0"`. Its motion is the matching export in `src/animated/motions.ts`: `build` is the motion played once, which `loop` repeats, and `hold` or `holdFrames`, when present, is the pose or frames held on hover. The build checks that every part a motion moves exists. Then:
 
 ```bash
 npm test         # generate the components, build, and run the tests
 npm run catalog  # refresh CATALOG.md
+npm run swift    # refresh the Swift package
+xcodebuild test -scheme TinfoilIcons -destination 'platform=macOS'  # test the Swift package
 ```
 
-To publish, run `npm version patch` (or `minor`/`major`) and `git push origin main --tags`; the workflow publishes the tag to npm.
+To publish, run `npm version patch` (or `minor`/`major`) and `git push origin main --tags`; the workflow publishes the tag to npm, and Swift packages resolve the same tag.
 
 ## Reporting Vulnerabilities
 
