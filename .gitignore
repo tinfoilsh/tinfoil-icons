@@ -4,5 +4,7 @@ src/icons/
 src/index.ts
 src/animated/icons/
 src/animated/index.ts
+.build
+.swiftpm
 *.log
 .DS_Store

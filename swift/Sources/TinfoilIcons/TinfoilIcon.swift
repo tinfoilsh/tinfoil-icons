@@ -1,0 +1,202 @@
+// Generated from svg/ by scripts/generate-swift.js. Do not edit.
+
+/// An icon in the Tinfoil set. Its raw value is the name of its symbol in the package.
+public enum TinfoilIcon: String, CaseIterable, Sendable {
+    case activity
+    case adjustmentToggle = "adjustment-toggle"
+    case applicationWindow = "application-window"
+    case arrowDown = "arrow-down"
+    case arrowLeft = "arrow-left"
+    case arrowRight = "arrow-right"
+    case arrowUp = "arrow-up"
+    case attachment
+    case audio
+    case auditLogScroll = "audit-log-scroll"
+    case badge
+    case barChart = "bar-chart"
+    case beetle
+    case book
+    case book2 = "book-2"
+    case bookmark
+    case bookmarkFilled = "bookmark-filled"
+    case box
+    case boxCheck = "box-check"
+    case boxCheckmark = "box-checkmark"
+    case boxX = "box-x"
+    case brain
+    case brain1 = "brain-1"
+    case brain2 = "brain-2"
+    case brainCircuit = "brain-circuit"
+    case briefcase
+    case bug
+    case building
+    case calendar
+    case card
+    case cert
+    case chart
+    case chat
+    case chat2 = "chat-2"
+    case chevronDown = "chevron-down"
+    case chevronLeft = "chevron-left"
+    case chevronRight = "chevron-right"
+    case chevronUp = "chevron-up"
+    case clock
+    case cloud
+    case cloudFace = "cloud-face"
+    case cloudPlain = "cloud-plain"
+    case cloudSync = "cloud-sync"
+    case code
+    case code2 = "code-2"
+    case computer
+    case computerSmile = "computer-smile"
+    case container
+    case container1 = "container-1"
+    case container2 = "container-2"
+    case copy
+    case cpuCheck = "cpu-check"
+    case cpuCheckmark = "cpu-checkmark"
+    case cpuDead = "cpu-dead"
+    case cpuFrown = "cpu-frown"
+    case cpuSmile = "cpu-smile"
+    case crate
+    case curlyBraces = "curly-braces"
+    case dashedCircle = "dashed-circle"
+    case detach
+    case document
+    case documentPlus = "document-plus"
+    case documentProcessing = "document-processing"
+    case documentWithCheckmark = "document-with-checkmark"
+    case documentWithCode = "document-with-code"
+    case download
+    case dragHandle = "drag-handle"
+    case eight
+    case exclamationCircle = "exclamation-circle"
+    case externalLink = "external-link"
+    case eye
+    case eyeSlash = "eye-slash"
+    case fastForward = "fast-forward"
+    case fingerprint
+    case five
+    case flag
+    case flagFilled = "flag-filled"
+    case floppyDisk = "floppy-disk"
+    case folder
+    case folderPlus = "folder-plus"
+    case folderPlus2 = "folder-plus-2"
+    case fork
+    case fork2 = "fork-2"
+    case four
+    case gauge
+    case ghost
+    case ghost1 = "ghost-1"
+    case ghost2 = "ghost-2"
+    case globe
+    case globeX = "globe-x"
+    case gpu
+    case hamburgerMenu = "hamburger-menu"
+    case hammer
+    case hardDrive = "hard-drive"
+    case horizontalEllipsis = "horizontal-ellipsis"
+    case image
+    case imageSlash = "image-slash"
+    case incognito
+    case key
+    case lightbulb
+    case lightning
+    case link
+    case list
+    case lock
+    case lockLocked = "lock-locked"
+    case lockOpened = "lock-opened"
+    case lockUnlocked = "lock-unlocked"
+    case magnifyingGlass = "magnifying-glass"
+    case mask
+    case microphone
+    case monitor
+    case moon
+    case nine
+    case number1 = "number-1"
+    case number10 = "number-10"
+    case number2 = "number-2"
+    case number3 = "number-3"
+    case number4 = "number-4"
+    case number5 = "number-5"
+    case number6 = "number-6"
+    case number7 = "number-7"
+    case number8 = "number-8"
+    case number9 = "number-9"
+    case one
+    case person
+    case personKey = "person-key"
+    case personKey2 = "person-key-2"
+    case personPlus = "person-plus"
+    case play
+    case plus
+    case plus2 = "plus-2"
+    case plusWithBox = "plus-with-box"
+    case pullRequest = "pull-request"
+    case questionMarkCircle = "question-mark-circle"
+    case queue
+    case quote
+    case ram
+    case receipt
+    case refresh
+    case refresh1 = "refresh-1"
+    case refresh2 = "refresh-2"
+    case refreshTwoArrows = "refresh-two-arrows"
+    case robot
+    case rocket
+    case scholar
+    case server
+    case server1 = "server-1"
+    case server2 = "server-2"
+    case server3 = "server-3"
+    case serverChip = "server-chip"
+    case serverRack = "server-rack"
+    case setting
+    case seven
+    case share
+    case shield
+    case shieldCheck = "shield-check"
+    case shieldWithExclamation = "shield-with-exclamation"
+    case shieldWithQuestionMark = "shield-with-question-mark"
+    case shieldWithX = "shield-with-x"
+    case shieldX = "shield-x"
+    case shuffle
+    case sidebarClose = "sidebar-close"
+    case sidebarOpen = "sidebar-open"
+    case signIn = "sign-in"
+    case signOut = "sign-out"
+    case sigstore
+    case six
+    case sparkle
+    case stack
+    case star
+    case stars
+    case stethoscope
+    case stop
+    case sunLightMode = "sun-light-mode"
+    case sync
+    case tag
+    case ten
+    case terminal
+    case three
+    case thumbtack
+    case tin
+    case tinDead = "tin-dead"
+    case tinSad = "tin-sad"
+    case tools
+    case translation
+    case trash
+    case two
+    case unlock
+    case unlockOpen = "unlock-open"
+    case verifiedBadge = "verified-badge"
+    case verticalEllipsis = "vertical-ellipsis"
+    case warning
+    case webSearch = "web-search"
+    case whaleContainer = "whale-container"
+    case wrench
+    case writing
+    case writing2 = "writing-2"
+}
