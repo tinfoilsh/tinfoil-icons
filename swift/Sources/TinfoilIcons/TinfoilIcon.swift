@@ -22,6 +22,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case book2 = "book-2"
     case bookmark
     case bookmarkFilled = "bookmark-filled"
+    case bookmarkSlash = "bookmark-slash"
     case box
     case boxCheck = "box-check"
     case boxCheckmark = "box-checkmark"
@@ -111,6 +112,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case imageSlash = "image-slash"
     case incognito
     case key
+    case keySlash = "key-slash"
     case lightbulb
     case lightning
     case link
@@ -193,6 +195,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case terminal
     case three
     case thumbtack
+    case thumbtackSlash = "thumbtack-slash"
     case tin
     case tinDead = "tin-dead"
     case tinSad = "tin-sad"

@@ -1,6 +1,6 @@
 # Icon catalog
 
-210 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+213 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -32,6 +32,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/book-2.svg" width="32" height="32" alt="TfBook2"> | `TfBook2` | [`book-2.svg`](svg/book-2.svg) |
 | <img src="svg/bookmark.svg" width="32" height="32" alt="TfBookmark"> | `TfBookmark` | [`bookmark.svg`](svg/bookmark.svg) |
 | <img src="svg/bookmark-filled.svg" width="32" height="32" alt="TfBookmarkFilled"> | `TfBookmarkFilled` | [`bookmark-filled.svg`](svg/bookmark-filled.svg) |
+| <img src="svg/bookmark-slash.svg" width="32" height="32" alt="TfBookmarkSlash"> | `TfBookmarkSlash` | [`bookmark-slash.svg`](svg/bookmark-slash.svg) |
 | <img src="svg/box.svg" width="32" height="32" alt="TfBox"> | `TfBox` | [`box.svg`](svg/box.svg) |
 | <img src="svg/box-check.svg" width="32" height="32" alt="TfBoxCheck"> | `TfBoxCheck` | [`box-check.svg`](svg/box-check.svg) |
 | <img src="svg/box-checkmark.svg" width="32" height="32" alt="TfBoxCheckmark"> | `TfBoxCheckmark` | [`box-checkmark.svg`](svg/box-checkmark.svg) |
@@ -121,6 +122,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/image-slash.svg" width="32" height="32" alt="TfImageSlash"> | `TfImageSlash` | [`image-slash.svg`](svg/image-slash.svg) |
 | <img src="svg/incognito.svg" width="32" height="32" alt="TfIncognito"> | `TfIncognito` | [`incognito.svg`](svg/incognito.svg) |
 | <img src="svg/key.svg" width="32" height="32" alt="TfKey"> | `TfKey` | [`key.svg`](svg/key.svg) |
+| <img src="svg/key-slash.svg" width="32" height="32" alt="TfKeySlash"> | `TfKeySlash` | [`key-slash.svg`](svg/key-slash.svg) |
 | <img src="svg/lightbulb.svg" width="32" height="32" alt="TfLightbulb"> | `TfLightbulb` | [`lightbulb.svg`](svg/lightbulb.svg) |
 | <img src="svg/lightning.svg" width="32" height="32" alt="TfLightning"> | `TfLightning` | [`lightning.svg`](svg/lightning.svg) |
 | <img src="svg/link.svg" width="32" height="32" alt="TfLink"> | `TfLink` | [`link.svg`](svg/link.svg) |
@@ -203,6 +205,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/terminal.svg" width="32" height="32" alt="TfTerminal"> | `TfTerminal` | [`terminal.svg`](svg/terminal.svg) |
 | <img src="svg/three.svg" width="32" height="32" alt="TfThree"> | `TfThree` | [`three.svg`](svg/three.svg) |
 | <img src="svg/thumbtack.svg" width="32" height="32" alt="TfThumbtack"> | `TfThumbtack` | [`thumbtack.svg`](svg/thumbtack.svg) |
+| <img src="svg/thumbtack-slash.svg" width="32" height="32" alt="TfThumbtackSlash"> | `TfThumbtackSlash` | [`thumbtack-slash.svg`](svg/thumbtack-slash.svg) |
 | <img src="svg/tin.svg" width="32" height="32" alt="TfTin"> | `TfTin` | [`tin.svg`](svg/tin.svg) |
 | <img src="svg/tin-dead.svg" width="32" height="32" alt="TfTinDead"> | `TfTinDead` | [`tin-dead.svg`](svg/tin-dead.svg) |
 | <img src="svg/tin-sad.svg" width="32" height="32" alt="TfTinSad"> | `TfTinSad` | [`tin-sad.svg`](svg/tin-sad.svg) |
