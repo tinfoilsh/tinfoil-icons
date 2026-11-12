@@ -35,11 +35,13 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case bug
     case building
     case calendar
+    case camera
     case card
     case cert
     case chart
     case chat
     case chat2 = "chat-2"
+    case chatPlus = "chat-plus"
     case checkmark
     case checkmarkCircle = "checkmark-circle"
     case chevronDown = "chevron-down"
@@ -56,6 +58,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case cloudFace = "cloud-face"
     case cloudPlain = "cloud-plain"
     case cloudSync = "cloud-sync"
+    case cloudUpload = "cloud-upload"
     case code
     case code2 = "code-2"
     case computer
@@ -147,6 +150,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case plus2 = "plus-2"
     case plusWithBox = "plus-with-box"
     case pullRequest = "pull-request"
+    case qrCode = "qr-code"
     case questionMarkCircle = "question-mark-circle"
     case queue
     case quote
