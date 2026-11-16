@@ -1,5 +1,5 @@
 import { MOTION_DEFAULTS } from './motions';
-import { IconAnimation, IconMotion, MotionContext } from './types';
+import { IconAnimation, IconMotion, MotionContext, Pivot } from './types';
 
 // Hovering, focusing, or clicking the control an icon sits in plays the icon,
 // not just its few pixels.
@@ -13,6 +13,10 @@ const VISIBLE_THRESHOLD = 0.05;
 // the same gesture, not a request to play again.
 const PAIRED_CLICK_WINDOW = 160;
 const FEEDBACK_KEYFRAMES = [{ opacity: 1 }, { opacity: 0.75 }, { opacity: 1 }];
+const SINGLE_TURN = /^rotate\((-?[\d.]+)deg\)$/;
+const FULL_TURN = 360;
+// Angles this close to rest count as rest, on either side of it.
+const ANGLE_TOLERANCE = 0.001;
 
 type Trigger = 'enter' | 'focus' | 'click';
 type Track = { element: SVGElement; keyframes: Keyframe[]; duration: number };
@@ -61,13 +65,29 @@ function startAll(tracks: Track[], keyframes: Keyframe[][], timing: KeyframeAnim
   );
 }
 
+// An element's current transform, as a keyframe to move on from toward `next`.
+// When `next` is a single turn, the transform is read as an angle on the same
+// side of rest, so a turn past half a circle keeps its direction instead of
+// taking the shorter way round.
+function currentTransform(element: SVGElement, next: unknown) {
+  const transform = getComputedStyle(element).transform;
+  const turn = typeof next === 'string' ? next.match(SINGLE_TURN) : null;
+  if (!turn || transform === 'none') return transform;
+  const { a, b } = new DOMMatrixReadOnly(transform);
+  const angle = (Math.atan2(b, a) * 180) / Math.PI;
+  const clockwise = Number(turn[1]) >= 0;
+  if (clockwise && angle < -ANGLE_TOLERANCE) return `rotate(${angle + FULL_TURN}deg)`;
+  if (!clockwise && angle > ANGLE_TOLERANCE) return `rotate(${angle - FULL_TURN}deg)`;
+  return `rotate(${angle}deg)`;
+}
+
 // The current value of every property a track starts from, so playing again
 // continues from wherever the icon is.
 function fromCurrentPose({ element, keyframes }: Track) {
   const style = getComputedStyle(element);
   const [first, ...rest] = keyframes;
   const pose: Keyframe = { ...first };
-  if ('transform' in first) pose.transform = style.transform;
+  if ('transform' in first) pose.transform = currentTransform(element, rest[0]?.transform);
   if ('opacity' in first) pose.opacity = style.opacity;
   if ('clipPath' in first) pose.clipPath = style.clipPath;
   return [pose, ...rest];
@@ -85,9 +105,15 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
   const canHold = Boolean(motion.hold || motion.holdFrames);
 
   // The whole icon turns and scales around the middle of the viewBox, and
-  // each part around its own center unless the motion says otherwise.
-  const prepareTransform = (element: SVGElement, origin?: string) => {
+  // each part around its own center, unless the motion gives another origin
+  // or a pivot in the artwork.
+  const prepareTransform = (element: SVGElement, { origin, pivot }: { origin?: string; pivot?: Pivot } = {}) => {
     const viewBox = svg.viewBox.baseVal;
+    if (pivot) {
+      element.style.setProperty('transform-box', 'view-box');
+      element.style.setProperty('transform-origin', `${pivot[0]}px ${pivot[1]}px`);
+      return;
+    }
     if (element === icon && viewBox && viewBox.width > 0) {
       element.style.setProperty('transform-box', 'view-box');
       element.style.setProperty(
@@ -108,7 +134,7 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
       parts: (name) => Array.from(icon.querySelectorAll<SVGElement>(`[data-part="${name}"]`)),
       animate(element, keyframes, timing = {}) {
         if (!element) return;
-        if (keyframes.some((keyframe) => keyframe.transform !== undefined)) prepareTransform(element, timing.origin);
+        if (keyframes.some((keyframe) => keyframe.transform !== undefined)) prepareTransform(element, timing);
         tracks.push({
           element,
           keyframes: keyframes.map((keyframe) => ({
@@ -123,11 +149,12 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
   };
 
   const holds = (motion.hold?.poses ?? [])
-    .map(({ part, transform }) => ({
+    .map(({ part, transform, pivot }) => ({
       element: part ? icon.querySelector<SVGElement>(`[data-part="${part}"]`) : icon,
       transform,
+      pivot,
     }))
-    .filter((pose): pose is { element: SVGElement; transform: string } => pose.element !== null);
+    .filter((pose): pose is { element: SVGElement; transform: string; pivot: Pivot | undefined } => pose.element !== null);
 
   // The motion played once or looped, the hover frames, and the moves to and
   // from the hover pose.
@@ -257,12 +284,26 @@ export function attachMotion(icon: SVGGElement, motion: IconMotion, animation: E
       }
       return true;
     }
-    const poses = holds.map(({ element }) => getComputedStyle(element).transform);
+    const poses = holds.map(({ element, transform }) => currentTransform(element, transform));
     cancelAll(holdTracks);
-    cancelAll(tracks);
-    tracks = [];
-    holdTracks = holds.map(({ element, transform }, index) => {
-      prepareTransform(element);
+    // An accent that is still playing as the pose is released plays out.
+    if (active) {
+      cancelAll(tracks);
+      tracks = [];
+      if (motion.holdAccent) {
+        const accent = collect(motion.holdAccent);
+        const playing = startAll(accent, accent.map((track) => track.keyframes));
+        tracks = playing;
+        // It ends on the static artwork, so dropping it changes nothing on screen.
+        releaseWhenDone(playing, () => {
+          if (tracks !== playing) return;
+          cancelAll(playing);
+          tracks = [];
+        });
+      }
+    }
+    holdTracks = holds.map(({ element, transform, pivot }, index) => {
+      prepareTransform(element, { pivot });
       return element.animate([{ transform: poses[index] }, { transform: active ? transform : 'none' }], {
         duration: motion.hold?.duration,
         fill: 'both',
