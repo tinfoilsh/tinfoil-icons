@@ -64,7 +64,7 @@ Every SVG in `svg/` is a case of `TinfoilIcon`, named in camel case: `brain-circ
 
 Add or update SVG files in `svg/`; the React components are generated from them at build time. The Swift package is generated too, but committed: refresh it with `npm run swift`. It takes artwork made of filled paths only.
 
-Animated artwork in `svg/animated/` is the static drawing split into paths and groups named with `data-part`, in the same 20-unit viewBox and without fills; frames that are hidden at rest have `opacity="0"`. Its motion is the matching export in `src/animated/motions.ts`: `build` is the motion played once, which `loop` repeats, and `hold` or `holdFrames`, when present, is the pose or frames held on hover. The build checks that every part a motion moves exists. Then:
+Animated artwork in `svg/animated/` is the static drawing split into paths and groups named with `data-part`, in the same 20-unit viewBox and without fills; frames and layers that are hidden at rest have `opacity="0"`. Its motion is the matching export in `src/animated/motions.ts`: `build` is the motion played once, which `loop` repeats, and `hold` or `holdFrames`, when present, is the pose or frames held on hover. The build checks that every part a motion moves exists. Then:
 
 ```bash
 npm test         # generate the components, build, and run the tests

@@ -34,6 +34,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case briefcase
     case bug
     case building
+    case bunker
     case calendar
     case camera
     case card
@@ -66,6 +67,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case container
     case container1 = "container-1"
     case container2 = "container-2"
+    case continuation
     case copy
     case cpuCheck = "cpu-check"
     case cpuCheckmark = "cpu-checkmark"
@@ -151,6 +153,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case plusWithBox = "plus-with-box"
     case pullRequest = "pull-request"
     case qrCode = "qr-code"
+    case qrCodeScan = "qr-code-scan"
     case questionMarkCircle = "question-mark-circle"
     case queue
     case quote

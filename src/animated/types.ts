@@ -25,10 +25,15 @@ export type MotionKeyframe = {
   easing?: string;
 };
 
+/** A point of the artwork, in the units of its 20-unit drawing. */
+export type Pivot = readonly [x: number, y: number];
+
 export interface MotionTiming {
   duration?: number;
   /** Point a part turns and scales around, relative to its own bounds; its center by default. */
   origin?: string;
+  /** Point of the artwork a part or the whole icon turns and scales around, instead of `origin`. */
+  pivot?: Pivot;
 }
 
 export interface MotionContext {
@@ -44,6 +49,8 @@ export interface HoldPose {
   /** The `data-part` that moves; the whole icon when omitted. */
   part?: string;
   transform: string;
+  /** Point of the artwork the pose turns and scales around, instead of the center. */
+  pivot?: Pivot;
 }
 
 export interface IconMotion {
@@ -61,6 +68,8 @@ export interface IconMotion {
   build(context: MotionContext): void;
   /** Poses moved to while hovered or focused, and released when that ends. */
   hold?: { poses: readonly HoldPose[]; duration: number };
+  /** Motion played once alongside the poses each time they are taken. */
+  holdAccent?(context: MotionContext): void;
   /** Frames stepped forward while hovered or focused, and back when that ends. */
   holdFrames?(context: MotionContext): void;
   /**
