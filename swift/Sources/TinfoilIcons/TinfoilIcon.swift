@@ -106,6 +106,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case ghost
     case ghost1 = "ghost-1"
     case ghost2 = "ghost-2"
+    case ghostFilled = "ghost-filled"
     case globe
     case globeX = "globe-x"
     case gpu
