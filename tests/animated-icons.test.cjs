@@ -91,7 +91,13 @@ test('each instance gets its own mask and clip path ids', () => {
 });
 
 test('frame animations show exactly one frame at rest', () => {
-  const framed = { TfMicrophoneAnimated: 'stand', TfGhost2Animated: 'hem' };
+  const framed = {
+    TfMicrophoneAnimated: 'stand',
+    TfGhost1Animated: 'hem',
+    TfGhost2Animated: 'hem',
+    TfContainer2Animated: 'frame',
+    TfDashedCircleAnimated: 'frame',
+  };
   for (const name of names.filter(name => name.startsWith('TfLock'))) framed[name] = 'frame';
   for (const [name, part] of Object.entries(framed)) {
     const markup = renderToStaticMarkup(createElement(animated[name]));
@@ -102,7 +108,17 @@ test('frame animations show exactly one frame at rest', () => {
 });
 
 test('layers that only appear while animating are hidden at rest', () => {
-  const hidden = { TfFolderAnimated: 'layer', TfLightbulbAnimated: 'lit' };
+  const hidden = {
+    TfFolderAnimated: 'layer',
+    TfLightbulbAnimated: 'lit',
+    TfBunkerAnimated: 'layer',
+    TfBookAnimated: 'page',
+    TfBook2Animated: 'page',
+    TfChatAnimated: 'dot',
+    TfMoonAnimated: 'star',
+    TfDocumentProcessingAnimated: 'scan-line',
+    TfQrCodeScanAnimated: 'scan-line',
+  };
   for (const [name, part] of Object.entries(hidden)) {
     const markup = renderToStaticMarkup(createElement(animated[name]));
     const layers = [...markup.matchAll(new RegExp(`<path data-part="${part}"( opacity="0")?`, 'g'))];
