@@ -1,6 +1,6 @@
 # Icon catalog
 
-217 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+220 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -44,6 +44,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/briefcase.svg" width="32" height="32" alt="TfBriefcase"> | `TfBriefcase` | [`briefcase.svg`](svg/briefcase.svg) |
 | <img src="svg/bug.svg" width="32" height="32" alt="TfBug"> | `TfBug` | [`bug.svg`](svg/bug.svg) |
 | <img src="svg/building.svg" width="32" height="32" alt="TfBuilding"> | `TfBuilding` | [`building.svg`](svg/building.svg) |
+| <img src="svg/bunker.svg" width="32" height="32" alt="TfBunker"> | `TfBunker` | [`bunker.svg`](svg/bunker.svg) |
 | <img src="svg/calendar.svg" width="32" height="32" alt="TfCalendar"> | `TfCalendar` | [`calendar.svg`](svg/calendar.svg) |
 | <img src="svg/camera.svg" width="32" height="32" alt="TfCamera"> | `TfCamera` | [`camera.svg`](svg/camera.svg) |
 | <img src="svg/card.svg" width="32" height="32" alt="TfCard"> | `TfCard` | [`card.svg`](svg/card.svg) |
@@ -76,6 +77,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/container.svg" width="32" height="32" alt="TfContainer"> | `TfContainer` | [`container.svg`](svg/container.svg) |
 | <img src="svg/container-1.svg" width="32" height="32" alt="TfContainer1"> | `TfContainer1` | [`container-1.svg`](svg/container-1.svg) |
 | <img src="svg/container-2.svg" width="32" height="32" alt="TfContainer2"> | `TfContainer2` | [`container-2.svg`](svg/container-2.svg) |
+| <img src="svg/continuation.svg" width="32" height="32" alt="TfContinuation"> | `TfContinuation` | [`continuation.svg`](svg/continuation.svg) |
 | <img src="svg/copy.svg" width="32" height="32" alt="TfCopy"> | `TfCopy` | [`copy.svg`](svg/copy.svg) |
 | <img src="svg/cpu-check.svg" width="32" height="32" alt="TfCpuCheck"> | `TfCpuCheck` | [`cpu-check.svg`](svg/cpu-check.svg) |
 | <img src="svg/cpu-checkmark.svg" width="32" height="32" alt="TfCpuCheckmark"> | `TfCpuCheckmark` | [`cpu-checkmark.svg`](svg/cpu-checkmark.svg) |
@@ -161,6 +163,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/plus-with-box.svg" width="32" height="32" alt="TfPlusWithBox"> | `TfPlusWithBox` | [`plus-with-box.svg`](svg/plus-with-box.svg) |
 | <img src="svg/pull-request.svg" width="32" height="32" alt="TfPullRequest"> | `TfPullRequest` | [`pull-request.svg`](svg/pull-request.svg) |
 | <img src="svg/qr-code.svg" width="32" height="32" alt="TfQrCode"> | `TfQrCode` | [`qr-code.svg`](svg/qr-code.svg) |
+| <img src="svg/qr-code-scan.svg" width="32" height="32" alt="TfQrCodeScan"> | `TfQrCodeScan` | [`qr-code-scan.svg`](svg/qr-code-scan.svg) |
 | <img src="svg/question-mark-circle.svg" width="32" height="32" alt="TfQuestionMarkCircle"> | `TfQuestionMarkCircle` | [`question-mark-circle.svg`](svg/question-mark-circle.svg) |
 | <img src="svg/queue.svg" width="32" height="32" alt="TfQueue"> | `TfQueue` | [`queue.svg`](svg/queue.svg) |
 | <img src="svg/quote.svg" width="32" height="32" alt="TfQuote"> | `TfQuote` | [`quote.svg`](svg/quote.svg) |
