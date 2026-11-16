@@ -1,6 +1,6 @@
 # Icon catalog
 
-220 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+221 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -116,6 +116,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/ghost.svg" width="32" height="32" alt="TfGhost"> | `TfGhost` | [`ghost.svg`](svg/ghost.svg) |
 | <img src="svg/ghost-1.svg" width="32" height="32" alt="TfGhost1"> | `TfGhost1` | [`ghost-1.svg`](svg/ghost-1.svg) |
 | <img src="svg/ghost-2.svg" width="32" height="32" alt="TfGhost2"> | `TfGhost2` | [`ghost-2.svg`](svg/ghost-2.svg) |
+| <img src="svg/ghost-filled.svg" width="32" height="32" alt="TfGhostFilled"> | `TfGhostFilled` | [`ghost-filled.svg`](svg/ghost-filled.svg) |
 | <img src="svg/globe.svg" width="32" height="32" alt="TfGlobe"> | `TfGlobe` | [`globe.svg`](svg/globe.svg) |
 | <img src="svg/globe-x.svg" width="32" height="32" alt="TfGlobeX"> | `TfGlobeX` | [`globe-x.svg`](svg/globe-x.svg) |
 | <img src="svg/gpu.svg" width="32" height="32" alt="TfGpu"> | `TfGpu` | [`gpu.svg`](svg/gpu.svg) |
