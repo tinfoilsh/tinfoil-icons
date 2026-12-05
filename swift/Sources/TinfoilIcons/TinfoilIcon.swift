@@ -42,6 +42,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case chart
     case chat
     case chat2 = "chat-2"
+    case chatAdd = "chat-add"
     case chatPlus = "chat-plus"
     case checkmark
     case checkmarkCircle = "checkmark-circle"
@@ -113,6 +114,8 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case hamburgerMenu = "hamburger-menu"
     case hammer
     case hardDrive = "hard-drive"
+    case history
+    case home
     case horizontalEllipsis = "horizontal-ellipsis"
     case image
     case imageSlash = "image-slash"

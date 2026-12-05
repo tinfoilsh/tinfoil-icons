@@ -1,6 +1,6 @@
 # Icon catalog
 
-221 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+224 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -52,6 +52,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/chart.svg" width="32" height="32" alt="TfChart"> | `TfChart` | [`chart.svg`](svg/chart.svg) |
 | <img src="svg/chat.svg" width="32" height="32" alt="TfChat"> | `TfChat` | [`chat.svg`](svg/chat.svg) |
 | <img src="svg/chat-2.svg" width="32" height="32" alt="TfChat2"> | `TfChat2` | [`chat-2.svg`](svg/chat-2.svg) |
+| <img src="svg/chat-add.svg" width="32" height="32" alt="TfChatAdd"> | `TfChatAdd` | [`chat-add.svg`](svg/chat-add.svg) |
 | <img src="svg/chat-plus.svg" width="32" height="32" alt="TfChatPlus"> | `TfChatPlus` | [`chat-plus.svg`](svg/chat-plus.svg) |
 | <img src="svg/checkmark.svg" width="32" height="32" alt="TfCheckmark"> | `TfCheckmark` | [`checkmark.svg`](svg/checkmark.svg) |
 | <img src="svg/checkmark-circle.svg" width="32" height="32" alt="TfCheckmarkCircle"> | `TfCheckmarkCircle` | [`checkmark-circle.svg`](svg/checkmark-circle.svg) |
@@ -123,6 +124,8 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/hamburger-menu.svg" width="32" height="32" alt="TfHamburgerMenu"> | `TfHamburgerMenu` | [`hamburger-menu.svg`](svg/hamburger-menu.svg) |
 | <img src="svg/hammer.svg" width="32" height="32" alt="TfHammer"> | `TfHammer` | [`hammer.svg`](svg/hammer.svg) |
 | <img src="svg/hard-drive.svg" width="32" height="32" alt="TfHardDrive"> | `TfHardDrive` | [`hard-drive.svg`](svg/hard-drive.svg) |
+| <img src="svg/history.svg" width="32" height="32" alt="TfHistory"> | `TfHistory` | [`history.svg`](svg/history.svg) |
+| <img src="svg/home.svg" width="32" height="32" alt="TfHome"> | `TfHome` | [`home.svg`](svg/home.svg) |
 | <img src="svg/horizontal-ellipsis.svg" width="32" height="32" alt="TfHorizontalEllipsis"> | `TfHorizontalEllipsis` | [`horizontal-ellipsis.svg`](svg/horizontal-ellipsis.svg) |
 | <img src="svg/image.svg" width="32" height="32" alt="TfImage"> | `TfImage` | [`image.svg`](svg/image.svg) |
 | <img src="svg/image-slash.svg" width="32" height="32" alt="TfImageSlash"> | `TfImageSlash` | [`image-slash.svg`](svg/image-slash.svg) |
