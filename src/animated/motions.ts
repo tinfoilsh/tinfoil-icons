@@ -564,6 +564,11 @@ export const chat2: IconMotion = {
   ]),
 };
 
+export const chatPlus: IconMotion = {
+  parts: ['plus'],
+  ...hold([{ part: 'plus', transform: 'scale(1.2)' }]),
+};
+
 // The hands sweep round to a quarter to seven, and the hub they turn on swells.
 export const clock: IconMotion = {
   parts: ['minute-hand', 'hour-hand', 'hub'],
@@ -802,6 +807,26 @@ export const hammer: IconMotion = {
       ],
       { pivot: HAMMER_GRIP },
     );
+  },
+};
+
+// The hands sweep back round to a quarter past twelve, and the hub they turn on swells.
+export const history: IconMotion = {
+  parts: ['minute-hand', 'hour-hand', 'hub'],
+  ...hold(
+    [
+      { part: 'minute-hand', transform: 'rotate(-270deg)', pivot: CENTER },
+      { part: 'hour-hand', transform: 'rotate(-135deg)', pivot: CENTER },
+      { part: 'hub', transform: 'scale(1.5)' },
+    ],
+    HOLD_RESPONSE.sweep,
+  ),
+};
+
+export const home: IconMotion = {
+  parts: ['window'],
+  build(context) {
+    markPop(context, context.part('window'));
   },
 };
 
