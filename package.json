@@ -1,6 +1,6 @@
 {
   "name": "@tinfoilsh/tinfoil-icons",
-  "version": "2.11.1",
+  "version": "2.11.2",
   "description": "Tinfoil custom icon library compatible with react-icons",
   "license": "SEE LICENSE IN LICENSE",
   "main": "dist/index.js",
@@ -36,5 +36,9 @@
     "svgpath": "^2.6.0",
     "tslib": "^2.6.2",
     "typescript": "^5.3.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tinfoilsh/tinfoil-icons.git"
   }
 }
