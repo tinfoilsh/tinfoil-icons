@@ -17,7 +17,9 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case auditLogScroll = "audit-log-scroll"
     case badge
     case barChart = "bar-chart"
+    case barbell
     case beetle
+    case bell
     case book
     case book2 = "book-2"
     case bookmark
@@ -58,6 +60,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case cloud
     case cloudFace = "cloud-face"
     case cloudPlain = "cloud-plain"
+    case cloudSun = "cloud-sun"
     case cloudSync = "cloud-sync"
     case cloudUpload = "cloud-upload"
     case code
@@ -68,6 +71,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case container1 = "container-1"
     case container2 = "container-2"
     case continuation
+    case cookingPot = "cooking-pot"
     case copy
     case cpuCheck = "cpu-check"
     case cpuCheckmark = "cpu-checkmark"
@@ -86,6 +90,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case download
     case dragHandle = "drag-handle"
     case eight
+    case envelope
     case exclamationCircle = "exclamation-circle"
     case externalLink = "external-link"
     case eye
@@ -107,6 +112,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case ghost1 = "ghost-1"
     case ghost2 = "ghost-2"
     case ghostFilled = "ghost-filled"
+    case giftBox = "gift-box"
     case globe
     case globeX = "globe-x"
     case gpu
@@ -134,6 +140,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case microphone
     case monitor
     case moon
+    case newspaper
     case nine
     case number1 = "number-1"
     case number10 = "number-10"
@@ -150,6 +157,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case personKey = "person-key"
     case personKey2 = "person-key-2"
     case personPlus = "person-plus"
+    case plane
     case play
     case plus
     case plus2 = "plus-2"
@@ -217,6 +225,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case unlockOpen = "unlock-open"
     case verifiedBadge = "verified-badge"
     case verticalEllipsis = "vertical-ellipsis"
+    case wallet
     case warning
     case webSearch = "web-search"
     case whaleContainer = "whale-container"

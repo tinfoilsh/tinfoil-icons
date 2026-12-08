@@ -1,6 +1,6 @@
 # Icon catalog
 
-223 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+232 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -26,8 +26,10 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/audio.svg" width="32" height="32" alt="TfAudio"> | `TfAudio` | [`audio.svg`](svg/audio.svg) |
 | <img src="svg/audit-log-scroll.svg" width="32" height="32" alt="TfAuditLogScroll"> | `TfAuditLogScroll` | [`audit-log-scroll.svg`](svg/audit-log-scroll.svg) |
 | <img src="svg/badge.svg" width="32" height="32" alt="TfBadge"> | `TfBadge` | [`badge.svg`](svg/badge.svg) |
+| <img src="svg/barbell.svg" width="32" height="32" alt="TfBarbell"> | `TfBarbell` | [`barbell.svg`](svg/barbell.svg) |
 | <img src="svg/bar-chart.svg" width="32" height="32" alt="TfBarChart"> | `TfBarChart` | [`bar-chart.svg`](svg/bar-chart.svg) |
 | <img src="svg/beetle.svg" width="32" height="32" alt="TfBeetle"> | `TfBeetle` | [`beetle.svg`](svg/beetle.svg) |
+| <img src="svg/bell.svg" width="32" height="32" alt="TfBell"> | `TfBell` | [`bell.svg`](svg/bell.svg) |
 | <img src="svg/book.svg" width="32" height="32" alt="TfBook"> | `TfBook` | [`book.svg`](svg/book.svg) |
 | <img src="svg/book-2.svg" width="32" height="32" alt="TfBook2"> | `TfBook2` | [`book-2.svg`](svg/book-2.svg) |
 | <img src="svg/bookmark.svg" width="32" height="32" alt="TfBookmark"> | `TfBookmark` | [`bookmark.svg`](svg/bookmark.svg) |
@@ -68,6 +70,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/cloud.svg" width="32" height="32" alt="TfCloud"> | `TfCloud` | [`cloud.svg`](svg/cloud.svg) |
 | <img src="svg/cloud-face.svg" width="32" height="32" alt="TfCloudFace"> | `TfCloudFace` | [`cloud-face.svg`](svg/cloud-face.svg) |
 | <img src="svg/cloud-plain.svg" width="32" height="32" alt="TfCloudPlain"> | `TfCloudPlain` | [`cloud-plain.svg`](svg/cloud-plain.svg) |
+| <img src="svg/cloud-sun.svg" width="32" height="32" alt="TfCloudSun"> | `TfCloudSun` | [`cloud-sun.svg`](svg/cloud-sun.svg) |
 | <img src="svg/cloud-sync.svg" width="32" height="32" alt="TfCloudSync"> | `TfCloudSync` | [`cloud-sync.svg`](svg/cloud-sync.svg) |
 | <img src="svg/cloud-upload.svg" width="32" height="32" alt="TfCloudUpload"> | `TfCloudUpload` | [`cloud-upload.svg`](svg/cloud-upload.svg) |
 | <img src="svg/code.svg" width="32" height="32" alt="TfCode"> | `TfCode` | [`code.svg`](svg/code.svg) |
@@ -78,6 +81,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/container-1.svg" width="32" height="32" alt="TfContainer1"> | `TfContainer1` | [`container-1.svg`](svg/container-1.svg) |
 | <img src="svg/container-2.svg" width="32" height="32" alt="TfContainer2"> | `TfContainer2` | [`container-2.svg`](svg/container-2.svg) |
 | <img src="svg/continuation.svg" width="32" height="32" alt="TfContinuation"> | `TfContinuation` | [`continuation.svg`](svg/continuation.svg) |
+| <img src="svg/cooking-pot.svg" width="32" height="32" alt="TfCookingPot"> | `TfCookingPot` | [`cooking-pot.svg`](svg/cooking-pot.svg) |
 | <img src="svg/copy.svg" width="32" height="32" alt="TfCopy"> | `TfCopy` | [`copy.svg`](svg/copy.svg) |
 | <img src="svg/cpu-check.svg" width="32" height="32" alt="TfCpuCheck"> | `TfCpuCheck` | [`cpu-check.svg`](svg/cpu-check.svg) |
 | <img src="svg/cpu-checkmark.svg" width="32" height="32" alt="TfCpuCheckmark"> | `TfCpuCheckmark` | [`cpu-checkmark.svg`](svg/cpu-checkmark.svg) |
@@ -96,6 +100,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/download.svg" width="32" height="32" alt="TfDownload"> | `TfDownload` | [`download.svg`](svg/download.svg) |
 | <img src="svg/drag-handle.svg" width="32" height="32" alt="TfDragHandle"> | `TfDragHandle` | [`drag-handle.svg`](svg/drag-handle.svg) |
 | <img src="svg/eight.svg" width="32" height="32" alt="TfEight"> | `TfEight` | [`eight.svg`](svg/eight.svg) |
+| <img src="svg/envelope.svg" width="32" height="32" alt="TfEnvelope"> | `TfEnvelope` | [`envelope.svg`](svg/envelope.svg) |
 | <img src="svg/exclamation-circle.svg" width="32" height="32" alt="TfExclamationCircle"> | `TfExclamationCircle` | [`exclamation-circle.svg`](svg/exclamation-circle.svg) |
 | <img src="svg/external-link.svg" width="32" height="32" alt="TfExternalLink"> | `TfExternalLink` | [`external-link.svg`](svg/external-link.svg) |
 | <img src="svg/eye.svg" width="32" height="32" alt="TfEye"> | `TfEye` | [`eye.svg`](svg/eye.svg) |
@@ -117,6 +122,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/ghost-1.svg" width="32" height="32" alt="TfGhost1"> | `TfGhost1` | [`ghost-1.svg`](svg/ghost-1.svg) |
 | <img src="svg/ghost-2.svg" width="32" height="32" alt="TfGhost2"> | `TfGhost2` | [`ghost-2.svg`](svg/ghost-2.svg) |
 | <img src="svg/ghost-filled.svg" width="32" height="32" alt="TfGhostFilled"> | `TfGhostFilled` | [`ghost-filled.svg`](svg/ghost-filled.svg) |
+| <img src="svg/gift-box.svg" width="32" height="32" alt="TfGiftBox"> | `TfGiftBox` | [`gift-box.svg`](svg/gift-box.svg) |
 | <img src="svg/globe.svg" width="32" height="32" alt="TfGlobe"> | `TfGlobe` | [`globe.svg`](svg/globe.svg) |
 | <img src="svg/globe-x.svg" width="32" height="32" alt="TfGlobeX"> | `TfGlobeX` | [`globe-x.svg`](svg/globe-x.svg) |
 | <img src="svg/gpu.svg" width="32" height="32" alt="TfGpu"> | `TfGpu` | [`gpu.svg`](svg/gpu.svg) |
@@ -144,6 +150,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/microphone.svg" width="32" height="32" alt="TfMicrophone"> | `TfMicrophone` | [`microphone.svg`](svg/microphone.svg) |
 | <img src="svg/monitor.svg" width="32" height="32" alt="TfMonitor"> | `TfMonitor` | [`monitor.svg`](svg/monitor.svg) |
 | <img src="svg/moon.svg" width="32" height="32" alt="TfMoon"> | `TfMoon` | [`moon.svg`](svg/moon.svg) |
+| <img src="svg/newspaper.svg" width="32" height="32" alt="TfNewspaper"> | `TfNewspaper` | [`newspaper.svg`](svg/newspaper.svg) |
 | <img src="svg/nine.svg" width="32" height="32" alt="TfNine"> | `TfNine` | [`nine.svg`](svg/nine.svg) |
 | <img src="svg/number-1.svg" width="32" height="32" alt="TfNumber1"> | `TfNumber1` | [`number-1.svg`](svg/number-1.svg) |
 | <img src="svg/number-2.svg" width="32" height="32" alt="TfNumber2"> | `TfNumber2` | [`number-2.svg`](svg/number-2.svg) |
@@ -160,6 +167,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/person-key.svg" width="32" height="32" alt="TfPersonKey"> | `TfPersonKey` | [`person-key.svg`](svg/person-key.svg) |
 | <img src="svg/person-key-2.svg" width="32" height="32" alt="TfPersonKey2"> | `TfPersonKey2` | [`person-key-2.svg`](svg/person-key-2.svg) |
 | <img src="svg/person-plus.svg" width="32" height="32" alt="TfPersonPlus"> | `TfPersonPlus` | [`person-plus.svg`](svg/person-plus.svg) |
+| <img src="svg/plane.svg" width="32" height="32" alt="TfPlane"> | `TfPlane` | [`plane.svg`](svg/plane.svg) |
 | <img src="svg/play.svg" width="32" height="32" alt="TfPlay"> | `TfPlay` | [`play.svg`](svg/play.svg) |
 | <img src="svg/plus.svg" width="32" height="32" alt="TfPlus"> | `TfPlus` | [`plus.svg`](svg/plus.svg) |
 | <img src="svg/plus-2.svg" width="32" height="32" alt="TfPlus2"> | `TfPlus2` | [`plus-2.svg`](svg/plus-2.svg) |
@@ -227,6 +235,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/unlock-open.svg" width="32" height="32" alt="TfUnlockOpen"> | `TfUnlockOpen` | [`unlock-open.svg`](svg/unlock-open.svg) |
 | <img src="svg/verified-badge.svg" width="32" height="32" alt="TfVerifiedBadge"> | `TfVerifiedBadge` | [`verified-badge.svg`](svg/verified-badge.svg) |
 | <img src="svg/vertical-ellipsis.svg" width="32" height="32" alt="TfVerticalEllipsis"> | `TfVerticalEllipsis` | [`vertical-ellipsis.svg`](svg/vertical-ellipsis.svg) |
+| <img src="svg/wallet.svg" width="32" height="32" alt="TfWallet"> | `TfWallet` | [`wallet.svg`](svg/wallet.svg) |
 | <img src="svg/warning.svg" width="32" height="32" alt="TfWarning"> | `TfWarning` | [`warning.svg`](svg/warning.svg) |
 | <img src="svg/web-search.svg" width="32" height="32" alt="TfWebSearch"> | `TfWebSearch` | [`web-search.svg`](svg/web-search.svg) |
 | <img src="svg/whale-container.svg" width="32" height="32" alt="TfWhaleContainer"> | `TfWhaleContainer` | [`whale-container.svg`](svg/whale-container.svg) |
