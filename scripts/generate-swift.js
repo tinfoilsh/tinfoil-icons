@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const svgpath = require('svgpath');
+const { readArtwork } = require('./artwork');
 const { getIconViewBox } = require('./icon-metrics');
 
 const ROOT_DIR = path.join(__dirname, '..');
@@ -30,12 +31,6 @@ const MEDIUM_SCALE_FACTOR = 1.2767;
 const WEIGHT_CENTERS = { Ultralight: 265, Regular: 465, Black: 665 };
 const MARGIN_OVERHANG = 20;
 
-const ALLOWED_ATTRIBUTES = {
-  svg: null,
-  g: new Set(['fill', 'transform']),
-  path: new Set(['d', 'fill', 'transform']),
-};
-
 const SWIFT_KEYWORDS = new Set([
   'associatedtype', 'break', 'case', 'catch', 'class', 'continue', 'default', 'defer', 'deinit', 'do', 'else',
   'enum', 'extension', 'fallthrough', 'false', 'fileprivate', 'for', 'func', 'guard', 'if', 'import', 'in',
@@ -43,66 +38,6 @@ const SWIFT_KEYWORDS = new Set([
   'rethrows', 'return', 'self', 'static', 'struct', 'subscript', 'super', 'switch', 'throw', 'throws', 'true',
   'try', 'typealias', 'var', 'where', 'while',
 ]);
-
-function parseAttributes(attributeString) {
-  const attributes = {};
-  for (const match of attributeString.matchAll(/([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
-    attributes[match[1]] = match[2] ?? match[3];
-  }
-  return attributes;
-}
-
-// A symbol is one flat, single-color outline filled with the nonzero rule, so
-// artwork that needs anything else is refused instead of drawn wrongly.
-function readArtwork(name, source) {
-  const markup = source
-    .replace(/<\?xml[^>]*\?>/g, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<title>[^<]*<\/title>/g, '');
-  const paths = [];
-  const transforms = [];
-  let viewBox;
-
-  for (const match of markup.matchAll(/<(\/?)([A-Za-z][\w:-]*)([^<>]*?)(\/?)>/g)) {
-    const [, closing, tagName, attributeString, selfClosing] = match;
-    const allowed = ALLOWED_ATTRIBUTES[tagName];
-    if (allowed === undefined) {
-      throw new Error(`${name}.svg: <${tagName}> has no Swift symbol equivalent`);
-    }
-    if (closing) {
-      if (tagName === 'g') transforms.pop();
-      continue;
-    }
-
-    const attributes = parseAttributes(attributeString);
-    if (tagName === 'svg') {
-      viewBox = attributes.viewBox;
-      continue;
-    }
-    for (const attribute of Object.keys(attributes)) {
-      if (!allowed.has(attribute)) {
-        throw new Error(`${name}.svg: ${attribute} on <${tagName}> has no Swift symbol equivalent`);
-      }
-    }
-    if (attributes.fill === 'none') {
-      throw new Error(`${name}.svg: unfilled <${tagName}> has no Swift symbol equivalent`);
-    }
-
-    if (tagName === 'g') {
-      if (!selfClosing) transforms.push(attributes.transform);
-      continue;
-    }
-    if (!attributes.d) throw new Error(`${name}.svg: <path> has no path data`);
-    paths.push({
-      d: attributes.d,
-      transforms: [attributes.transform, ...transforms.slice().reverse()].filter(Boolean),
-    });
-  }
-
-  if (!viewBox) throw new Error(`${name}.svg: missing viewBox`);
-  if (paths.length === 0) throw new Error(`${name}.svg: no paths`);
-  return { viewBox, paths };
-}
 
 function toLinesAndCubics(segment, _index, x, y) {
   switch (segment[0]) {
@@ -162,7 +97,7 @@ function symbolGeometry(name, artwork) {
 }
 
 function renderSymbol(name, source) {
-  const { halfWidth, pathsAt } = symbolGeometry(name, readArtwork(name, source));
+  const { halfWidth, pathsAt } = symbolGeometry(name, readArtwork(name, source, 'Swift symbol'));
   const marginTop = round(BASELINES[SYMBOL_SCALE] - CAP_HEIGHT - MARGIN_OVERHANG);
   const marginHeight = round(CAP_HEIGHT + MARGIN_OVERHANG * 2);
 
