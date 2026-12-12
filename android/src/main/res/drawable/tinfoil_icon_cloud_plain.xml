@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from svg/cloud-plain.svg by scripts/generate-android.js. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M13 4C15.582 4 17.762 5.702 18.489 8.043 18.51 8.11 18.556 8.166 18.619 8.198 20.625 9.237 22 11.331 22 13.75 22 17.202 19.202 20 15.75 20H8.25C4.798 20 2 17.202 2 13.75 2 10.536 4.427 7.889 7.548 7.54 7.64 7.53 7.72 7.472 7.759 7.387 8.66 5.391 10.666 4 13 4ZM13 6C11.271 6 9.813 7.171 9.381 8.766L9.226 9.338C9.196 9.449 9.093 9.526 8.977 9.522L8.385 9.504C8.318 9.502 8.285 9.5 8.25 9.5 5.903 9.5 4 11.403 4 13.75 4 16.097 5.903 18 8.25 18H15.75C18.097 18 20 16.097 20 13.75 20 11.952 18.882 10.412 17.3 9.792L16.914 9.641C16.834 9.61 16.776 9.539 16.759 9.455L16.683 9.047C16.354 7.311 14.829 6 13 6Z" />
+</vector>

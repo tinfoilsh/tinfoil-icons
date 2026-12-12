@@ -25,6 +25,20 @@ jobs:
 
       - run: npm test
 
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      # The runner's Android SDK compiles the drawables as an app's build
+      # does, so that a drawable Android cannot read fails here.
+      - name: Compile the Android drawables
+        run: |
+          build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          "$build_tools/aapt2" compile --dir android/src/main/res -o "$RUNNER_TEMP/drawables.zip"
+
   swift:
     runs-on: macos-15
     steps:

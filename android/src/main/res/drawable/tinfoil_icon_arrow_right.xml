@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from svg/arrow-right.svg by scripts/generate-android.js. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M18.373 11A0.25 0.25 0 0 0 18.543 10.567L12.5 4.9A0.25 0.25 0 0 1 12.488 4.547L13.514 3.453A0.25 0.25 0 0 1 13.867 3.441L21.685 10.771 21.922 10.992A0.25 0.25 0 0 1 22.001 11.175V12.825A0.25 0.25 0 0 1 21.921 13.008L21.685 13.229 13.867 20.559A0.25 0.25 0 0 1 13.514 20.547L12.488 19.453A0.25 0.25 0 0 1 12.5 19.099L18.545 13.432A0.25 0.25 0 0 0 18.374 13H2.25A0.25 0.25 0 0 1 2 12.75V11.25A0.25 0.25 0 0 1 2.25 11Z" />
+</vector>

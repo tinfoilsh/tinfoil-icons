@@ -14,6 +14,7 @@
     "generate": "node scripts/generate-icons.js && node scripts/generate-animated-icons.js",
     "catalog": "node scripts/generate-catalog.js",
     "swift": "node scripts/generate-swift.js",
+    "android": "node scripts/generate-android.js",
     "build": "npm run generate && rollup -c",
     "test": "npm run build && node --test tests/*.test.cjs",
     "prepublishOnly": "npm run build"

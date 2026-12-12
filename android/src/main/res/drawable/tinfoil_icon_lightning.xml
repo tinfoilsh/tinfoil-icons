@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from svg/lightning.svg by scripts/generate-android.js. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M13.383 2.31C14.27 1.606 15.563 2.35 15.398 3.47L14.658 8.5H18.75C19.44 8.5 20 9.06 20 9.75V12.26C20 12.628 19.838 12.976 19.559 13.214L9.6 21.656C8.67 22.443 7.28 21.573 7.58 20.394L9.213 14H5.25C4.56 14 4 13.44 4 12.75V10.368C4 9.987 4.174 9.627 4.473 9.39ZM6 10.73V12H10.178C10.993 12 11.591 12.77 11.39 13.56L10.1 18.61 18 11.912V10.5H13.79A1.25 1.25 0 0 1 12.553 9.068L13.143 5.055Z" />
+</vector>
