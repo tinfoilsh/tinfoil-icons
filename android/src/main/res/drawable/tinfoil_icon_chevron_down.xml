@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from svg/chevron-down.svg by scripts/generate-android.js. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4.451 9.588C4.349 9.682 4.344 9.84 4.438 9.941L10.768 16.758 10.989 16.997C11.037 17.048 11.103 17.078 11.173 17.078L12.827 17.078C12.897 17.078 12.963 17.048 13.011 16.997L13.232 16.758 19.562 9.941C19.656 9.84 19.65 9.682 19.549 9.588L18.451 8.567C18.35 8.473 18.191 8.479 18.097 8.58L12.107 15.031C12.079 15.06 12.04 15.078 11.999 15.078 11.959 15.078 11.92 15.06 11.892 15.031L5.903 8.58C5.809 8.479 5.65 8.473 5.549 8.567L4.451 9.588Z" />
+</vector>

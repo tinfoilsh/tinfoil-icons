@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from svg/drag-handle.svg by scripts/generate-android.js. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M9 8C7.895 8 7 7.105 7 6 7 4.895 7.895 4 9 4 10.105 4 11 4.895 11 6 11 7.105 10.105 8 9 8ZM9 14C7.895 14 7 13.105 7 12 7 10.895 7.895 10 9 10 10.105 10 11 10.895 11 12 11 13.105 10.105 14 9 14ZM9 20C7.895 20 7 19.105 7 18 7 16.895 7.895 16 9 16 10.105 16 11 16.895 11 18 11 19.105 10.105 20 9 20ZM15 8C13.895 8 13 7.105 13 6 13 4.895 13.895 4 15 4 16.105 4 17 4.895 17 6 17 7.105 16.105 8 15 8ZM15 14C13.895 14 13 13.105 13 12 13 10.895 13.895 10 15 10 16.105 10 17 10.895 17 12 17 13.105 16.105 14 15 14ZM15 20C13.895 20 13 19.105 13 18 13 16.895 13.895 16 15 16 16.105 16 17 16.895 17 18 17 19.105 16.105 20 15 20Z" />
+</vector>
