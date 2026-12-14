@@ -13,6 +13,7 @@ const DURATION = {
   beat: 1000,
   pulse: 1400,
   rock: 850,
+  wiggle: 750,
   rise: 850,
   strike: 850,
   torque: 700,
@@ -47,6 +48,7 @@ export const MOTION_DEFAULTS = {
 const HOLD_RESPONSE = {
   default: 200,
   directional: 160,
+  spread: 240,
   turn: 250,
   sweep: 300,
   tools: 500,
@@ -72,6 +74,7 @@ const SLIDER_TRAVEL = [-9, 7, -3];
 const WAVE_STAGGER = 0.14;
 const LEG_SWING = 13;
 const LEG_SETTLE = 10;
+const PLUG_SWING = 4;
 const REFRESH_ROTATION = 10;
 const LINE_STAGGER = 0.12;
 const BAR_STAGGER = 0.07;
@@ -86,6 +89,7 @@ const DIAL_CENTER: Pivot = [10, 12];
 const BOX_CENTER: Pivot = [10, 12];
 const HAMMER_GRIP: Pivot = [3, 18];
 const LID_HINGE: Pivot = [3, 4];
+const PLUG_CORD: Pivot = [3, 17];
 const WRENCH_JAW: Pivot = [15, 5];
 
 function units(previewPixels: number) {
@@ -426,6 +430,21 @@ export const adjustmentToggle: IconMotion = {
       const transform = `translateY(${travel}px)`;
       return poses.concat({ part: `knob-${index}`, transform }, { part: `slot-${index}`, transform });
     }, []),
+  ),
+};
+
+const FRONT_ARTIFACT = { transform: 'translate(-1.1px, 0.65px) rotate(-3deg)', pivot: [7, 12] } as const;
+const BACK_ARTIFACT = { transform: 'translate(1.1px, -0.65px) rotate(3deg)', pivot: [13, 8] } as const;
+
+export const artifacts: IconMotion = {
+  parts: ['front', 'cutout', 'back'],
+  ...hold(
+    [
+      { part: 'front', ...FRONT_ARTIFACT },
+      { part: 'cutout', ...FRONT_ARTIFACT },
+      { part: 'back', ...BACK_ARTIFACT },
+    ],
+    HOLD_RESPONSE.spread,
   ),
 };
 
@@ -927,6 +946,13 @@ export const personPlus: IconMotion = {
 export const play: IconMotion = {
   parts: [],
   ...hold([{ transform: 'scale(1.09)' }]),
+};
+
+export const plugins: IconMotion = {
+  parts: [],
+  build(context) {
+    rock(context, context.icon, PLUG_SWING, { duration: DURATION.wiggle, pivot: PLUG_CORD });
+  },
 };
 
 export const plus: IconMotion = {
