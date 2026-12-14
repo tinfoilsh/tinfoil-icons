@@ -1,6 +1,6 @@
 # Icon catalog
 
-232 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+234 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -22,6 +22,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/arrow-right.svg" width="32" height="32" alt="TfArrowRight"> | `TfArrowRight` | [`arrow-right.svg`](svg/arrow-right.svg) |
 | <img src="svg/arrow-up.svg" width="32" height="32" alt="TfArrowUp"> | `TfArrowUp` | [`arrow-up.svg`](svg/arrow-up.svg) |
 | <img src="svg/arrow-up-right.svg" width="32" height="32" alt="TfArrowUpRight"> | `TfArrowUpRight` | [`arrow-up-right.svg`](svg/arrow-up-right.svg) |
+| <img src="svg/artifacts.svg" width="32" height="32" alt="TfArtifacts"> | `TfArtifacts` | [`artifacts.svg`](svg/artifacts.svg) |
 | <img src="svg/attachment.svg" width="32" height="32" alt="TfAttachment"> | `TfAttachment` | [`attachment.svg`](svg/attachment.svg) |
 | <img src="svg/audio.svg" width="32" height="32" alt="TfAudio"> | `TfAudio` | [`audio.svg`](svg/audio.svg) |
 | <img src="svg/audit-log-scroll.svg" width="32" height="32" alt="TfAuditLogScroll"> | `TfAuditLogScroll` | [`audit-log-scroll.svg`](svg/audit-log-scroll.svg) |
@@ -169,6 +170,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/person-plus.svg" width="32" height="32" alt="TfPersonPlus"> | `TfPersonPlus` | [`person-plus.svg`](svg/person-plus.svg) |
 | <img src="svg/plane.svg" width="32" height="32" alt="TfPlane"> | `TfPlane` | [`plane.svg`](svg/plane.svg) |
 | <img src="svg/play.svg" width="32" height="32" alt="TfPlay"> | `TfPlay` | [`play.svg`](svg/play.svg) |
+| <img src="svg/plugins.svg" width="32" height="32" alt="TfPlugins"> | `TfPlugins` | [`plugins.svg`](svg/plugins.svg) |
 | <img src="svg/plus.svg" width="32" height="32" alt="TfPlus"> | `TfPlus` | [`plus.svg`](svg/plus.svg) |
 | <img src="svg/plus-2.svg" width="32" height="32" alt="TfPlus2"> | `TfPlus2` | [`plus-2.svg`](svg/plus-2.svg) |
 | <img src="svg/plus-with-box.svg" width="32" height="32" alt="TfPlusWithBox"> | `TfPlusWithBox` | [`plus-with-box.svg`](svg/plus-with-box.svg) |

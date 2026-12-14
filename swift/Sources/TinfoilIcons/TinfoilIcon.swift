@@ -12,6 +12,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case arrowRight = "arrow-right"
     case arrowUp = "arrow-up"
     case arrowUpRight = "arrow-up-right"
+    case artifacts
     case attachment
     case audio
     case auditLogScroll = "audit-log-scroll"
@@ -159,6 +160,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case personPlus = "person-plus"
     case plane
     case play
+    case plugins
     case plus
     case plus2 = "plus-2"
     case plusWithBox = "plus-with-box"
