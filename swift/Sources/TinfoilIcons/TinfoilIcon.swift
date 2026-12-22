@@ -201,6 +201,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case signOut = "sign-out"
     case sigstore
     case six
+    case soundWave = "sound-wave"
     case sparkle
     case square
     case stack

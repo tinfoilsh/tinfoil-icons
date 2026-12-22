@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from svg/sound-wave.svg by scripts/generate-android.js. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M21 15H19V9H21ZM17 19H15V5H17ZM13 17H11V7H13ZM9 21H7V3H9ZM5 14H3V10H5Z" />
+</vector>

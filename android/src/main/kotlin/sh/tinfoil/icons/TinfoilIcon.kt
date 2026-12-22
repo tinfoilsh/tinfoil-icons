@@ -210,6 +210,7 @@ enum class TinfoilIcon(
     SignOut(R.drawable.tinfoil_icon_sign_out),
     Sigstore(R.drawable.tinfoil_icon_sigstore),
     Six(R.drawable.tinfoil_icon_six),
+    SoundWave(R.drawable.tinfoil_icon_sound_wave),
     Sparkle(R.drawable.tinfoil_icon_sparkle),
     Square(R.drawable.tinfoil_icon_square),
     Stack(R.drawable.tinfoil_icon_stack),

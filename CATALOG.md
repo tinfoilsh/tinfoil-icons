@@ -1,6 +1,6 @@
 # Icon catalog
 
-234 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+235 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -211,6 +211,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/sign-out.svg" width="32" height="32" alt="TfSignOut"> | `TfSignOut` | [`sign-out.svg`](svg/sign-out.svg) |
 | <img src="svg/sigstore.svg" width="32" height="32" alt="TfSigstore"> | `TfSigstore` | [`sigstore.svg`](svg/sigstore.svg) |
 | <img src="svg/six.svg" width="32" height="32" alt="TfSix"> | `TfSix` | [`six.svg`](svg/six.svg) |
+| <img src="svg/sound-wave.svg" width="32" height="32" alt="TfSoundWave"> | `TfSoundWave` | [`sound-wave.svg`](svg/sound-wave.svg) |
 | <img src="svg/sparkle.svg" width="32" height="32" alt="TfSparkle"> | `TfSparkle` | [`sparkle.svg`](svg/sparkle.svg) |
 | <img src="svg/square.svg" width="32" height="32" alt="TfSquare"> | `TfSquare` | [`square.svg`](svg/square.svg) |
 | <img src="svg/stack.svg" width="32" height="32" alt="TfStack"> | `TfStack` | [`stack.svg`](svg/stack.svg) |
