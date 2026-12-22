@@ -26,6 +26,7 @@ const DURATION = {
   slash: 1600,
   print: 900,
   launch: 1100,
+  speech: 2600,
 };
 
 const EASING = {
@@ -35,6 +36,7 @@ const EASING = {
   oscillation: 'cubic-bezier(0.45, 0, 0.55, 1)',
   step: 'steps(1, end)',
   linear: 'linear',
+  speech: 'cubic-bezier(0.333, 0, 0.667, 1)',
 };
 
 export const MOTION_DEFAULTS = {
@@ -1101,6 +1103,35 @@ function doorway(arrowTravel: number): IconMotion {
 
 export const signIn = doorway(-0.8);
 export const signOut = doorway(0.8);
+
+// When the bars change height, and how far each one runs ahead or behind.
+const SPEECH_OFFSETS = [0, 0.07, 0.18, 0.26, 0.34, 0.4, 0.46, 0.52, 0.58, 0.67, 0.74, 0.82, 0.88, 0.94, 1];
+const SPEECH_BARS = [
+  { phase: -0.02, scales: [1, 0.32, 0.88, 0.38, 1, 0.72, 0.9, 0.3, 0.3, 0.94, 0.42, 1, 0.74, 0.9, 1] },
+  { phase: 0.014, scales: [1, 0.42, 1, 0.28, 0.92, 0.72, 1, 0.25, 0.25, 0.9, 0.36, 1, 0.72, 0.94, 1] },
+  { phase: -0.005, scales: [1, 0.3, 0.94, 0.42, 1, 0.7, 0.88, 0.28, 0.28, 1, 0.3, 0.92, 0.65, 1, 1] },
+  { phase: 0.03, scales: [1, 0.38, 1, 0.32, 0.9, 0.75, 1, 0.26, 0.26, 0.94, 0.4, 1, 0.7, 0.9, 1] },
+  { phase: -0.012, scales: [1, 0.28, 0.92, 0.4, 1, 0.66, 0.92, 0.3, 0.3, 1, 0.34, 0.94, 0.68, 1, 1] },
+];
+
+// The bars rise and fall like speech, with a pause between two phrases.
+export const soundWave: IconMotion = {
+  parts: ['bar'],
+  duration: DURATION.speech,
+  easing: EASING.speech,
+  build(context) {
+    context.parts('bar').forEach((bar, index) => {
+      const { phase, scales } = SPEECH_BARS[index];
+      context.animate(
+        bar,
+        scales.map((scale, step) => {
+          const resting = step === 0 || step === scales.length - 1;
+          return { transform: `scaleY(${scale})`, offset: SPEECH_OFFSETS[step] + (resting ? 0 : phase) };
+        }),
+      );
+    });
+  },
+};
 
 export const stack: IconMotion = {
   parts: [],

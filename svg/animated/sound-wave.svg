@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <path data-part="bar" d="M3 12H1V8h2z"/>
+  <path data-part="bar" d="M7 19H5V1h2z"/>
+  <path data-part="bar" d="M11 15H9V5h2z"/>
+  <path data-part="bar" d="M15 17h-2V3h2z"/>
+  <path data-part="bar" d="M19 13h-2V7h2z"/>
+</svg>
