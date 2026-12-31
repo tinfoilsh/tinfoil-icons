@@ -15,12 +15,14 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case artifacts
     case attachment
     case audio
+    case audioSlash = "audio-slash"
     case auditLogScroll = "audit-log-scroll"
     case badge
     case barChart = "bar-chart"
     case barbell
     case beetle
     case bell
+    case bellSlash = "bell-slash"
     case book
     case book2 = "book-2"
     case bookmark
@@ -139,6 +141,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case magnifyingGlass = "magnifying-glass"
     case mask
     case microphone
+    case microphoneSlash = "microphone-slash"
     case monitor
     case moon
     case newspaper
@@ -226,6 +229,7 @@ public enum TinfoilIcon: String, CaseIterable, Sendable {
     case two
     case unlock
     case unlockOpen = "unlock-open"
+    case upload
     case verifiedBadge = "verified-badge"
     case verticalEllipsis = "vertical-ellipsis"
     case wallet
