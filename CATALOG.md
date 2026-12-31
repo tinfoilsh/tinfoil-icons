@@ -1,6 +1,6 @@
 # Icon catalog
 
-235 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
+239 named React icon exports. Import any name below from `@tinfoilsh/tinfoil-icons`.
 
 All icons accept `size`, `color`, `title`, `className`, `style`, and SVG attributes. The default size is `1em`.
 
@@ -25,12 +25,14 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/artifacts.svg" width="32" height="32" alt="TfArtifacts"> | `TfArtifacts` | [`artifacts.svg`](svg/artifacts.svg) |
 | <img src="svg/attachment.svg" width="32" height="32" alt="TfAttachment"> | `TfAttachment` | [`attachment.svg`](svg/attachment.svg) |
 | <img src="svg/audio.svg" width="32" height="32" alt="TfAudio"> | `TfAudio` | [`audio.svg`](svg/audio.svg) |
+| <img src="svg/audio-slash.svg" width="32" height="32" alt="TfAudioSlash"> | `TfAudioSlash` | [`audio-slash.svg`](svg/audio-slash.svg) |
 | <img src="svg/audit-log-scroll.svg" width="32" height="32" alt="TfAuditLogScroll"> | `TfAuditLogScroll` | [`audit-log-scroll.svg`](svg/audit-log-scroll.svg) |
 | <img src="svg/badge.svg" width="32" height="32" alt="TfBadge"> | `TfBadge` | [`badge.svg`](svg/badge.svg) |
 | <img src="svg/barbell.svg" width="32" height="32" alt="TfBarbell"> | `TfBarbell` | [`barbell.svg`](svg/barbell.svg) |
 | <img src="svg/bar-chart.svg" width="32" height="32" alt="TfBarChart"> | `TfBarChart` | [`bar-chart.svg`](svg/bar-chart.svg) |
 | <img src="svg/beetle.svg" width="32" height="32" alt="TfBeetle"> | `TfBeetle` | [`beetle.svg`](svg/beetle.svg) |
 | <img src="svg/bell.svg" width="32" height="32" alt="TfBell"> | `TfBell` | [`bell.svg`](svg/bell.svg) |
+| <img src="svg/bell-slash.svg" width="32" height="32" alt="TfBellSlash"> | `TfBellSlash` | [`bell-slash.svg`](svg/bell-slash.svg) |
 | <img src="svg/book.svg" width="32" height="32" alt="TfBook"> | `TfBook` | [`book.svg`](svg/book.svg) |
 | <img src="svg/book-2.svg" width="32" height="32" alt="TfBook2"> | `TfBook2` | [`book-2.svg`](svg/book-2.svg) |
 | <img src="svg/bookmark.svg" width="32" height="32" alt="TfBookmark"> | `TfBookmark` | [`bookmark.svg`](svg/bookmark.svg) |
@@ -149,6 +151,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/magnifying-glass.svg" width="32" height="32" alt="TfMagnifyingGlass"> | `TfMagnifyingGlass` | [`magnifying-glass.svg`](svg/magnifying-glass.svg) |
 | <img src="svg/mask.svg" width="32" height="32" alt="TfMask"> | `TfMask` | [`mask.svg`](svg/mask.svg) |
 | <img src="svg/microphone.svg" width="32" height="32" alt="TfMicrophone"> | `TfMicrophone` | [`microphone.svg`](svg/microphone.svg) |
+| <img src="svg/microphone-slash.svg" width="32" height="32" alt="TfMicrophoneSlash"> | `TfMicrophoneSlash` | [`microphone-slash.svg`](svg/microphone-slash.svg) |
 | <img src="svg/monitor.svg" width="32" height="32" alt="TfMonitor"> | `TfMonitor` | [`monitor.svg`](svg/monitor.svg) |
 | <img src="svg/moon.svg" width="32" height="32" alt="TfMoon"> | `TfMoon` | [`moon.svg`](svg/moon.svg) |
 | <img src="svg/newspaper.svg" width="32" height="32" alt="TfNewspaper"> | `TfNewspaper` | [`newspaper.svg`](svg/newspaper.svg) |
@@ -236,6 +239,7 @@ Regenerate this catalog after updating icons with `npm run catalog`.
 | <img src="svg/two.svg" width="32" height="32" alt="TfTwo"> | `TfTwo` | [`two.svg`](svg/two.svg) |
 | <img src="svg/unlock.svg" width="32" height="32" alt="TfUnlock"> | `TfUnlock` | [`unlock.svg`](svg/unlock.svg) |
 | <img src="svg/unlock-open.svg" width="32" height="32" alt="TfUnlockOpen"> | `TfUnlockOpen` | [`unlock-open.svg`](svg/unlock-open.svg) |
+| <img src="svg/upload.svg" width="32" height="32" alt="TfUpload"> | `TfUpload` | [`upload.svg`](svg/upload.svg) |
 | <img src="svg/verified-badge.svg" width="32" height="32" alt="TfVerifiedBadge"> | `TfVerifiedBadge` | [`verified-badge.svg`](svg/verified-badge.svg) |
 | <img src="svg/vertical-ellipsis.svg" width="32" height="32" alt="TfVerticalEllipsis"> | `TfVerticalEllipsis` | [`vertical-ellipsis.svg`](svg/vertical-ellipsis.svg) |
 | <img src="svg/wallet.svg" width="32" height="32" alt="TfWallet"> | `TfWallet` | [`wallet.svg`](svg/wallet.svg) |
